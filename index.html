@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-E3EXzBuCl8e5aSUJRCLKcXFsBiEwnN/lpt6wyhCnADc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-JAsoxdaqsEJMYQua8noyChL2QbtZwIgCnIi9FzZ7+oY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark light">
@@ -457,6 +457,23 @@ body.run .nav{display:none}
 .tag.warn{background:color-mix(in srgb,var(--org) 20%,transparent);color:var(--org)}
 .li.nextlib{background:color-mix(in srgb,var(--ac) 7%,var(--el1))}
 
+/* ---------- CÔTES ---------- */
+.cgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.cgrid>div{background:var(--el1);border-radius:12px;padding:6px 0 7px;text-align:center;border:1.5px solid transparent}
+.cgrid small{display:block;font-size:11px;color:var(--tx3);font-weight:600}
+.cgrid b{display:block;font-family:var(--num);font-size:18px;font-weight:680;letter-spacing:-.02em}
+.cgrid .dl b{color:var(--c-z2)}
+.cgrid .on{background:color-mix(in srgb,var(--c-run) 18%,var(--el1))}.cgrid .on b{color:var(--c-run)}
+.cgrid .cur{border-color:var(--c-run)}
+.cobar{display:flex;gap:4px;margin-top:12px}.cobar i{flex:1;height:6px;border-radius:3px;background:var(--el3)}
+.cobar i.on{background:var(--c-run)}.cobar i.cur{background:var(--tx2)}
+.wtap.co{border-color:color-mix(in srgb,var(--c-run) 50%,transparent)}
+.wtap.co .wcd,.wtap.co.up .clock{color:var(--c-run)}.wtap.co .wcd{font-size:clamp(96px,32vw,160px)}
+.wtap.co.up .clock{margin:0}.wtap.co.rest .n{color:var(--rec)}.wtap.co.rest.rdy .n{color:var(--c-z2)}
+.wtap.co.rest.rdy{border-color:color-mix(in srgb,var(--c-z2) 60%,transparent)}
+.wscore.big.co b{color:var(--c-run)}
+.cowarn{margin-top:10px;padding:10px 14px;border-radius:14px;background:color-mix(in srgb,var(--org) 16%,var(--el1));color:var(--tx);font-size:14px;line-height:1.35}
+.cosci p{margin:0 0 10px;font-size:14px;line-height:1.45;color:var(--tx2)}.cosci p b{color:var(--tx)}.cosci p:last-child{margin:0}
 /* ---------- TOM HOLLAND ---------- */
 .wtap.rest{border-color:color-mix(in srgb,var(--rec) 55%,transparent)}
 .wtap.rest .n{color:var(--rec)}
@@ -884,7 +901,7 @@ function hlong(s){s=Math.round(s/60);var h=Math.floor(s/60),m=s%60;
 function nfmt(v){return (Math.round(v*10)/10).toString().replace('.',',')}
 
 /* ================= STATE ================= */
-var KEY='carnet-v1', SCHEMA=18, VERSION='1.18.2';
+var KEY='carnet-v1', SCHEMA=19, VERSION='1.19.0';
 /* ================= HALTÉROPHILIE (schéma 18) =================
    RM1 par mouvement (S.halt.rm[k]={v,d}), matériel (barre, colliers, disques cochés), constructeur de séance par blocs en % du RM1,
    programmes « methode:'pct' » (chaque exercice : hm = RM de référence, pct[] par série), partage en % par fichier ou lien (#p=).
@@ -918,7 +935,7 @@ function seedExos(){return SEED.map(function(e){return {id:uid(),nom:e[0],groupe
 var MODAL=['Course extérieur','Course tapis','Echo bike','Rameur','Ski erg','Vélo','Mini elliptique','Salle / plateau','Marche','Escalier','Conditioning KB','Autre'];
 
 function fresh(){return{schema:SCHEMA,exos:seedExos(),seances:[],blocs:[],modeles:[],cur:null,timer:null,
-  prefs:{theme:'auto',rest:120,fcmax:0,w4:0,rpm4:0,vma:0,poids:0,z2goal:180,lock:1,row500:0,ski500:0,age:0,taille:0,mg:0,zpro:1,zet:0,th:thDef()},wod:null,goals:{},prog:null,fig:{},lib:[],rplan:null,halt:hDef()}}
+  prefs:{theme:'auto',rest:120,fcmax:0,w4:0,rpm4:0,vma:0,poids:0,z2goal:180,lock:1,row500:0,ski500:0,age:0,taille:0,mg:0,zpro:1,zet:0,th:thDef()},wod:null,goals:{},prog:null,fig:{},lib:[],rplan:null,halt:hDef(),cotes:cDef()}}
 function thDef(){return {cmin:20,cver:'rx',cgoal:0,ltop:10,lver:'rx',hset:3,hpu:12,hlr:10,hpp:25,hrest:4,hsq:100,hver:'rx',wset:4,wsw:25,wpp:15,wrest:60,wkg:16,wver:'rx'}}
 /* v1.17.1 (schéma 17) : aucune donnée importée ou stockée ne peut porter de balisage. Les caractères < > " de toute chaîne
    (sauf images data: validées) deviennent ‹ › ”, à l'import d'un programme ou d'une sauvegarde et à chaque chargement.
@@ -996,6 +1013,15 @@ function migrate(s){
     if(!Array.isArray(s.halt.ses)||!s.halt.ses.length)s.halt.ses=[{nom:'Séance 1',bl:[]}];
     s.halt.ses.forEach(function(x){if(!x.nom)x.nom='Séance';if(!Array.isArray(x.bl))x.bl=[];x.bl=x.bl.filter(function(b){return b&&hX(b.x)}).map(function(b){
       return {x:b.x,p:Math.min(130,Math.max(20,Math.round(+b.p)||70)),s:Math.min(10,Math.max(1,+b.s||1)),r:Math.min(12,Math.max(1,+b.r||1))}})})}
+  /* schéma 19 : côtes (cotes={pentes,pid,fmt,mode,d,raz,cur}), séance.cote */
+  if(!s.cotes||typeof s.cotes!=='object'||Array.isArray(s.cotes))s.cotes=cDef();
+  else{var cdf=cDef();for(var ck in cdf)if(s.cotes[ck]===undefined)s.cotes[ck]=cdf[ck];
+    if(!Array.isArray(s.cotes.pentes))s.cotes.pentes=[];s.cotes.pentes=s.cotes.pentes.filter(function(p){return p&&p.id});
+    s.cotes.pentes.forEach(function(p){p.nom=String(p.nom||'Ma côte');p.m=+p.m||0;p.dp=+p.dp||0;p.pct=+p.pct||0;if(!p.sol)p.sol='route';if(p.note===undefined)p.note=''});
+    if(['c','m','l'].indexOf(s.cotes.fmt)<0)s.cotes.fmt='c';if(s.cotes.mode!=='bip')s.cotes.mode='tap';
+    ['d','raz'].forEach(function(z){if(!s.cotes[z]||typeof s.cotes[z]!=='object')s.cotes[z]=cdf[z];for(var q in cdf[z])if(s.cotes[z][q]===undefined)s.cotes[z][q]=cdf[z][q]});
+    var cu=s.cotes.cur;if(cu&&!(Array.isArray(cu.t)&&Array.isArray(cu.r)&&cu.n>0&&cu.fmt))s.cotes.cur=null}
+  s.seances.forEach(function(x){var c=x.cote;if(!c)return;if(!Array.isArray(c.t))c.t=[];if(!Array.isArray(c.r))c.r=[];c.t=c.t.map(Number).filter(function(v){return v>0});c.r=c.r.map(Number)});
   s.schema=SCHEMA; return s;
 }
 function load(){try{var r=JSON.parse(localStorage.getItem(KEY));if(r&&r.schema)return migrate(r)}catch(e){}return fresh()}
@@ -1510,6 +1536,7 @@ setInterval(function(){if(rest.on&&!T)paintRest();if(T&&T.running)tick()},200);
 setInterval(function(){if(T&&T.running&&document.hidden)tick()},900);
 document.addEventListener('visibilitychange',function(){if(!document.hidden){if(T&&T.running){wakeOn();tick()}if(S.wod&&S.wod.st!=='end'){wakeOn();wodTick()}if(rest.on)paintRest()}});
 setInterval(function(){if(S.wod&&S.wod.st!=='end')wodTick()},200);
+setInterval(function(){var u=S.cotes&&S.cotes.cur;if(u&&u.st!=='end'&&u.st!=='go')coTick()},100);
 
 /* ================= BLOCS MUSCU ================= */
 function blocActif(){for(var i=S.blocs.length-1;i>=0;i--)if(S.blocs[i].actif)return S.blocs[i];return null}
@@ -1846,7 +1873,9 @@ function promptFallback(t){ openSheet('<h2>Séance</h2><div style="height:10px">
 /* ================= ONBOARDING ================= */
 var KONB='carnet-onb', KVER='carnet-ver', KNVU='carnet-notes-vu', MAJDE='';
 /* Registre des nouveautés : une entrée par version, la plus récente en tête. [pictogramme, titre, texte] */
-var NEWS=[{v:'1.18.2',l:[
+var NEWS=[{v:'1.19.0',l:[
+  ['hill','Séances de côtes','Dans Cardio, un module dédié : ta pente (longueur, dénivelé, pente calculée), trois formats tirés de la recherche (sprints, 30 s, 2 min), une séance par semaine qui progresse sur 12 semaines, chrono au tap ou entièrement au bip, temps par montée, critère d\'arrêt et historique.']]},
+  {v:'1.18.2',l:[
   ['stopwatch','Barre d\'onglets repliée','En faisant défiler, la barre se replie en une bulle ronde qui montre l\'onglet en cours, icône bien centrée. Touche la bulle pour la rouvrir.']]},
   {v:'1.18.1',l:[
   ['dumbbell','Nutrition plus lisible','L\'onglet Nutrition se découpe en rubriques : tes chiffres d\'abord (cible du jour et macros), puis la journée type ou l\'assiette, les menus avec celui qui colle à ta cible déjà ouvert, les repères et les questions. Chaque plat a son pictogramme.'],
@@ -2117,6 +2146,9 @@ var ICP={
  elliptical:{h:[22.5,4.5],n:[22,10],p:[22,22],a1:[[27,15],[30,12]],a2:[[26.5,16],[29.5,13]],l1:[[26,31],[27,38]],l2:[[20,31],[18,38]],
    B:{a1:[[26,16],[28.5,13.5]],a2:[[27.5,15],[30.5,12]],l1:[[20.5,31],[18.5,38]],l2:[[25.5,31],[26.5,38]]},
    e:'<path class="k" d="M8 42.5h32M30 11l-4 31"/><path class="q" d="M14 39.5h18"/><circle class="qe" cx="37" cy="36" r="4.5"/>'},
+ hill:{h:[30,7.5],n:[28,13],p:[22,24.5],a1:[[31.5,18.5],[35,14.5]],a2:[[20.5,19],[17.5,23.5]],l1:[[29.5,28],[30,35.5]],l2:[[17.5,32],[13,42]],
+   B:{a1:[[21,19],[18,23]],a2:[[31,18],[34.5,14]],l1:[[18,32],[13.5,42]],l2:[[29,28],[30,35.5]]},
+   e:'<path class="k" d="M3 46.4L45 29.6"/>'},
  stairs:{h:[23.5,6],n:[22.5,11.5],p:[20.5,24],a1:[[26,16.5],[28,21.5]],a2:[[19.5,17],[17,21.5]],l1:[[27.5,26],[28.5,32.5]],l2:[[19,31.5],[16.5,38.5]],
    B:{h:[26,3],n:[25,8.5],p:[23.5,21],a1:[[20,14],[18,19]],a2:[[28.5,14],[30,19]],l1:[[29,26],[28.5,32.5]],l2:[[24,28],[21,33]]},
    e:'<path class="k" d="M4 44.5h10v-6h10v-6h10v-6h10"/>'},
@@ -2162,7 +2194,7 @@ var ICON_LABEL={bench:'Développé couché',incline:'Développé incliné',chest
  legpress:'Presse',legext:'Leg extension',legcurl:'Leg curl',abductor:'Abducteurs',rdl:'Soulevé roumain',deadlift:'Soulevé de terre',lunge:'Fentes',stepup:'Step up',
  pistol:'Pistol',calf:'Mollets',plank:'Planche',hollow:'Hollow',situp:'Sit-up',crunch:'Crunch machine',tibial:'Tibial',kbswing:'KB swing',kbpress:'KB press',
  kbsnatch:'KB snatch',goblet:'Goblet',farmer:'Farmer carry',sledpush:'Sled push',sledpull:'Sled pull',wallball:'Wall ball',burpee:'Burpee',
- bbj:'Broad jump',run:'Course',treadmill:'Tapis',echobike:'Echo bike',rower:'Rameur',skierg:'Ski erg',bike:'Vélo',elliptical:'Elliptique',stairs:'Escalier',legraise:'Relevé de jambes',
+ bbj:'Broad jump',run:'Course',treadmill:'Tapis',echobike:'Echo bike',rower:'Rameur',skierg:'Ski erg',bike:'Vélo',elliptical:'Elliptique',stairs:'Escalier',hill:'Côte',legraise:'Relevé de jambes',
  walk:'Marche',curl:'Curl',uprightrow:'Upright row',cablefly:'Écarté poulie',reversefly:'Oiseau',ohtri:'Extension nuque',dbrow:'Rowing unilatéral',
  pushdown:'Triceps poulie',hipthrust:'Hip thrust',shrug:'Shrug',kb:'Kettlebell',dumbbell:'Haltère',machine:'Machine',stopwatch:'Chrono',trophy:'Record'};
 function seg2(a,b){return 'M'+a[0]+' '+a[1]+'L'+b[0]+' '+b[1]}
@@ -2278,12 +2310,14 @@ var CATICO={'Musculation':'dumbbell','Course':'run','Ergomètres':'echobike','Hy
 function catCls(c){return 'c-'+(CATK[c]||'ac')}
 function sesIco(s){
   if(s.wod)return s.wod.k==='ladder'?'dips':s.wod.k==='wake'?'kbswing':'pullup';
+  if(s.cote)return 'hill';
   if(s.type==='renfo'){var e=exo((s.order||[])[0]);return e?exoIco(e):'dumbbell'}
   if(/test 4 min/i.test(s.note||''))return 'stopwatch';
   return modIco(s.modalite);
 }
 function sesTitle(s){
   if(s.wod)return TH[s.wod.k]?TH[s.wod.k].nom:'Workout';
+  if(s.cote)return 'Côtes · '+(s.cote.nom||'pente');
   if(s.type==='renfo')return s.nom||renfoTitle(s);
   var n=(s.note||'').split('\n')[0].split(' · ')[0].trim();
   return n||s.modalite;
@@ -2291,6 +2325,7 @@ function sesTitle(s){
 function sesMeta(s){
   if(s.wod&&isSq(s.wod.k))return wodTxt(s)+(s.wod.k==='wake'?' · '+s.wod.cfg.split('-')[3]+' kg':'')+' · '+verLbl(s.wod.k,s.wod.ver)+(s.wod.pr?' · record':'');
   if(s.wod)return wodTxt(s)+(s.wod.k==='cindy'&&!s.wod.done?' · '+s.wod.min+' min':'')+' · '+verLbl(s.wod.k,s.wod.ver)+(s.wod.pr?' · record':'');
+  if(s.cote){var cc=s.cote;return cc.t.length+' montées'+(cc.mode==='tap'&&cc.t.length?' · meilleure '+cSec(cBest(cc.t))+' s':' · '+cc.d+' s')+(cc.pct?' · '+nfmt(cc.pct)+' %':'')+(cc.ok?'':' · à refaire')}
   if(s.type==='renfo'){var nw=nWork(s.sets);return nw+' série'+(nw>1?'s':'')+' · '+fmtKg(volume(s))+(s.duree?' · '+hlong(s.duree):'')}
   var t=sesTitle(s), a=[];
   if(t!==s.modalite)a.push(s.modalite);
@@ -2695,6 +2730,7 @@ function vCardio(){
   PG={t:'Cardio',sub:''};
   if(!CFG.build){
     var h=(S.rplan?'<div class="sec">Plan de course</div>'+rpHero():'<div class="list">'+li({act:'tab',extra:' data-t="rpnew"',ic:it(modIco('Course extérieur'),'c-run'),t:'Préparer une course',m:'Plan daté pour 5 km, 10 km, semi ou marathon',chev:1})+'</div>')+
+      '<div class="sec">Côtes</div><div class="list">'+li({act:'tab',extra:' data-t="cotes"',ic:it('hill','c-run'),t:'Séance de côtes',m:cMeta(),chev:1})+'</div>'+
       '<div class="sec">Catalogue</div>'+SEG(0),pc=wodBest('cindy',thP().cver,thP().cmin),pl=wodBest('ladder',thP().lver,thP().ltop);
     var ph2=wodBest('home',thP().hver,homeCfg(thP())),pw=wodBest('wake',thP().wver,sqCfg('wake',thP()));
     h+='<div class="sec">Poids du corps et kettlebell</div><div class="list">'+
@@ -2823,6 +2859,235 @@ function vRunner(){
   return h;
 }
 
+/* ================= CÔTES (schéma 19) =================
+   Montées à fond, retour en marchant, une séance par semaine. Trois formats calés sur Barnes et al. 2013 (IJSPP 8:639-647) :
+   sprints 8 à 12 s (groupe 1, 18 %, récup 1:6), côtes de 30 s (groupe 2, 15 %, récup 1:3), côtes de 2 min (groupe 3, 10 %, récup 1:2).
+   S.cotes={pentes:[{id,nom,m,dp,pct,sol,note,cree}],pid,fmt:'c'|'m'|'l',mode:'tap'|'bip',d:{c,m,l},raz:{c,m,l},cur}
+   seance.cote={pid,nom,m,pct,fmt,mode,d,n,t:[s],r:[s],step,ok} ; la vitesse estimée en montée utilise le coût énergétique
+   de Minetti et al. 2002 (J Appl Physiol 93:1039-1046), remplacée par les temps mesurés dès la première séance chronométrée. */
+var CF={
+  c:{l:'Sprints',lg:'Sprints en côte',d:10,dmin:6,dmax:20,rr:6,rmin:60,f:1.2,pe:[8,18],eff:'À fond',effm:'vitesse maximale, posture haute, bras actifs',
+     plan:[6,7,8,6,8,9,10,7,10,11,12,8],ref:'Barnes 2013, groupe 1 : 8 à 12 s sur 18 %, récup 1:6'},
+  m:{l:'Côtes 30 s',lg:'Côtes de 30 s',d:30,dmin:20,dmax:60,rr:3,rmin:90,f:1.1,pe:[6,15],eff:'Presque à fond',effm:'très dur mais tenu jusqu\'en haut, pas de sprint départ',
+     plan:[5,6,7,5,7,8,9,6,8,9,10,7],ref:'Barnes 2013, groupe 2 : 30 à 45 s sur 15 %, récup 1:3'},
+  l:{l:'Côtes 2 min',lg:'Côtes de 2 min',d:120,dmin:60,dmax:300,rr:2,rmin:120,f:1.0,pe:[5,10],eff:'Dur et régulier',effm:'allure 3 à 5 km, RPE 8 à 9, finir aussi vite qu\'au départ',
+     plan:[4,5,6,4,5,6,7,5,6,7,8,6],ref:'Barnes 2013, groupe 3 : 2 à 2 min 30 sur 10 %, récup 1:2'}};
+var CFK=['c','m','l'],CDROP=.08,CSOL={route:'Route',chemin:'Chemin',herbe:'Herbe',piste:'Piste'},CPE=null;
+function cDef(){return {pentes:[],pid:'',fmt:'c',mode:'tap',d:{c:10,m:30,l:120},raz:{c:'',m:'',l:''},cur:null}}
+function CO(){return S.cotes}
+function cPente(id){var l=CO().pentes;for(var i=0;i<l.length;i++)if(l[i].id===id)return l[i];return null}
+function cAct(){return cPente(CO().pid)||CO().pentes[0]||null}
+function cPct(p){if(!p)return 0;if(+p.m>0&&+p.dp>0)return Math.round(p.dp/p.m*1000)/10;return +p.pct||0}
+/* Minetti 2002 : coût énergétique de la course (J/kg/m) selon la pente i (fraction) */
+function cCr(i){return 155.4*Math.pow(i,5)-30.4*Math.pow(i,4)-43.3*Math.pow(i,3)+46.3*i*i+19.5*i+3.6}
+function cSes(f){return S.seances.filter(function(s){return s.cote&&(!f||f(s))}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0})}
+/* vitesse en montée (m/s) : mesurée sur cette pente (mode pente entière) sinon estimée depuis la VMA */
+function cMeas(p,fmt){if(!p||!(+p.m>0))return 0;var l=cSes(function(s){return s.cote.pid===p.id&&s.cote.fmt===fmt&&s.cote.mode==='tap'&&s.cote.t.length});
+  if(!l.length)return 0;var t=l[l.length-1].cote.t,mn=t.reduce(function(a,b){return a+b},0)/t.length;return mn>0?p.m/mn:0}
+function cEst(p,fmt){var v=R('vma'),i=cPct(p)/100;if(!v||!i)return 0;return v/3.6*CF[fmt].f*cCr(0)/cCr(i)}
+function cSpd(p,fmt){var m=cMeas(p,fmt);return m?{v:m,mes:1}:{v:cEst(p,fmt),mes:0}}
+function cDur(fmt){var d=+CO().d[fmt]||CF[fmt].d;return Math.min(CF[fmt].dmax,Math.max(CF[fmt].dmin,d))}
+/* durée d'une montée : pente entière = longueur / vitesse ; au bip = durée du format */
+function cClimb(p,fmt,mode){if(mode==='bip')return cDur(fmt);var s=cSpd(p,fmt);return p&&+p.m>0&&s.v?p.m/s.v:0}
+function cRec(fmt,t){return Math.max(CF[fmt].rmin,Math.round((t||CF[fmt].d)*CF[fmt].rr/5)*5)}
+function cBest(t){return t.length?Math.min.apply(null,t):0}
+function cDrop(t){if(t.length<3)return 0;var b=cBest(t),l=(t[t.length-1]+t[t.length-2])/2;return b?(l-b)/b:0}
+function cSec(v){return (Math.round(v*10)/10).toFixed(1).replace('.',',')}
+/* étape du cycle de 12 semaines : nombre de séances validées depuis la remise à zéro ; une séance non validée se refait */
+function cStep(fmt){var z=CO().raz[fmt]||'';return cSes(function(s){return s.cote.fmt===fmt&&s.cote.ok&&s.date>=z}).length}
+function cIdx(k){return k<12?k:8+((k-12)%4)}
+function cN(fmt){return CF[fmt].plan[cIdx(cStep(fmt))]}
+function cDeload(i){return i===3||i===7||i===11}
+function cWeek(){var m=monday(today());return cSes(function(s){return s.date>=m}).pop()||null}
+function cTot(p,fmt,mode,n){var t=cClimb(p,fmt,mode)||CF[fmt].d;return 15*60+n*(t+cRec(fmt,t))+8*60}
+function cPctTxt(v){return v?nfmt(v)+' %':'—'}
+function cQual(v){if(!v)return ['','Renseigne longueur et dénivelé'];
+  if(v<3)return ['warn','Trop douce : préfère une autre pente'];if(v<5)return ['','Douce : côtes de 2 min'];
+  if(v<8)return ['ok','Moyenne : côtes de 30 s et de 2 min'];if(v<=15)return ['ok','Raide : idéale pour sprints et 30 s'];
+  if(v<=20)return ['ok','Très raide : sprints courts'];return ['warn','Trop raide pour courir vite']}
+function cMeta(){var c=CO(),p=cAct(),w=cWeek(),f=c.fmt;
+  if(w)return 'Faite cette semaine · '+w.cote.t.length+' montées'+(w.cote.mode==='tap'&&w.cote.t.length?' · meilleure '+cSec(cBest(w.cote.t))+' s':'');
+  if(!p)return 'Choisis ta pente, l\'app prépare la séance et la progression';
+  return CF[f].l+' · '+cN(f)+' montées · '+esc(p.nom)}
+function cIco(){return 'hill'}
+/* ---------- VUE MODULE ---------- */
+function vCotes(){var c=CO(),p=cAct(),f=c.fmt,F=CF[f],md=c.mode,k=cStep(f),ix=cIdx(k),n=F.plan[ix],w=cWeek();
+  PG={t:'Côtes',sub:'',back:{act:'tab',t:'cardio',label:'Cardio'}};
+  var t=cClimb(p,f,md),sp=cSpd(p,f),rc=cRec(f,t),tot=cTot(p,f,md,n);
+  var h='<div class="card"><div class="phero">'+it('hill','c-run','lg')+'<div class="grow"><div class="tags"><span class="tag cat c-run">Course</span><span class="tag">'+F.l+'</span>'+
+    (cDeload(ix)?'<span class="tag ok">semaine allégée</span>':'')+'</div>'+
+    '<div class="k3"><div>Montées<b>'+n+'</b></div><div>Montée<b>'+(t?(md==='bip'?'':'~')+Math.round(t)+' s':'—')+'</b></div><div>Durée<b>'+hlong(tot)+'</b></div></div></div></div>';
+  h+='<p class="s13 muted" style="margin:10px 0 0;line-height:1.4"><b>'+F.eff+'</b> : '+F.effm+'. Redescente en marchant, puis repos jusqu\'à '+mmss(rc)+' depuis le sommet.</p>';
+  if(w)h+='<p class="s13" style="margin:8px 0 0"><span class="tag ok">faite cette semaine</span> '+dRel(w.date)+' · la suivante à partir de lundi.</p>';
+  h+='</div>';
+  h+='<div class="sec">Format</div><div class="seg">'+CFK.map(function(x){return '<button data-act="cofmt" data-v="'+x+'" aria-pressed="'+(f===x)+'">'+CF[x].l+'</button>'}).join('')+'</div>';
+  h+='<div class="seg" style="margin-top:8px"><button data-act="comode" data-v="tap" aria-pressed="'+(md==='tap')+'">Pente entière</button><button data-act="comode" data-v="bip" aria-pressed="'+(md==='bip')+'">Au bip</button></div>';
+  h+='<p class="foot" style="margin:6px 4px 0">'+(md==='tap'?'Tu montes du bas jusqu\'au sommet de ta fiche. Un tap pour partir (3 s de décompte), un tap en haut : chaque montée est chronométrée.':
+    'Durée fixe, téléphone en poche : bip de départ, bip de fin, récup minutée puis décompte sonore. Aucun geste pendant la séance.')+'</p>';
+  if(md==='bip')h+='<div class="list" style="margin-top:8px"><div class="prow"><span class="t">Durée d\'une montée<div class="s12 dim">secondes, '+F.dmin+' à '+F.dmax+'</div></span>'+stp('co_d',cDur(f),'',f==='c'?1:5,1)+'</div></div>';
+  /* pente */
+  h+='<div class="sec">Pente</div>';
+  if(!p)h+='<div class="card"><div class="empty">'+ico('hill')+'<b>Aucune pente</b>Repère une montée sans circulation, de 60 à 300 m, avec un replat en haut. Longueur et dénivelé se lisent sur une appli de carte ou ta montre.</div>'+
+    '<button class="b pri full" data-act="cp-new">Ajouter ma pente</button></div>';
+  else{var pc=cPct(p),q=cQual(pc),in2=pc>=F.pe[0]&&pc<=F.pe[1],dist=md==='bip'&&sp.v?Math.round(sp.v*cDur(f)/5)*5:0;
+    h+='<div class="list">'+li({act:'cp-edit',id:p.id,ic:it('hill','c-run'),t:esc(p.nom),m:(+p.m>0?fmtN(p.m)+' m':'longueur ?')+(+p.dp>0?' · D+ '+fmtN(p.dp)+' m':'')+' · '+cPctTxt(pc)+(p.sol?' · '+CSOL[p.sol]:''),
+      r:'<span class="tag '+(q[0]||'')+'">'+cPctTxt(pc)+'</span>',chev:1})+
+      '<div class="li nc"><span class="grow"><div class="t">'+q[1]+'</div><div class="m">'+F.l+' : idéal entre '+F.pe[0]+' et '+F.pe[1]+' %'+(pc&&!in2?' · format à envisager : '+cFmtFor(pc):'')+'</div></span></div>';
+    if(md==='tap'&&t)h+='<div class="li nc"><span class="grow"><div class="t">Montée '+(sp.mes?'mesurée':'estimée')+' : '+Math.round(t)+' s</div><div class="m">'+
+      (sp.mes?'moyenne de ta dernière séance sur cette pente':'depuis ta VMA et la pente (Minetti 2002), remplacée par tes temps dès la 1re séance')+
+      (t<F.dmin?' · trop courte pour ce format, passe sur Sprints ou au bip':t>F.dmax?' · trop longue : passe au bip ou sur '+cFmtTime(t):'')+'</div></span></div>';
+    if(md==='tap'&&!t)h+='<div class="li nc"><span class="grow"><div class="t">Durée de montée inconnue</div><div class="m">'+(+p.m>0?'renseigne ta VMA dans Réglages ou fais une première séance':'ajoute la longueur de la pente')+'</div></span></div>';
+    if(dist)h+='<div class="li nc"><span class="grow"><div class="t">Repère d\'arrivée vers '+dist+' m</div><div class="m">distance couverte en '+cDur(f)+' s'+(sp.mes?' à ta vitesse mesurée':' (estimation)')+(+p.m>0&&dist>p.m?' · plus long que ta pente : raccourcis la durée':'')+'</div></span></div>';
+    h+=(c.pentes.length>1?c.pentes.filter(function(x){return x.id!==p.id}).map(function(x){return li({act:'cp-pick',id:x.id,ic:it('hill','c-run','sm'),icsm:1,t:esc(x.nom),m:cPctTxt(cPct(x))+(+x.m>0?' · '+fmtN(x.m)+' m':''),r:'<span class="s12 dim">choisir</span>'})}).join(''):'')+
+      li({act:'cp-new',cls:'acc',t:'Ajouter une pente'})+'</div>'}
+  /* déroulé */
+  h+='<div class="sec">Déroulé</div><div class="list">'+
+    li({ic:it('run','c-z2','sm'),icsm:1,t:'Échauffement',m:'12 à 15 min de footing Z2, gammes 2 × 20 m (montées de genoux, talons-fesses), 2 montées progressives à 70 puis 85 %',r:'<span class="num">15\'</span>'})+
+    li({ic:it('hill','c-run','sm'),icsm:1,t:n+' montées · '+F.eff.toLowerCase(),m:(t?(md==='bip'?'':'~')+Math.round(t)+' s chacune':'durée selon ta pente')+' · récup '+mmss(rc)+' (descente marchée comprise)',r:'<span class="num">'+Math.round(n*((t||F.d)+rc)/60)+'\'</span>'})+
+    li({ic:it('walk','c-z2','sm'),icsm:1,t:'Retour au calme',m:'5 à 10 min de footing très facile',r:'<span class="num">8\'</span>'})+'</div>';
+  h+='<p class="foot">Critère d\'arrêt : si deux montées de suite sont plus lentes de 8 % que ta meilleure du jour, la qualité baisse, arrête-toi. La séance compte comme validée quand toutes les montées sont faites sans cette baisse ; sinon la même étape revient la semaine suivante.</p>';
+  /* progression */
+  h+='<div class="sec">Progression · '+F.l+'</div><div class="card"><div class="cgrid">'+F.plan.map(function(v,i){
+    var st=i<Math.min(k,12)?'on':(i===ix?'cur':'');return '<div class="'+st+(cDeload(i)?' dl':'')+'"><small>S'+(i+1)+'</small><b>'+v+'</b></div>'}).join('')+'</div>'+
+    '<p class="s12 dim" style="margin:10px 0 0;line-height:1.4">Une séance par semaine. +1 montée à chaque séance validée, semaine allégée toutes les 4 (S4, S8, S12). Après S12, les 4 dernières semaines tournent en entretien. '+F.ref+'.</p>'+
+    (k?'<button class="b sm gh" style="margin-top:8px" data-act="co-raz">Repartir de S1</button>':'')+'</div>';
+  /* graphique */
+  var all=cSes(function(s){return s.cote.fmt===f}),same=all.filter(function(s){return p&&s.cote.pid===p.id&&s.cote.mode==='tap'&&s.cote.t.length});
+  if(same.length>1){var pts=same.map(function(s){var b=cBest(s.cote.t);return {x:pDate(s.date).getTime(),y:Math.round(b*10)/10,pr:false,tip:{big:cSec(b),u:'s',sm:dMed(s.date)+'<br>'+s.cote.t.length+' montées · moyenne '+cSec(cMean(s.cote.t))+' s'}}});
+    var bst=Math.min.apply(null,pts.map(function(x){return x.y}));pts.forEach(function(x){x.pr=x.y===bst});
+    h+='<div class="card"><div class="ch" style="margin-bottom:6px"><h2 style="font-size:17px">Meilleure montée (s)</h2><span class="s12 dim">'+esc(p.nom)+'</span></div>'+
+      lineChart('ch-co',pts,{yf:function(v){return cSec(v)},aria:'Meilleure montée par séance'})+'</div>'}
+  if(all.length>1){h+='<div class="card"><div class="ch" style="margin-bottom:6px"><h2 style="font-size:17px">Montées par séance</h2><span class="s12 dim">'+F.l+'</span></div>'+
+    barChart('ch-con',all.slice(-12).map(function(s){return {lab:dshort(s.date),segs:[{v:s.cote.t.length,c:s.cote.ok?'--c-run':'--tx3'}],tip:{big:s.cote.t.length,u:'montées',sm:dMed(s.date)+(s.cote.ok?' · validée':' · à refaire')}}}),
+      {h:110,every:Math.max(1,Math.ceil(Math.min(12,all.length)/6)),aria:'Montées par séance'})+'</div>'}
+  var hs=cSes();
+  if(hs.length)h+='<div class="sec">Historique</div><div class="list">'+hs.slice().reverse().slice(0,20).map(sesRow).join('')+'</div>';
+  h+='<div class="list">'+li({act:'co-manual',ic:it('stopwatch','c-ac'),t:'Enregistrer une séance déjà faite',m:'Nombre de montées, temps si tu les as',chev:1})+'</div>';
+  /* science */
+  h+='<div class="sec">Pourquoi ça marche</div><div class="card cosci">'+
+    '<p><b>Barnes et al. 2013</b> (IJSPP) : 20 coureurs entraînés, 6 semaines, 2 séances de côtes par semaine, cinq formats de 8 s sur 18 % à 10-25 min sur 4 %. Le 5 km progresse d\'environ 2 % quel que soit le format ; seuls les sprints courts et raides améliorent l\'économie de course (−2,4 %) et la force au saut.</p>'+
+    '<p><b>Held et al. 2023</b> (Front Physiol) : en intervalles de 5 min à effort maximal, 8 % de pente donne environ 42 % de temps en plus au-dessus de 90 % de VO2max qu\'à plat.</p>'+
+    '<p><b>Gist et al. 2014</b> (Sports Med, méta-analyse) : des sprints répétés, 4 à 6 × 30 s avec 4 min de récup, améliorent la VO2max autant qu\'un entraînement d\'endurance classique, pour bien moins de temps.</p>'+
+    '<p><b>Ferley et al. 2013</b> (JSCR) : côte et plat améliorent tous deux le temps limite à vVO2max, le plat un peu plus. Les côtes complètent le fractionné, elles ne le remplacent pas.</p>'+
+    '<p class="s12 dim">Sécurité : descente toujours en marchant (récup et pas de choc excentrique). Première séance : garde de la marge sur les deux premières montées. Douleur vive au mollet, à l\'ischio ou au tendon d\'Achille : arrêt.</p></div>';
+  return h+'<div style="height:20px"></div>'}
+function cMean(t){return t.length?t.reduce(function(a,b){return a+b},0)/t.length:0}
+function cFmtFor(pc){return pc>=15?CF.c.l:pc>=8?CF.c.l+' ou '+CF.m.l:pc>=5?CF.m.l+' ou '+CF.l.l:CF.l.l}
+function cFmtTime(t){return t<=20?CF.c.l:t<=60?CF.m.l:CF.l.l}
+/* ---------- FICHE PENTE ---------- */
+function cpSheet(id){var p=id?cPente(id):null;CPE={id:id||'',sol:p?p.sol:'route'};
+  var h='<div class="shh">'+it('hill','c-run','lg')+'<div class="grow"><h2>'+(p?'Ma pente':'Nouvelle pente')+'</h2><div class="s">Longueur et dénivelé : appli de carte ou montre</div></div></div>';
+  h+='<div class="field"><span class="lbl">Nom</span><input id="cpn" maxlength="40" value="'+esc(p?p.nom:'')+'" placeholder="ex. Côte du parc"></div>';
+  h+='<div class="list">'+nrow('Longueur','cpm',p&&+p.m>0?p.m:'','m','du bas au sommet')+nrow('Dénivelé','cpd',p&&+p.dp>0?p.dp:'','m','différence d\'altitude')+
+    nrow('Ou pente directe','cpp',p&&!(+p.dp>0)&&+p.pct>0?p.pct:'','%','si tu ne connais pas le dénivelé')+'</div>';
+  h+='<span class="lbl">Revêtement</span><div class="seg">'+Object.keys(CSOL).map(function(k){return '<button data-act="cp-sol" data-v="'+k+'" aria-pressed="'+(CPE.sol===k)+'">'+CSOL[k]+'</button>'}).join('')+'</div>';
+  h+='<div class="field"><span class="lbl">Repères</span><textarea id="cpo" rows="2" maxlength="200" placeholder="Départ au lampadaire, sommet au banc">'+esc(p?p.note:'')+'</textarea></div>';
+  h+='<p class="foot" style="margin:-4px 4px 12px">Bonne pente : 60 à 300 m, régulière, sans circulation ni virage serré, sol stable, replat en haut pour se retourner. 8 à 15 % pour les sprints et les 30 s, 5 à 10 % pour les 2 min.</p>';
+  h+='<button class="b full pri big" data-act="cp-save">Enregistrer</button>'+(p?'<button class="b full dgr" style="margin-top:6px" data-act="cp-del" data-id="'+p.id+'">Supprimer la pente</button>':'');
+  return h}
+function cpSave(){var g=function(i){var e=$('#'+i);return e?e.value:''},nom=g('cpn').trim()||'Ma côte',m=parseFloat(g('cpm'))||0,dp=parseFloat(g('cpd'))||0,pc=parseFloat(g('cpp'))||0;
+  if(!(m>0)&&!(pc>0)&&!(dp>0)){toast('Indique au moins la longueur ou la pente');return}
+  var c=CO(),p=CPE&&CPE.id?cPente(CPE.id):null;
+  if(!p){p={id:uid(),cree:today()};c.pentes.push(p)}
+  p.nom=cleanS(nom).slice(0,40);p.m=Math.round(m);p.dp=Math.round(dp*10)/10;p.pct=dp>0?0:Math.round(pc*10)/10;p.sol=CSOL[CPE&&CPE.sol]?CPE.sol:'route';p.note=cleanS(g('cpo')).slice(0,200);
+  c.pid=p.id;CPE=null;save();closeSheet();hap('ok');toast('Pente enregistrée');paint()}
+/* ---------- SÉANCE EN COURS ---------- */
+function coStart(){var c=CO(),p=cAct();if(T||S.wod||c.cur)return;audioInit();wakeOn();restStop();
+  var f=c.fmt,n=cN(f);
+  c.cur={pid:p?p.id:'',nom:p?p.nom:'Côte',m:p?+p.m||0:0,pct:cPct(p),fmt:f,mode:c.mode,d:cDur(f),n:n,step:cStep(f),est:Math.round(cClimb(p,f,c.mode)||CF[f].d),
+    st:'go',ts:0,t0:Date.now(),t:[],r:[],lc:-1,cdEnd:0,rdy:0};
+  save();window.scrollTo(0,0);paint()}
+function coEl(u){return u&&u.ts?Math.max(0,(Date.now()-u.ts)/1000):0}
+function coRecT(u){var lt=u.t.length?u.t[u.t.length-1]:u.est;return cRec(u.fmt,lt)}
+function coGo(u,ms){u.st='cd';u.cdEnd=Date.now()+ms;u.lc=-1}
+function coUp(u){u.st='up';u.ts=u.cdEnd||Date.now();u.lc=-1;beep(1320,.4,.3);buzz([200]);hap('big')}
+function coTop(u,sec){u.t.push(Math.round(sec*10)/10);beep(1320,.12,.3);setTimeout(function(){beep(1760,.16,.3)},120);hap('big');
+  if(u.t.length>=u.n){coEnd(1);return}u.st='rec';u.ts=Date.now();u.rdy=0;u.lc=-1;save();paint()}
+function coTick(){var u=CO().cur;if(!u||u.st==='end'||u.st==='go')return;var now=Date.now();
+  if(u.st==='cd'){var l=(u.cdEnd-now)/1000;if(l<=0){coUp(u);save();paint();return}
+    var sc=Math.ceil(l);if(sc!==u.lc){u.lc=sc;beep(760,.12,.24);buzz([40])}setTxt('#cocd',String(sc));return}
+  var e=coEl(u);
+  if(u.st==='up'){setTxt('#coclk',u.mode==='bip'?cSec(Math.max(0,u.d-e)):cSec(e));
+    if(u.mode==='bip'){if(e>=u.d){coTop(u,u.d);return}var s2=Math.ceil(u.d-e);if(s2<=3&&s2!==u.lc){u.lc=s2;beep(760,.1,.2)}}return}
+  if(u.st==='rec'){var R0=coRecT(u),left=R0-e;setTxt('#coclk',mmss(Math.abs(left)));
+    if(left<=0&&!u.rdy){u.rdy=1;if(u.mode==='tap'){beep(1040,.2,.3);buzz([90,60,90]);save();paint()}}
+    if(u.mode==='bip'){var s3=Math.ceil(left);if(s3<=5&&s3>0&&s3!==u.lc){u.lc=s3;beep(760,.12,.24);buzz([40])}
+      if(left<=0){u.r.push(Math.round(e));u.cdEnd=now;coUp(u);save();paint()}}}
+}
+function coTap(){var u=CO().cur;if(!u)return;var now=Date.now();if(now-_wt<350)return;_wt=now;
+  if(u.st==='go'){audioInit();coGo(u,u.mode==='bip'?5000:3000);save();paint();return}
+  if(u.st==='cd'){u.cdEnd=now;coUp(u);save();paint();return}
+  if(u.st==='up'&&u.mode==='tap'){coTop(u,coEl(u));return}
+  if(u.st==='rec'){u.r.push(Math.round(coEl(u)));coGo(u,3000);save();paint()}}
+function coEnd(auto){var u=CO().cur;if(!u)return;
+  if(!u.t.length&&u.st!=='up'){CO().cur=null;wakeOff();save();paint();return}
+  if(u.st==='up')u.t.push(Math.round(coEl(u)*10)/10);
+  u.st='end';u.endAt=Date.now();wakeOff();if(auto){beep(1320,.5);setTimeout(function(){beep(880,.6)},320);buzz([300,120,300])}save();paint()}
+function coOk(c){return c.t.length>=c.n&&(c.mode==='bip'||cDrop(c.t)<=CDROP)}
+function coSave(){var u=CO().cur;if(!u)return;var g=function(i){var e=$('#'+i);return e?e.value:''};
+  var cd={pid:u.pid,nom:u.nom,m:u.m,pct:u.pct,fmt:u.fmt,mode:u.mode,d:u.d,n:u.n,t:u.t.slice(),r:u.r.slice(),step:u.step};
+  var rpe=parseInt(g('core'))||null;cd.ok=coOk(cd)&&!(rpe===10&&u.fmt==='l')?1:0;
+  var o={id:uid(),type:'cardio',date:today(),modalite:'Course extérieur',cat:'Course',duree:Math.round(((u.endAt||Date.now())-u.t0)/1000),ann:0,wu:0,cd:0,z2:0,
+    distance:null,kcal:null,watts:null,rpm:null,fc:parseInt(g('cofc'))||null,fcmax:parseInt(g('cofx'))||null,rpe:rpe,note:cleanS(g('cono')),plan:null,cote:cd};
+  S.seances.push(o);if(o.fcmax&&o.fcmax>S.prefs.fcmax)S.prefs.fcmax=o.fcmax;
+  CO().cur=null;save();hap('ok');toast(cd.ok?'Séance validée · étape suivante la semaine prochaine':'Séance enregistrée · même étape la semaine prochaine');go('cotes')}
+function vCoRun(){var u=CO().cur,F=CF[u.fmt],i=u.t.length,e=coEl(u);
+  var h='<div class="runner wod co"><div class="rhead">'+it('hill','c-run','sm')+'<span class="grow"><div class="t ell">'+F.lg+' · '+esc(u.nom)+'</div><div class="m">'+
+    (u.mode==='bip'?u.d+' s au bip':'pente entière')+(u.pct?' · '+nfmt(u.pct)+' %':'')+' · '+F.eff.toLowerCase()+'</div></span></div>';
+  if(u.st==='end')return h+vCoEnd(u)+'</div>';
+  h+='<div class="cobar" aria-hidden="true">'+Array.apply(null,{length:u.n}).map(function(_,j){return '<i class="'+(j<i?'on':(j===i?'cur':''))+'"></i>'}).join('')+'</div>';
+  h+='<div class="wscore"><b>'+Math.min(i+(u.st==='up'?1:0),u.n)+'</b><span>/ '+u.n+' montées</span></div>';
+  var tt=u.t,b=cBest(tt),dr=cDrop(tt);
+  if(u.mode==='tap'&&tt.length)h+='<div class="wk3"><div>Dernière<b>'+cSec(tt[tt.length-1])+'</b><small>s</small></div><div>Meilleure<b>'+cSec(b)+'</b><small>s</small></div><div>Écart<b class="'+(dr>CDROP?'behind':'')+'">'+(tt.length>2?'+'+Math.round(dr*100)+' %':'—')+'</b><small>2 dernières</small></div></div>';
+  if(u.st==='go')h+='<div class="wtap co" data-act="co-tap" role="button" aria-label="Partir">'+it('hill','c-run')+'<div class="l">Au pied de la pente</div><div class="nx">'+(u.mode==='bip'?'5 s de décompte, puis bips : '+u.d+' s de montée, récup minutée, décompte avant chaque départ':'3 s de décompte, puis touche l\'écran en haut')+'</div><div class="ht">touche pour lancer</div></div>';
+  else if(u.st==='cd')h+='<div class="wtap co" data-act="co-tap" role="button" aria-label="Partir maintenant"><div class="s13 muted">Montée '+(i+1)+' dans</div><div class="wcd" id="cocd">'+Math.max(1,Math.ceil((u.cdEnd-Date.now())/1000))+'</div><div class="ht">touche pour partir maintenant</div></div>';
+  else if(u.st==='up')h+='<div class="wtap co up" '+(u.mode==='tap'?'data-act="co-tap" role="button" aria-label="Sommet"':'')+'><div class="s13 muted">Montée '+(i+1)+(u.mode==='bip'?' · reste':'')+'</div><div class="clock sm" id="coclk">'+cSec(u.mode==='bip'?Math.max(0,u.d-e):e)+'</div>'+
+    '<div class="l">'+(u.mode==='tap'?'Sommet : touche':'Monte')+'</div><div class="nx">'+F.eff+(u.mode==='tap'&&b?' · meilleure '+cSec(b)+' s':'')+'</div></div>';
+  else{var R0=coRecT(u),left=R0-e,warn=u.mode==='tap'&&u.fmt!=='l'&&tt.length>2&&dr>CDROP;
+    h+='<div class="wtap co rest'+(u.rdy?' rdy':'')+'" data-act="co-tap" role="button" aria-label="Montée suivante">'+it('walk','c-z2')+
+      '<div class="s13 muted">'+(u.rdy?'Récup faite depuis':'Redescends en marchant · récup')+'</div><div class="n" id="coclk">'+mmss(Math.abs(left))+'</div>'+
+      '<div class="nx">'+(u.mode==='bip'?'départ automatique avec décompte':(u.rdy?'touche au pied de la pente pour la montée '+(i+1):'touche quand tu es en bas (3 s de décompte)'))+'</div></div>';
+    if(warn)h+='<div class="cowarn">Deux montées plus lentes de '+Math.round(dr*100)+' % que ta meilleure : la qualité baisse. Tu peux t\'arrêter là.</div>'}
+  h+='<div class="btns" style="margin-top:10px"><button class="b dgr" data-act="co-stop">Terminer</button></div>';
+  return h+'</div>'}
+function vCoEnd(u){var tt=u.t,c={t:tt,n:u.n,mode:u.mode},ok=coOk(c),dur=((u.endAt||Date.now())-u.t0)/1000;
+  var h='<div class="s13 muted" style="text-align:center;margin-top:18px">'+(tt.length>=u.n?'Séance terminée':'Séance arrêtée')+'</div>';
+  h+='<div class="wscore big co"><b>'+tt.length+'</b><span>/ '+u.n+' montées</span></div>';
+  h+='<p class="s13 muted" style="text-align:center;margin:4px 0 12px">'+(ok?'Validée : étape suivante la semaine prochaine':'Non validée : même étape la semaine prochaine')+'</p>';
+  if(u.mode==='tap'&&tt.length)h+=coChart('ch-coe',tt)+'<div class="grid">'+tile('Meilleure',cSec(cBest(tt)),'s')+tile('Moyenne',cSec(cMean(tt)),'s')+
+    tile('Baisse finale',tt.length>2?'+'+Math.round(cDrop(tt)*100):'—',tt.length>2?'%':'')+tile('Durée',hms(dur),'')+'</div>';
+  else h+='<div class="grid">'+tile('Montées',tt.length,'',u.d+' s chacune')+tile('Durée',hms(dur),'')+'</div>';
+  h+='<div class="list">'+nrow('FC moyenne','cofc','','bpm')+nrow('FC max','cofx','','bpm','pic de la dernière montée')+'</div>'+rpeSel('core',0);
+  h+='<div class="field"><span class="lbl">Note</span><textarea id="cono" rows="2" placeholder="Sensations, météo, sol"></textarea></div>';
+  h+='<div class="btns"><button class="b dgr" data-act="co-discard">Ne pas garder</button><button class="b pri" data-act="co-save">Enregistrer</button></div><div style="height:12px"></div>';
+  return h}
+function coChart(id,tt){var b=cBest(tt);return '<div class="card"><div class="ch" style="margin-bottom:6px"><h2 style="font-size:17px">Temps par montée</h2><span class="s12 dim">touche une barre</span></div>'+
+  barChart(id,tt.map(function(v,j){return {lab:String(j+1),segs:[{v:v,c:v===b?'--c-run':'--tx3'}],tip:{big:cSec(v),u:'s',sm:'montée '+(j+1)+(b?' · +'+Math.round((v-b)/b*100)+' %':'')}}}),
+    {h:110,every:Math.max(1,Math.ceil(tt.length/10)),yf:function(v){return Math.round(v)},aria:'Temps par montée'})+'</div>'}
+function coDetail(s){var c=s.cote,tt=c.t||[],h='';
+  h+='<div class="grid">'+tile('Montées',tt.length,'','sur '+c.n+' · '+(c.ok?'validée':'à refaire'))+tile('Format',CF[c.fmt]?CF[c.fmt].l:'—','',c.mode==='bip'?c.d+' s au bip':'pente entière')+
+    (c.mode==='tap'&&tt.length?tile('Meilleure',cSec(cBest(tt)),'s','moyenne '+cSec(cMean(tt))+' s'):tile('Durée',hms(s.duree||0),''))+
+    tile('Pente',c.pct?nfmt(c.pct):'—',c.pct?'%':'',esc(c.nom||'')+(c.m?' · '+c.m+' m':''))+'</div>';
+  if(c.mode==='tap'&&tt.length>1)h+=coChart('ch-cod',tt);
+  var r=[];if(c.m&&c.pct)r.push(['Dénivelé cumulé',fmtN(tt.length*c.m*c.pct/100)+' m']);if(c.mode==='tap'&&c.m&&tt.length)r.push(['Vitesse moyenne en montée',nfmt(c.m/cMean(tt)*3.6)+' km/h']);
+  if(c.r&&c.r.length)r.push(['Récup moyenne',mmss(cMean(c.r))]);if(s.fc)r.push(['FC moyenne',s.fc+' bpm']);if(s.fcmax)r.push(['FC max',s.fcmax+' bpm']);if(s.rpe)r.push(['RPE',s.rpe+' / 10']);
+  if(r.length)h+='<div class="list">'+r.map(function(x){return li({t:x[0],r:'<span class="num">'+esc(x[1])+'</span>'})}).join('')+'</div>';
+  return h}
+/* saisie après coup */
+function coManual(){var c=CO(),p=cAct(),f=c.fmt;
+  var h='<div class="shh">'+it('hill','c-run','lg')+'<div class="grow"><h2>Séance de côtes</h2><div class="s">'+CF[f].lg+(p?' · '+esc(p.nom):'')+'</div></div></div>';
+  h+='<div class="list">'+nrow('Montées faites','cmn',cN(f),'','prévu : '+cN(f))+nrow('Durée totale','cmd','','min','échauffement compris')+'</div>';
+  h+='<div class="field"><span class="lbl">Temps des montées (facultatif)</span><input id="cmt" inputmode="decimal" placeholder="12,4 12,1 12,6 12,9"></div>';
+  h+='<div class="list">'+nrow('FC moyenne','cmf','','bpm')+nrow('FC max','cmx','','bpm')+'</div>'+rpeSel('cmr',0);
+  h+='<button class="b full pri big" data-act="co-msave">Enregistrer</button>';return h}
+function coMsave(){var c=CO(),p=cAct(),f=c.fmt,g=function(i){var e=$('#'+i);return e?e.value:''},n=Math.max(0,parseInt(g('cmn'))||0);if(!n){toast('Indique le nombre de montées');return}
+  var tt=String(g('cmt')).replace(/,/g,'.').split(/[^0-9.]+/).map(parseFloat).filter(function(v){return v>0&&v<900}).slice(0,40);
+  var mode=tt.length?'tap':'bip',t=tt.length?tt:Array.apply(null,{length:n}).map(function(){return cDur(f)});
+  var cd={pid:p?p.id:'',nom:p?p.nom:'Côte',m:p?+p.m||0:0,pct:cPct(p),fmt:f,mode:mode,d:cDur(f),n:cN(f),t:t,r:[],step:cStep(f)};cd.ok=coOk(cd)?1:0;
+  var rpe=parseInt(g('cmr'))||null,o={id:uid(),type:'cardio',date:today(),modalite:'Course extérieur',cat:'Course',duree:Math.round((parseFloat(g('cmd'))||0)*60)||Math.round(cTot(p,f,mode,n)),ann:0,wu:0,cd:0,z2:0,
+    distance:null,kcal:null,watts:null,rpm:null,fc:parseInt(g('cmf'))||null,fcmax:parseInt(g('cmx'))||null,rpe:rpe,note:'',plan:null,cote:cd};
+  S.seances.push(o);save();closeSheet();hap('ok');toast('Séance enregistrée');paint()}
+
 /* ---------- HISTORIQUE ---------- */
 function vHisto(){
   PG={t:'Historique',sub:S.seances.length+' séances'};
@@ -2871,6 +3136,7 @@ function seanceSheet(id){
     var ex=[];if(s.wu)ex.push(['Échauffement',s.wu+' min']);if(s.cd)ex.push(['Retour au calme',s.cd+' min']);if(s.rpe)ex.push(['RPE',s.rpe+' / 10']);
     if(ex.length)h+='<div class="list">'+ex.map(function(x){return li({t:x[0],r:x[1]})}).join('')+'</div>';
   }else if(s.wod){h+=wodDetail(s);
+  }else if(s.cote){h+=coDetail(s);
   }else{
     var t2=[];
     t2.push(tile('Durée',s.duree?hlong(s.duree):'—',''));
@@ -3240,7 +3506,7 @@ function wodTxt(s){var w=s.wod;if(isSq(w.k))return w.full?hms(s.duree):fmtN(w.re
 function wodGoal(){var p=thP();if(p.cgoal>0)return p.cgoal;var b=wodBest('cindy',p.cver,p.cmin);return b?Math.floor(b.s.wod.reps/30)+1:0}
 function cindyProg(w){var n=w.taps.length;return Math.floor(n/3)+[0,5,15][n%3]/30}
 function setTxt(sel,t){var e=$(sel);if(e&&e.textContent!==t)e.textContent=t}
-function wodStart(k){var p=thP();if(T)return;audioInit();wakeOn();restStop();
+function wodStart(k){var p=thP();if(T||CO().cur)return;audioInit();wakeOn();restStop();
   S.wod={k:k,ver:thVer(k),min:p.cmin,top:p.ltop,goal:k==='cindy'?wodGoal():0,st:'cd',cdEnd:Date.now()+10000,t0:0,off:0,pz:0,taps:[],lc:-1,m1:0,endAt:0};
   if(isSq(k)){S.wod.cfg=sqCfg(k,p);S.wod.seq=k==='wake'?wakeSeq(p,p.wver):homeSeq(p,p.hver);S.wod.rp={}}
   save();window.scrollTo(0,0);paint()}
@@ -3472,7 +3738,7 @@ function vTH(){var p=thP(),k=THK;if(isSq(k))return vTHHome(k);var T0=TH[k],ver=k
 /* ================= BARRE DE REPOS ================= */
 function paintRest(){
   var el=$('#abar');
-  if(!rest.on||T||S.wod){if(el)el.remove();document.body.classList.remove('ab');return}
+  if(!rest.on||T||S.wod||CO().cur){if(el)el.remove();document.body.classList.remove('ab');return}
   var l=(rest.end-Date.now())/1000,r=19,c=2*Math.PI*r;
   if(!el){el=document.createElement('div');el.className='abar';el.id='abar';
     el.innerHTML='<span class="rg"><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="'+r+'" fill="none" stroke="var(--el3)" stroke-width="4"/>'+
@@ -4404,12 +4670,14 @@ function applyTheme(){
 if(MQ&&MQ.addEventListener)MQ.addEventListener('change',function(){if(S.prefs.theme==='auto')applyTheme()});
 function paint(){
   applyTheme();
-  document.body.classList.toggle('run',!!T||!!S.wod);
+  document.body.classList.toggle('run',!!T||!!S.wod||!!CO().cur);
   var oc=$('#cta');if(oc)oc.remove();document.body.classList.remove('cta-on');
   if(T){$('#app').innerHTML=vRunner();$('#nav').innerHTML='';$('#tbk').style.display='none';tick();scrollRunner();return}
   if(S.wod){var ys=$('.runner.wod')?$('.runner.wod').scrollTop:0;$('#app').innerHTML=vWod();$('#nav').innerHTML='';$('#tbk').style.display='none';wodTick();
     var rw=$('.runner.wod');if(rw&&S.wod&&S.wod.st==='end')rw.scrollTop=ys;return}
-  var v=TAB==='bilan'?vBilan():TAB==='renfo'?vRenfo():TAB==='cardio'?vCardio():TAB==='histo'?vHisto():TAB==='exos'?vExos():TAB==='th'?vTH():TAB==='obj'?vObj():TAB==='prog'?vProg():TAB==='rplan'?vRplan():TAB==='rpnew'?vRpnew():TAB==='cap'?vCap():TAB==='halt'?vHalt():vReg();
+  if(CO().cur){var cy=$('.runner.co')?$('.runner.co').scrollTop:0;$('#app').innerHTML=vCoRun();$('#nav').innerHTML='';$('#tbk').style.display='none';coTick();
+    var rc=$('.runner.co');if(rc&&CO().cur&&CO().cur.st==='end')rc.scrollTop=cy;return}
+  var v=TAB==='bilan'?vBilan():TAB==='renfo'?vRenfo():TAB==='cardio'?vCardio():TAB==='histo'?vHisto():TAB==='exos'?vExos():TAB==='th'?vTH():TAB==='obj'?vObj():TAB==='prog'?vProg():TAB==='rplan'?vRplan():TAB==='rpnew'?vRpnew():TAB==='cap'?vCap():TAB==='halt'?vHalt():TAB==='cotes'?vCotes():vReg();
   $('#app').innerHTML=(PG.nolt?'':'<h1 class="lt"><span>'+esc(PG.t)+'</span>'+(PG.sub?'<span class="dt">'+esc(PG.sub)+'</span>':'')+'</h1>')+v;
   if(_vfade){_vfade=0;$('#app').classList.remove('fade');void $('#app').offsetWidth;$('#app').classList.add('fade')}
   $('#ttl').textContent=PG.t;
@@ -4417,7 +4685,7 @@ function paint(){
   if(PG.back){bk.style.display='';bk.setAttribute('data-act',PG.back.act);if(PG.back.t)bk.setAttribute('data-t',PG.back.t);else bk.removeAttribute('data-t');
     bk.innerHTML=SVGI.back+'<span>'+esc(PG.back.label)+'</span>'}else bk.style.display='none';
   $('#tsub').textContent=PG.back?'':(PG.sub||'');
-  var navT=TAB==='exos'?EXFROM:(TAB==='th'?THFROM:(TAB==='obj'?OBJFROM:(TAB==='prog'?'renfo':(TAB==='rplan'||TAB==='rpnew'?'cardio':(TAB==='cap'?'bilan':TAB==='halt'?'renfo':TAB)))));
+  var navT=TAB==='exos'?EXFROM:(TAB==='th'?THFROM:(TAB==='obj'?OBJFROM:(TAB==='prog'?'renfo':(TAB==='rplan'||TAB==='rpnew'||TAB==='cotes'?'cardio':(TAB==='cap'?'bilan':TAB==='halt'?'renfo':TAB)))));
   $('#nav').innerHTML=NAVS.map(function(n){return '<button data-act="tab" data-t="'+n[0]+'" aria-current="'+(navT===n[0])+'" aria-label="'+n[1]+'"><svg viewBox="0 0 24 24"><path d="'+n[2]+'"/></svg><span class="lb">'+n[1]+'</span>'+
     (n[0]==='renfo'&&S.cur&&TAB!=='renfo'?'<span class="dotlive"></span>':'')+'</button>'}).join('');
   navPos();
@@ -4425,6 +4693,11 @@ function paint(){
     var c0=document.createElement('div');c0.className='cta';c0.id='cta';
     c0.innerHTML='<button class="b pri big grow" data-act="th-start">Démarrer '+esc(TH[THK].nom)+'</button>';
     document.body.appendChild(c0);document.body.classList.add('cta-on');
+  }
+  if(TAB==='cotes'&&cAct()){
+    var c1=document.createElement('div');c1.className='cta';c1.id='cta';
+    c1.innerHTML='<button class="b pri big grow" data-act="co-start">Démarrer · '+cN(CO().fmt)+' montées</button>';
+    document.body.appendChild(c1);document.body.classList.add('cta-on');
   }
   if(TAB==='cardio'&&CFG.fmt){
     var c=document.createElement('div');c.className='cta';c.id='cta';
@@ -4476,6 +4749,23 @@ document.addEventListener('click',function(ev){
   case 'thk': THK=b.dataset.v;hap('tap');paint(); break;
   case 'thv': if(THK==='cindy')S.prefs.th.cver=b.dataset.v;else if(THK==='home')S.prefs.th.hver=b.dataset.v;else if(THK==='wake')S.prefs.th.wver=b.dataset.v;else S.prefs.th.lver=b.dataset.v;save();hap('tap');paint(); break;
   case 'th-start': if(S.wod)break;wodStart(THK); break;
+  /* Côtes */
+  case 'cofmt': CO().fmt=b.dataset.v;save();hap('tap');paint(); break;
+  case 'comode': CO().mode=b.dataset.v==='bip'?'bip':'tap';save();hap('tap');paint(); break;
+  case 'cp-new': openSheet(cpSheet('')); break;
+  case 'cp-edit': openSheet(cpSheet(id)); break;
+  case 'cp-pick': CO().pid=id;save();hap('sel');paint(); break;
+  case 'cp-sol': if(CPE){CPE.sol=b.dataset.v;b.parentNode.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});hap('tap')} break;
+  case 'cp-save': cpSave(); break;
+  case 'cp-del': ask({t:'Supprimer cette pente ?',m:'Les séances faites restent dans l\'historique.',ok:'Supprimer',danger:1}).then(function(ok){if(!ok)return;var c3=CO();c3.pentes=c3.pentes.filter(function(x){return x.id!==id});if(c3.pid===id)c3.pid=c3.pentes[0]?c3.pentes[0].id:'';save();closeSheet();paint()}); break;
+  case 'co-raz': ask({t:'Repartir de S1 ?',m:'Le cycle de ce format reprend à la première semaine. L\'historique est conservé.',ok:'Repartir'}).then(function(ok){if(!ok)return;CO().raz[CO().fmt]=addDays(today(),1);save();paint()}); break;
+  case 'co-start': coStart(); break;
+  case 'co-tap': coTap(); break;
+  case 'co-stop': ask({t:'Terminer la séance ?',m:'Les montées faites sont gardées.',ok:'Terminer'}).then(function(ok){if(ok)coEnd(0)}); break;
+  case 'co-save': coSave(); break;
+  case 'co-discard': ask({t:'Ne pas garder ?',m:'La séance ne sera pas enregistrée.',ok:'Ne pas garder',danger:1}).then(function(ok){if(!ok)return;CO().cur=null;wakeOff();save();paint()}); break;
+  case 'co-manual': openSheet(coManual()); break;
+  case 'co-msave': coMsave(); break;
   case 'w-tap': wodTap(); break;
   case 'w-less': {var wl=$('#wless');if(wl)openKp(wl); break}
   case 'w-go': if(S.wod&&S.wod.st==='cd'){S.wod.cdEnd=Date.now();wodTick()} break;
@@ -4584,7 +4874,7 @@ document.addEventListener('click',function(ev){
     openSheet(cardioForm({modalite:CFG.modalite,duree:pl2.reduce(function(a,p){return a+p.s},0),note:CFG.nom||fl.nom,plan:pl2,cat:CFG.cat||fl.cat,est:'durée prévue, ajuste si besoin',lib:CFG.lib||null})); break}
   case 'annx': {var cb=$('#cann');cb.checked=!cb.checked;b.querySelector('.sw').setAttribute('aria-checked',cb.checked);hap('tap'); break}
   case 'cardio-save': {var o2=readCardio(),eid2=$('#cedit')?$('#cedit').value:'';
-    if(eid2){var t0=seanceById(eid2);if(t0){o2.id=eid2;o2.type='cardio';o2.plan=t0.plan;if(t0.wod)o2.wod=t0.wod;if(t0.lib)o2.lib=t0.lib;if(t0.efft)o2.efft=t0.efft;if(t0.effr)o2.effr=t0.effr;if(!o2.lib)delete o2.lib;if(!o2.eff)delete o2.eff;
+    if(eid2){var t0=seanceById(eid2);if(t0){o2.id=eid2;o2.type='cardio';o2.plan=t0.plan;if(t0.wod)o2.wod=t0.wod;if(t0.cote)o2.cote=t0.cote;if(t0.lib)o2.lib=t0.lib;if(t0.efft)o2.efft=t0.efft;if(t0.effr)o2.effr=t0.effr;if(!o2.lib)delete o2.lib;if(!o2.eff)delete o2.eff;
       for(var q2=0;q2<S.seances.length;q2++)if(S.seances[q2].id===eid2)S.seances[q2]=o2;
       save();closeSheet();toast('Séance modifiée');paint();break}}
     saveCardio(o2); break}
@@ -4735,6 +5025,8 @@ document.addEventListener('input',function(ev){
       if(c||(+s.dm>0)!==!!c)sheetRefresh(stSheet(i));},500)}
     if(f==='i'){var c2=$('#stcalc');if(c2)c2.textContent=mmss(stSec(CFG.stations[i]))}
     return}
+  if(t.id==='co_d'){var cf=CF[CO().fmt],dv=Math.min(cf.dmax,Math.max(cf.dmin,parseInt(t.value)||cf.d));CO().d[CO().fmt]=dv;save();clearTimeout(_pt);
+    _pt=setTimeout(function(){if(TAB==='cotes'){var y=window.scrollY;paint();window.scrollTo(0,y)}},450);return}
   if(t.id&&t.id.indexOf('th_')===0){var key=t.id.slice(3),lim={cmin:[1,60],cgoal:[0,99],ltop:[2,10],hset:[1,8],hpu:[1,40],hlr:[1,40],hpp:[1,80],hrest:[0,10],hsq:[0,300],wset:[1,10],wsw:[1,60],wpp:[1,60],wkg:[0,48],wrest:[0,300]}[key],v=parseInt(t.value)||0;
     if(lim){v=Math.min(lim[1],Math.max(lim[0],v));if(String(v)!==t.value&&ev.isTrusted===false)t.value=v;S.prefs.th[key]=v;save();clearTimeout(_pt);
       _pt=setTimeout(function(){if(TAB==='th'){var y=window.scrollY;paint();window.scrollTo(0,y)}},450)}return}
