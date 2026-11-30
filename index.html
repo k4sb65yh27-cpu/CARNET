@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-JAsoxdaqsEJMYQua8noyChL2QbtZwIgCnIi9FzZ7+oY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-bDuVVIZ5q2w8RRnBu2ziGdqt23yK7nUjN/40KWwF5cI='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark light">
@@ -1018,7 +1018,7 @@ function migrate(s){
   else{var cdf=cDef();for(var ck in cdf)if(s.cotes[ck]===undefined)s.cotes[ck]=cdf[ck];
     if(!Array.isArray(s.cotes.pentes))s.cotes.pentes=[];s.cotes.pentes=s.cotes.pentes.filter(function(p){return p&&p.id});
     s.cotes.pentes.forEach(function(p){p.nom=String(p.nom||'Ma côte');p.m=+p.m||0;p.dp=+p.dp||0;p.pct=+p.pct||0;if(!p.sol)p.sol='route';if(p.note===undefined)p.note=''});
-    if(['c','m','l'].indexOf(s.cotes.fmt)<0)s.cotes.fmt='c';if(s.cotes.mode!=='bip')s.cotes.mode='tap';
+    if(['c','m','l'].indexOf(s.cotes.fmt)<0)s.cotes.fmt='c';if(['tap','bip','watch'].indexOf(s.cotes.mode)<0)s.cotes.mode='tap';
     ['d','raz'].forEach(function(z){if(!s.cotes[z]||typeof s.cotes[z]!=='object')s.cotes[z]=cdf[z];for(var q in cdf[z])if(s.cotes[z][q]===undefined)s.cotes[z][q]=cdf[z][q]});
     var cu=s.cotes.cur;if(cu&&!(Array.isArray(cu.t)&&Array.isArray(cu.r)&&cu.n>0&&cu.fmt))s.cotes.cur=null}
   s.seances.forEach(function(x){var c=x.cote;if(!c)return;if(!Array.isArray(c.t))c.t=[];if(!Array.isArray(c.r))c.r=[];c.t=c.t.map(Number).filter(function(v){return v>0});c.r=c.r.map(Number)});
@@ -2911,7 +2911,7 @@ function cMeta(){var c=CO(),p=cAct(),w=cWeek(),f=c.fmt;
   return CF[f].l+' · '+cN(f)+' montées · '+esc(p.nom)}
 function cIco(){return 'hill'}
 /* ---------- VUE MODULE ---------- */
-function vCotes(){var c=CO(),p=cAct(),f=c.fmt,F=CF[f],md=c.mode,k=cStep(f),ix=cIdx(k),n=F.plan[ix],w=cWeek();
+function vCotes(){var c=CO(),p=cAct(),f=c.fmt,F=CF[f],md=c.mode==='bip'?'bip':'tap',wt=c.mode==='watch',k=cStep(f),ix=cIdx(k),n=F.plan[ix],w=cWeek();
   PG={t:'Côtes',sub:'',back:{act:'tab',t:'cardio',label:'Cardio'}};
   var t=cClimb(p,f,md),sp=cSpd(p,f),rc=cRec(f,t),tot=cTot(p,f,md,n);
   var h='<div class="card"><div class="phero">'+it('hill','c-run','lg')+'<div class="grow"><div class="tags"><span class="tag cat c-run">Course</span><span class="tag">'+F.l+'</span>'+
@@ -2921,9 +2921,10 @@ function vCotes(){var c=CO(),p=cAct(),f=c.fmt,F=CF[f],md=c.mode,k=cStep(f),ix=cI
   if(w)h+='<p class="s13" style="margin:8px 0 0"><span class="tag ok">faite cette semaine</span> '+dRel(w.date)+' · la suivante à partir de lundi.</p>';
   h+='</div>';
   h+='<div class="sec">Format</div><div class="seg">'+CFK.map(function(x){return '<button data-act="cofmt" data-v="'+x+'" aria-pressed="'+(f===x)+'">'+CF[x].l+'</button>'}).join('')+'</div>';
-  h+='<div class="seg" style="margin-top:8px"><button data-act="comode" data-v="tap" aria-pressed="'+(md==='tap')+'">Pente entière</button><button data-act="comode" data-v="bip" aria-pressed="'+(md==='bip')+'">Au bip</button></div>';
-  h+='<p class="foot" style="margin:6px 4px 0">'+(md==='tap'?'Tu montes du bas jusqu\'au sommet de ta fiche. Un tap pour partir (3 s de décompte), un tap en haut : chaque montée est chronométrée.':
+  h+='<div class="seg" style="margin-top:8px"><button data-act="comode" data-v="tap" aria-pressed="'+(c.mode==='tap')+'">Pente entière</button><button data-act="comode" data-v="bip" aria-pressed="'+(c.mode==='bip')+'">Au bip</button><button data-act="comode" data-v="watch" aria-pressed="'+wt+'">Montre</button></div>';
+  h+='<p class="foot" style="margin:6px 4px 0">'+(wt?'Sans téléphone : tu cours avec ta montre (entraînement personnalisé à créer une fois, voir la fiche), puis tu reportes ici le temps de chaque montée, la FC et le RPE.':md==='tap'?'Tu montes du bas jusqu\'au sommet de ta fiche. Un tap pour partir (3 s de décompte), un tap en haut : chaque montée est chronométrée.':
     'Durée fixe, téléphone en poche : bip de départ, bip de fin, récup minutée puis décompte sonore. Aucun geste pendant la séance.')+'</p>';
+  if(wt)h+='<div class="list" style="margin-top:8px">'+li({act:'co-watch',ic:it('stopwatch','c-run'),t:'Fiche Apple Watch',m:'Les étapes de la séance de cette semaine, à recopier dans l\'app Exercice',chev:1})+'</div>';
   if(md==='bip')h+='<div class="list" style="margin-top:8px"><div class="prow"><span class="t">Durée d\'une montée<div class="s12 dim">secondes, '+F.dmin+' à '+F.dmax+'</div></span>'+stp('co_d',cDur(f),'',f==='c'?1:5,1)+'</div></div>';
   /* pente */
   h+='<div class="sec">Pente</div>';
@@ -3075,18 +3076,33 @@ function coDetail(s){var c=s.cote,tt=c.t||[],h='';
   return h}
 /* saisie après coup */
 function coManual(){var c=CO(),p=cAct(),f=c.fmt;
-  var h='<div class="shh">'+it('hill','c-run','lg')+'<div class="grow"><h2>Séance de côtes</h2><div class="s">'+CF[f].lg+(p?' · '+esc(p.nom):'')+'</div></div></div>';
-  h+='<div class="list">'+nrow('Montées faites','cmn',cN(f),'','prévu : '+cN(f))+nrow('Durée totale','cmd','','min','échauffement compris')+'</div>';
-  h+='<div class="field"><span class="lbl">Temps des montées (facultatif)</span><input id="cmt" inputmode="decimal" placeholder="12,4 12,1 12,6 12,9"></div>';
-  h+='<div class="list">'+nrow('FC moyenne','cmf','','bpm')+nrow('FC max','cmx','','bpm')+'</div>'+rpeSel('cmr',0);
+  var h='<div class="shh">'+it('hill','c-run','lg')+'<div class="grow"><h2>Séance de côtes</h2><div class="s">'+CF[f].lg+(p?' · '+esc(p.nom):'')+' · étape S'+(cIdx(cStep(f))+1)+'</div></div></div>';
+  h+='<div class="field"><span class="lbl">Date</span><input id="cmdt" type="date" value="'+today()+'" max="'+today()+'"></div>';
+  h+='<div class="list">'+nrow('Montées faites','cmn',cN(f),'','prévu : '+cN(f))+'</div>';
+  h+='<div class="field"><span class="lbl">Temps de chaque montée, en secondes</span><input id="cmt" inputmode="decimal" placeholder="31,2 30,8 31,5 32,0 32,4"><div class="s12 dim" style="margin-top:4px">Montre : durées des étapes « Travail » de la séance. Vide si tu ne les as pas.</div></div>';
+  h+='<div class="list">'+nrow('Récup moyenne','cmrc','','s','facultatif')+nrow('Durée totale','cmd','','min','échauffement compris')+nrow('FC moyenne','cmf','','bpm')+nrow('FC max','cmx','','bpm','pic de la séance')+'</div>'+rpeSel('cmr',0);
+  h+='<div class="field"><span class="lbl">Note</span><textarea id="cmno" rows="2" placeholder="Sensations, météo, sol"></textarea></div>';
   h+='<button class="b full pri big" data-act="co-msave">Enregistrer</button>';return h}
 function coMsave(){var c=CO(),p=cAct(),f=c.fmt,g=function(i){var e=$('#'+i);return e?e.value:''},n=Math.max(0,parseInt(g('cmn'))||0);if(!n){toast('Indique le nombre de montées');return}
   var tt=String(g('cmt')).replace(/,/g,'.').split(/[^0-9.]+/).map(parseFloat).filter(function(v){return v>0&&v<900}).slice(0,40);
+  /* temps saisis : ils font foi (une montée = un temps) ; sinon n montées à la durée du format */
   var mode=tt.length?'tap':'bip',t=tt.length?tt:Array.apply(null,{length:n}).map(function(){return cDur(f)});
-  var cd={pid:p?p.id:'',nom:p?p.nom:'Côte',m:p?+p.m||0:0,pct:cPct(p),fmt:f,mode:mode,d:cDur(f),n:cN(f),t:t,r:[],step:cStep(f)};cd.ok=coOk(cd)?1:0;
-  var rpe=parseInt(g('cmr'))||null,o={id:uid(),type:'cardio',date:today(),modalite:'Course extérieur',cat:'Course',duree:Math.round((parseFloat(g('cmd'))||0)*60)||Math.round(cTot(p,f,mode,n)),ann:0,wu:0,cd:0,z2:0,
-    distance:null,kcal:null,watts:null,rpm:null,fc:parseInt(g('cmf'))||null,fcmax:parseInt(g('cmx'))||null,rpe:rpe,note:'',plan:null,cote:cd};
-  S.seances.push(o);save();closeSheet();hap('ok');toast('Séance enregistrée');paint()}
+  var rc=parseInt(g('cmrc'))||0,dt=/^\d{4}-\d{2}-\d{2}$/.test(g('cmdt'))&&g('cmdt')<=today()?g('cmdt'):today();
+  var cd={pid:p?p.id:'',nom:p?p.nom:'Côte',m:p?+p.m||0:0,pct:cPct(p),fmt:f,mode:mode,d:cDur(f),n:cN(f),t:t,r:rc?t.slice(1).map(function(){return rc}):[],step:cStep(f),src:c.mode==='watch'?'montre':'saisie'};
+  cd.ok=coOk(cd)?1:0;
+  var rpe=parseInt(g('cmr'))||null,o={id:uid(),type:'cardio',date:dt,modalite:'Course extérieur',cat:'Course',duree:Math.round((parseFloat(g('cmd'))||0)*60)||Math.round(cTot(p,f,mode,n)),ann:0,wu:0,cd:0,z2:0,
+    distance:null,kcal:null,watts:null,rpm:null,fc:parseInt(g('cmf'))||null,fcmax:parseInt(g('cmx'))||null,rpe:rpe,note:cleanS(g('cmno')).slice(0,500),plan:null,cote:cd};
+  S.seances.push(o);if(o.fcmax&&o.fcmax>S.prefs.fcmax)S.prefs.fcmax=o.fcmax;save();closeSheet();hap('ok');toast(cd.ok?'Séance validée · étape suivante':'Séance enregistrée · même étape la prochaine fois');paint()}
+/* fiche Apple Watch : entraînement personnalisé à créer une fois dans l'app Exercice */
+function coWatch(){var c=CO(),p=cAct(),f=c.fmt,F=CF[f],n=cN(f),tc=cClimb(p,f,'tap')||cDur(f),rc=cRec(f,tc),w=Math.max(0,rc-0);
+  var L=[li({t:'Échauffement',m:'Durée 15 min · footing Z2, gammes, 2 montées progressives'}),
+    li({t:'Bloc × '+n,m:'<b>Travail</b> : Ouvert (tu passes à la récup une fois en haut) · '+esc(F.eff.toLowerCase())+', environ '+Math.round(tc)+' s<br><b>Récupération</b> : Durée '+mmss(w)+' · redescente en marchant, puis attente au pied'}),
+    li({t:'Retour au calme',m:'Durée 8 min · footing très facile'})];
+  return '<div class="shh">'+it('hill','c-run','lg')+'<div class="grow"><h2>Fiche Apple Watch</h2><div class="s">'+F.lg+(p?' · '+esc(p.nom):'')+' · S'+(cIdx(cStep(f))+1)+'</div></div></div>'+
+    '<p class="s13 muted" style="margin:0 0 12px;line-height:1.4">App Exercice de la montre : Course en extérieur, menu, Créer un entraînement, Personnalisé. Reproduis ces étapes dans cet ordre. Chaque semaine, seul le nombre de répétitions du bloc change.</p>'+
+    '<div class="list">'+L.join('')+'</div>'+
+    '<p class="foot" style="margin:-4px 4px 14px">Après la séance : dans l\'app Forme de l\'iPhone, ouvre la séance et relève la durée de chaque étape Travail, la FC moyenne et la FC max, puis touche « Saisir la séance faite » ici.</p>'+
+    '<button class="b full" data-act="close">Fermer</button>'}
 
 /* ---------- HISTORIQUE ---------- */
 function vHisto(){
@@ -4696,7 +4712,7 @@ function paint(){
   }
   if(TAB==='cotes'&&cAct()){
     var c1=document.createElement('div');c1.className='cta';c1.id='cta';
-    c1.innerHTML='<button class="b pri big grow" data-act="co-start">Démarrer · '+cN(CO().fmt)+' montées</button>';
+    c1.innerHTML=CO().mode==='watch'?'<button class="b pri big grow" data-act="co-manual">Saisir la séance faite</button>':'<button class="b pri big grow" data-act="co-start">Démarrer · '+cN(CO().fmt)+' montées</button>';
     document.body.appendChild(c1);document.body.classList.add('cta-on');
   }
   if(TAB==='cardio'&&CFG.fmt){
@@ -4751,7 +4767,8 @@ document.addEventListener('click',function(ev){
   case 'th-start': if(S.wod)break;wodStart(THK); break;
   /* Côtes */
   case 'cofmt': CO().fmt=b.dataset.v;save();hap('tap');paint(); break;
-  case 'comode': CO().mode=b.dataset.v==='bip'?'bip':'tap';save();hap('tap');paint(); break;
+  case 'comode': CO().mode=['bip','watch'].indexOf(b.dataset.v)>=0?b.dataset.v:'tap';save();hap('tap');paint(); break;
+  case 'co-watch': openSheet(coWatch()); break;
   case 'cp-new': openSheet(cpSheet('')); break;
   case 'cp-edit': openSheet(cpSheet(id)); break;
   case 'cp-pick': CO().pid=id;save();hap('sel');paint(); break;
