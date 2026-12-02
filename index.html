@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-N1D6sKu1iHfncASIEt9H2ykvpppHQdo0W+lbTI4e224='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-pfQMRVmNSduZ4zpf1j5RtqA6Uh8H/6f/dMrxZWZaR9k='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark light">
@@ -907,6 +907,15 @@ ol.fgol{margin:0 0 14px;padding:14px 16px 14px 36px;font-size:14px;line-height:1
 .pmu{display:grid;grid-template-columns:118px 1fr 28px;align-items:center;gap:8px;font-size:14px;padding:4px 0}.pmu i{height:10px;border-radius:6px;background:var(--el2);overflow:hidden}.pmu em{display:block;height:100%;border-radius:6px;background:var(--c-mus)}.pmu b{text-align:right;font-variant-numeric:tabular-nums}
 .tag.prt{background:color-mix(in srgb,var(--c-erg) 18%,transparent);color:var(--c-erg)}
 .rpb{height:4px;border-radius:3px;background:var(--el2);margin:6px 0 2px;overflow:hidden}.rpb i{display:block;height:100%;background:var(--ac);border-radius:3px;transition:width .4s}
+.wtap.hf{text-align:left;padding:14px 16px 12px;min-height:46vh;display:flex;flex-direction:column}
+.hfh{display:flex;align-items:center;gap:6px;margin-bottom:8px}.wtap .hfh .tag.hsd{background:var(--ac);color:var(--act);opacity:1}
+.hfl{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-evenly;counter-reset:hf}
+.hfl li{display:flex;align-items:baseline;gap:10px;font-size:22px;font-weight:640;line-height:1.2;padding:6px 8px;border-radius:10px;counter-increment:hf;transition:background .3s}
+.hfl li:before{content:counter(hf);font-size:13px;color:var(--tx3);min-width:16px;font-variant-numeric:tabular-nums}
+.hfl li b{font-size:24px;font-variant-numeric:tabular-nums;color:var(--c-hyb)}.hfl li small{font-size:13px;color:var(--tx3);font-weight:500}
+.hfl li.gd{background:var(--acs)}
+.wtap.hf .ht{position:static;margin-top:10px;text-align:center;transform:none}
+.wtap.hf .hfh{width:100%}
 </style>
 </head>
 <body>
@@ -934,7 +943,7 @@ function hlong(s){s=Math.round(s/60);var h=Math.floor(s/60),m=s%60;
 function nfmt(v){return (Math.round(v*10)/10).toString().replace('.',',')}
 
 /* ================= STATE ================= */
-var KEY='carnet-v1', SCHEMA=22, VERSION='1.22.0';
+var KEY='carnet-v1', SCHEMA=23, VERSION='1.23.0';
 /* ================= HALTÉROPHILIE (schéma 18) =================
    RM1 par mouvement (S.halt.rm[k]={v,d}), matériel (barre, colliers, disques cochés), constructeur de séance par blocs en % du RM1,
    programmes « methode:'pct' » (chaque exercice : hm = RM de référence, pct[] par série), partage en % par fichier ou lien (#p=).
@@ -1912,7 +1921,9 @@ function promptFallback(t){ openSheet('<h2>Séance</h2><div style="height:10px">
 /* ================= ONBOARDING ================= */
 var KONB='carnet-onb', KVER='carnet-ver', KNVU='carnet-notes-vu', MAJDE='';
 /* Registre des nouveautés : une entrée par version, la plus récente en tête. [pictogramme, titre, texte] */
-var NEWS=[{v:'1.22.0',l:[
+var NEWS=[{v:'1.23.0',l:[
+  ['kb','Routines mains libres','Réglage Comptage > Par tour : tout le tour reste affiché en grand, un seul tap n\'importe où à la fin du tour (ou au changement de main), bip à chaque minute, annonce à 5 min et 1 min de la fin d\'un AMRAP. À la fin, tu corriges les tours et ajoutes les mouvements du tour entamé.']]},
+  {v:'1.22.0',l:[
   ['kb','Formats de routine','Tours, AMRAP, EMOM (tout le tour ou un mouvement par intervalle) et intervalles travail / récup. Schéma de reps (10-8-6-4-2, 21-15-9) et time cap. Mode un côté puis l\'autre : toute la séquence d\'un bras, puis de l\'autre. Le texte collé reconnaît ces formats.'],
   ['kbswing','Bibliothèque d\'entraînements','Routines > Bibliothèque : 48 entraînements écrits pour Carnet, par partie du corps, matériel et format, à copier dans tes routines.'],
   ['stopwatch','Calendrier d\'activité','Historique : le mois en un coup d\'œil, séances de la semaine et du mois, records sur 30 jours, badge des records sur chaque séance.'],
@@ -3298,22 +3309,22 @@ function rtSig(r){var a=[r.tours,r.rest,r.rx,r.kg,r.opt?1:0,r.items.filter(funct
 function rtStep(m,o){var s={n:m.n,r:m.r,u:m.u,sl:m.sl,ic:m.ic,d:m.d,o:m.pos==='o'?1:0};for(var k in o)s[k]=o[k];if(s.sd)s.sl='';
   s.reps=s.u==='r'?s.r*(s.sl?2:1):0;if(s.u==='s'){s.hold=1;s.rest=s.r}return s}
 function rtTot(q){return q.reduce(function(a,x){return a+(x.rest?0:x.reps)},0)}
-function rtStart(id){var r=rtGet(id);if(!r||T||S.wod||CO().cur)return;var q=rtSeq(r);
+function rtStart(id){var r=rtGet(id);if(!r||T||S.wod||CO().cur)return;var q=rtSeq(r);if(r.ml&&rtHfOk(r))q=rtGroup(q);
   if(!q.some(function(x){return !x.rest||x.hold})){toast('Ajoute au moins un mouvement au tour');return}
   audioInit();wakeOn();restStop();
   S.wod={k:'rt',rid:r.id,nom:r.nom,ver:'rx',kg:r.kg,tours:r.tours,ic:(rtOf(r,'t')[0]||{}).ic||'kb',goal:0,st:'cd',cdEnd:Date.now()+10000,t0:0,off:0,pz:0,taps:[],lc:-1,m1:0,endAt:0,
-    cfg:rtSig(r),seq:q,rp:{},pq:{},tot:rtTot(q),fmt:r.fmt||'tours',fx:rtFmtTxt(r),cap:r.fmt==='emom'||r.fmt==='int'?0:(r.cap||0),loop:r.fmt==='amrap'?1:0};
+    cfg:rtSig(r),seq:q,rp:{},pq:{},tot:rtTot(q),fmt:r.fmt||'tours',fx:rtFmtTxt(r),cap:r.fmt==='emom'||r.fmt==='int'?0:(r.cap||0),loop:r.fmt==='amrap'?1:0,ml:r.ml&&rtHfOk(r)?1:0,gd:r.gd?1:0,mb:0};
   save();window.scrollTo(0,0);paint()}
 /* pause active : mouvement coché pendant la pause, la pause continue de tourner */
 function rtPm(i){var w=S.wod;if(!w||w.k!=='rt'||w.st!=='run')return;var n=w.taps.length,x=wStep(w,n);if(!x||!x.pm||!x.pm[i])return;
   w.pq=w.pq||{};var key=n+'.'+i;if(w.pq[key]!==undefined){delete w.pq[key];hap('warn')}else{w.pq[key]=x.pm[i].reps;beep(1040,.07,.22);hap('ok')}save();paint()}
 function rtPq(w){var t=0;Object.keys(w.pq||{}).forEach(function(k){if(+k.split('.')[0]<=w.taps.length)t+=+w.pq[k]||0});return t}
 function rtAgg(w){var o=[],ix={};function add(n,v,u){var k=n+'|'+u;if(ix[k]===undefined){ix[k]=o.length;o.push([n,0,u])}o[ix[k]][1]+=v}
-  w.taps.forEach(function(t,i){var y=wStep(w,i);if(!y||(y.rest&&!y.hold))return;add(y.n,y.hold?y.r:((w.rp&&w.rp[i]!==undefined)?w.rp[i]:y.reps),y.hold?'s':y.u==='m'?'m':'r')});
+  w.taps.forEach(function(t,i){var y=wStep(w,i);if(!y||(y.rest&&!y.hold))return;if(y.items){y.items.forEach(function(m){add(m.n,m.u==='r'?m.reps:m.r,m.u==='s'?'s':m.u==='m'?'m':'r')});return}add(y.n,y.hold?y.r:((w.rp&&w.rp[i]!==undefined)?w.rp[i]:y.reps),y.hold?'s':y.u==='m'?'m':'r')});
   return o}
 function rtAggP(w){var o=[],ix={};Object.keys(w.pq||{}).forEach(function(k){var a=k.split('.'),y=wStep(w,+a[0]),m=y&&y.pm&&y.pm[+a[1]];if(!m||+a[0]>w.taps.length)return;
   var key=m.n+'|'+m.u;if(ix[key]===undefined){ix[key]=o.length;o.push([m.n,0,m.u==='s'?'s':m.u==='m'?'m':'r'])}o[ix[key]][1]+=+w.pq[k]||0});return o}
-function rtSaveX(w,wd){rtSave2(w,wd);wd.rid=w.rid;wd.nom=w.nom;wd.kg=w.kg;wd.tot=w.tot;wd.tours=w.tours;wd.ic=w.ic;wd.pzr=rtPq(w);wd.mv=rtAgg(w);var p=rtAggP(w);if(p.length)wd.pm=p}
+function rtSaveX(w,wd){rtSave2(w,wd);wd.rid=w.rid;wd.nom=w.nom;wd.kg=w.kg;wd.tot=w.tot;wd.tours=w.tours;wd.ic=w.ic;wd.pzr=rtPq(w);wd.mv=rtAgg(w);var p=rtAggP(w);if(p.length)wd.pm=p;rtHfSave(w,wd)}
 function rtMin(s){return s%60===0?s/60+' min':mmss(s)}
 function rtU(v,u){return fmtN(v)+(u==='s'?' s':u==='m'?' m':'')}
 /* ---------- EXÉCUTION ---------- */
@@ -3322,7 +3333,8 @@ function vRtEnd(w){var n=w.taps.length,x=wStep(w,n),reps=wReps(w,n),dur=wEl(w),d
   h+=am?'<div class="wscore big"><b>'+rds+'</b><span>tour'+(rds>1?'s':'')+' + '+fmtN(rtPart(w,n))+' reps</span></div>':(w.fmt==='int'||w.fmt==='emom')&&!w.tot?'<div class="wscore big"><b>'+rtIvd(w,n)+'</b><span>/ '+w.seq.filter(function(y){return y.iw||y.em}).length+' intervalles</span></div>':'<div class="wscore big"><b>'+(full?hms(dur):fmtN(reps))+'</b><span>'+(full?'':'/ '+fmtN(w.tot)+' reps')+'</span></div>';
   if(pb)h+='<p class="s13 muted" style="text-align:center;margin:4px 0 0">Record : '+wodTxt(pb.s)+'</p>';
   h+='<div style="height:14px"></div>';
-  if(x&&!x.rest&&!done)h+='<div class="list"><div class="prow"><span class="t">'+esc(cap(x.n))+' en cours<div class="s12 dim">reps faites sur '+x.reps+'</div></span>'+stp('wpr',0,'',1,1)+'</div></div>';
+  if(x&&!x.rest&&!done&&!w.ml)h+='<div class="list"><div class="prow"><span class="t">'+esc(cap(x.n))+' en cours<div class="s12 dim">reps faites sur '+x.reps+'</div></span>'+stp('wpr',0,'',1,1)+'</div></div>';
+  if(w.ml)h+=rtHfEnd(w,x,n,done);
   var ag=rtAgg(w),ap=rtAggP(w);
   if(ag.length)h+='<div class="list">'+ag.map(function(a){return li({ic:it(rtIc(a[0]),'c-hyb','sm'),icsm:1,t:esc(cap(a[0])),r:'<span class="num">'+rtU(a[1],a[2])+'</span>'})}).join('')+'</div>';
   if(ap.length)h+='<div class="sec">Pendant les pauses</div><div class="list">'+ap.map(function(a){return li({ic:it(rtIc(a[0]),'c-hyb','sm'),icsm:1,t:esc(cap(a[0])),r:'<span class="num">'+rtU(a[1],a[2])+'</span>'})}).join('')+'</div>';
@@ -3621,7 +3633,7 @@ function rtSane2(r){r.fmt=['tours','amrap','emom','int'].indexOf(r.fmt)>=0?r.fmt
   r.sch=Array.isArray(r.sch)?r.sch.map(function(x){return rtCl(x,0,999,0)}).filter(function(x){return x>0}).slice(0,30):[];
   if(r.fmt!=='tours')r.sch=[];if(r.sch.length)r.tours=r.sch.length;if(r.fmt==='amrap'&&!r.cap)r.cap=600;if(r.fmt==='emom'||r.fmt==='int')r.cap=0;
   if(r.fmt==='emom'&&r.em==='alt'){var L=rtRound(r).length||1;if(r.tours<L)r.tours=L}
-  r.lib=cleanS(String(r.lib||'')).slice(0,40);return r}
+  r.lib=cleanS(String(r.lib||'')).slice(0,40);r.ml=r.ml?1:0;r.gd=r.gd===0?0:1;return r}
 function rtFx(r){var f=r.fmt||'tours',sc=r.sch||[];if(f==='tours'&&!r.cap&&!r.cote&&!sc.length)return 0;
   return [f,r.cap||0,f==='emom'?[r.iv,r.em]:0,f==='int'?[r.wk,r.rs]:0,r.cote?1:0,sc]}
 function rtFmtTxt(r){var f=r.fmt||'tours',sc=r.sch||[],t='';
@@ -3696,7 +3708,8 @@ function vRtRun(w){var n=w.taps.length,x=wStep(w,n),e=wEl(w),am=w.fmt==='amrap',
     (w.tot?'<div>Cadence<b id="wpace">—</b><small>reps / min</small></div>':'')+(dl?'<div>Vs record'+dl+'<small>même tour</small></div>':
     (pb&&am?'<div>Record<b>'+esc(wodTxt(pb.s))+'</b><small>même format</small></div>':''))+'</div>';
   var lt=n?w.taps[n-1]:0;
-  if(x&&x.rest&&!x.hold){var nx=null;for(var i=n+1;i<n+1+w.seq.length;i++){var yy=wStep(w,i);if(!yy)break;if(!yy.rest||yy.hold){nx=yy;break}}
+  if(x&&x.rnd)h+=vRtHf(w,x,n);
+  else if(x&&x.rest&&!x.hold){var nx=null;for(var i=n+1;i<n+1+w.seq.length;i++){var yy=wStep(w,i);if(!yy)break;if(!yy.rest||yy.hold){nx=yy;break}}
     h+='<div class="wtap rest'+(x.tr?' tr':'')+'"'+(x.em?'':' data-act="w-tap" role="button" aria-label="Passer la pause"')+'>'+it('stopwatch','c-hyb')+
       '<div class="n" id="wrest">'+mmss(Math.max(0,rtRem(w,x,e,lt)))+'</div><div class="l">'+rtRestLbl(x)+'</div>'+
       '<div class="nx">'+(nx?'ensuite '+(x.tr?'':(em?'intervalle ':'tour ')+nx.set+' : ')+esc(rtStepTxt(nx))+(nx.sd?', '+rtSdTxt(nx):''):'')+'</div><div class="ht">'+(x.em?'l\'intervalle suivant part seul':'touche pour reprendre plus tôt')+'</div></div>';
@@ -3713,7 +3726,7 @@ function vRtRun(w){var n=w.taps.length,x=wStep(w,n),e=wEl(w),am=w.fmt==='amrap',
       '<div class="nx">'+(n2?(n2.rest&&!n2.hold?(n2.tr?'ensuite '+rtRestLbl(n2).toLowerCase()+' '+n2.rest+' s':'ensuite '+rtRestLbl(n2).toLowerCase()+(n2.at?'':' '+mmss(n2.rest))):'ensuite '+esc(rtStepTxt(n2))+(n2.sd&&n2.sd!==x.sd?', '+rtSdTxt(n2):'')):'dernier mouvement')+'</div><div class="ht">touche quand c\'est fait</div></div>'+
       '<input type="number" readonly data-kp="1" id="wless" value="'+x.reps+'" aria-hidden="true" tabindex="-1" style="position:absolute;opacity:0;pointer-events:none;width:1px;height:1px">'+
       (x.u==='r'?'<button class="b sm gh full" style="margin-top:6px" data-act="w-less">J\'en ai fait moins</button>':'')}
-  if(x){var L=w.seq.length,base=w.loop?Math.floor(n/L)*L:0,tr=[];
+  if(x&&!x.rnd){var L=w.seq.length,base=w.loop?Math.floor(n/L)*L:0,tr=[];
     for(var k=0;k<L*(w.loop?1:1);k++){var gi=w.loop?base+k:k,yk=wStep(w,gi);if(!yk)continue;if(!w.loop&&yk.set!==x.set)continue;if(yk.rest&&!yk.hold)continue;tr.push({y:yk,i:gi})}
     h+='<div class="rtl" aria-label="Tour en cours">'+tr.map(function(o){var st=o.i<n?'on':o.i===n?'cur':'';
       return '<div class="'+st+'"><span class="grow ell">'+esc(o.y.n)+(o.y.sd?' · '+o.y.sd:'')+(o.y.o?' · option':'')+'</span><b>'+esc(o.y.iw?o.y.r+' s':rtNum(o.y))+'</b></div>'}).join('')+'</div>'}
@@ -3742,7 +3755,7 @@ function rtSetHtml(r){var f=r.fmt||'tours',row=function(t,s,id,v,u,inc){return '
   else h+=row('Travail',r.wk+' s par mouvement','rt_wk',r.wk,'s',5)+row('Récup',r.rs?r.rs+' s entre mouvements':'aucune','rt_rs',r.rs,'s',5)+row('Cycles',r.tours+' fois la liste','rt_tours',r.tours,'',1)+
       row('Pause entre les cycles',r.rest?rtMin(r.rest):'0 = récup normale','rt_rest',r.rest,'s',15);
   h+=row('Charge','kettlebell ou haltère, 0 = poids du corps','rt_kg',r.kg,'kg',2)+'</div>';
-  return h}
+  return h+rtHfSet(r)}
 /* ---------- LECTURE DU FORMAT DANS UN TEXTE COLLÉ ---------- */
 function rtFmtLine(x,o){var m,hit=0,mn=function(s){var a=s.match(/(\d+(?:[.,]\d+)?)\s*(?:min(?:utes?)?\b|mn\b|')/i);return a?Math.round(parseFloat(a[1].replace(',','.'))*60):0};
   if(/\bamrap\b|as many rounds|max(?:imum)? de tours|autant de tours/i.test(x)){o.fmt='amrap';o.f.fmt=1;var c=mn(x)||((m=x.match(/amrap\s*(\d+)/i))?+m[1]*60:0);if(c)o.cap=c;hit=1}
@@ -3848,6 +3861,46 @@ function pgInstall(id){var p=PG12.filter(function(x){return x.id===id})[0];if(!p
   save();closeSheet();hap('ok');toast('Programme actif');go('prog')}
 function vPg12(){PG={t:'Programmes 12 semaines',sub:'',back:{act:'tab',t:'renfo',label:'Renfo'}};
   return '<p class="foot" style="margin-top:0">'+PG12.length+' programmes écrits pour Carnet, trois par équipement et trois hybrides. Trois blocs de quatre semaines, décharge en fin de bloc, charges guidées par le RIR et tes propres records.</p>'+pgList()+'<div style="height:20px"></div>'}
+/* ---------- MAINS LIBRES (schéma 23) : un tap par tour (ou par côté), tout le tour à l'écran, saisie finale, bips, guidage indicatif ---------- */
+function rtHfOk(r){return !r.fmt||r.fmt==='tours'||r.fmt==='amrap'}
+function rtGroup(q){var o=[],g=null;
+  q.forEach(function(x){if(x.rest&&!x.hold){if(x.tr)return;g=null;o.push(x);return}
+    if(!g||g.set!==x.set||g.sd!==x.sd){g={n:'Tour',rnd:1,items:[],reps:0,set:x.set,rd:x.rd,sd:x.sd||'',end:false,ic:x.ic,r:0,u:'r',j:0,cnt:1};o.push(g)}
+    g.items.push({n:x.n,r:x.r,u:x.u,sl:x.sl,ic:x.ic,o:x.o,reps:x.u==='r'?x.reps:0});g.reps+=x.reps;if(x.end)g.end=true});
+  o.forEach(function(y){if(!y.rnd)return;y.r=y.items.length;var s=o.filter(function(z){return z.rnd&&z.set===y.set});y.cnt=s.length;y.j=s.indexOf(y)});
+  return o}
+function rtHfSet(r){if(!rtHfOk(r))return '';
+  var h='<div class="card" style="padding:12px 16px"><span class="lbl">Comptage</span><div class="seg" style="margin:0">'+
+    '<button data-act="rt-ml" data-v="0" aria-pressed="'+!r.ml+'">Chaque mouvement</button><button data-act="rt-ml" data-v="1" aria-pressed="'+!!r.ml+'">Par tour, mains libres</button></div>';
+  if(r.ml)h+='<p class="s12 dim" style="margin:8px 0 10px;line-height:1.35">Tout le tour reste affiché. Un seul tap n\'importe où sur la carte à la fin du tour'+(r.cote?', ou de chaque côté au changement de main':'')+'. Bip à chaque minute'+(r.fmt==='amrap'?', annonce à 5 min et à 1 min de la fin':'')+'. À la fin, tu corriges les tours et ajoutes les mouvements du tour entamé.</p>'+
+    '<span class="lbl">Guidage</span><div class="seg" style="margin:0"><button data-act="rt-gd" data-v="1" aria-pressed="'+!!r.gd+'">Au rythme du dernier tour</button><button data-act="rt-gd" data-v="0" aria-pressed="'+!r.gd+'">Sans</button></div>';
+  return h+'</div>'}
+function vRtHf(w,x,n){var nx=wStep(w,n+1),sw=x.sd==='droit'&&nx&&nx.rnd&&nx.sd==='gauche';
+  return '<div class="wtap hf" data-act="w-tap" role="button" aria-label="'+(sw?'Côté droit terminé':'Tour terminé')+'">'+
+    '<div class="hfh"><span class="tag">Tour '+x.set+(w.fmt==='amrap'?'':' / '+w.tours)+'</span>'+(x.sd?'<span class="tag hsd">côté '+x.sd+'</span>':'')+'<span class="grow"></span><span class="s12 dim">'+fmtN(x.reps)+' reps</span></div>'+
+    '<ol class="hfl">'+x.items.map(function(m,i){return '<li id="hfm'+i+'"><span class="grow">'+esc(m.n)+(m.o?' <small>option</small>':'')+'</span><b>'+(m.u==='s'?m.r+' s':m.u==='m'?m.r+' m':m.r+(m.sl?'<small> / '+esc(m.sl)+'</small>':''))+'</b></li>'}).join('')+'</ol>'+
+    '<div class="ht">'+(sw?'touche n\'importe où en changeant de main':'touche n\'importe où quand le tour est fini')+'</div></div>'}
+function rtHfEnd(w,x,n,done){var R=w.seq.filter(function(y){return y.rnd&&y.set===1}),L=R.reduce(function(a,y){return a+y.items.length},0),rds=wCum(w).length,h='<div class="list">';
+  if(w.fmt==='amrap')h+='<div class="prow"><span class="t">Tours complets<div class="s12 dim">compte du chrono : '+rds+', corrige si besoin</div></span>'+stp('wtr',rds,'',1,1)+'</div>';
+  if(!done||w.fmt==='amrap')h+='<div class="prow"><span class="t">Mouvements faits<div class="s12 dim">dans le tour entamé, sur '+L+'</div></span>'+stp('wmv',0,'',1,1)+'</div>';
+  return h+'</div>'}
+function rtHfSave(w,wd){if(!w.ml)return;var g=function(i){var e=$('#'+i);return e?Math.max(0,parseInt(e.value)||0):null};
+  var it=[];w.seq.forEach(function(y){if(y.rnd&&y.set===1)it=it.concat(y.items)});var k=Math.min(g('wmv')||0,Math.max(0,it.length-1)),part=0,pm=[];
+  for(var i=0;i<k;i++){part+=it[i].reps||0;pm.push(it[i])}
+  var tr=g('wtr');
+  if(w.fmt==='amrap'&&tr!==null){wd.rounds=tr;wd.reps=tr*w.tot+part;wd.rr=part;
+    var o=[],ix={};function add(m,f){var u=m.u==='s'?'s':m.u==='m'?'m':'r',key=m.n+'|'+u;if(ix[key]===undefined){ix[key]=o.length;o.push([m.n,0,u])}o[ix[key]][1]+=(m.u==='r'?m.reps:m.r)*f}
+    it.forEach(function(m){add(m,tr)});pm.forEach(function(m){add(m,1)});wd.mv=o}
+  else if(part){wd.reps+=part;wd.full=0}
+  wd.ml=1}
+function rtSay(t){try{if(window.speechSynthesis&&window.SpeechSynthesisUtterance){var u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';speechSynthesis.cancel();speechSynthesis.speak(u);return}}catch(e){}
+  beep(1320,.18,.3);setTimeout(function(){beep(1320,.18,.3)},260)}
+function rtHfTick(w,e){var mi=Math.floor(e/60);if(mi>(w.mb||0)){w.mb=mi;beep(980,.1,.18);buzz([60])}
+  if(w.cap){var l=w.cap-e;if(w.cap>330&&l<=300&&!w.a5){w.a5=1;rtSay('5 minutes')}if(w.cap>90&&l<=60&&!w.a1){w.a1=1;rtSay('1 minute')}}
+  if(!w.gd)return;var n=w.taps.length,x=wStep(w,n);if(!x||!x.rnd)return;var per=0;
+  for(var i=n-1;i>=0;i--){var y=wStep(w,i);if(y&&y.rnd){per=(w.taps[i]-(i?w.taps[i-1]:0))/Math.max(1,y.items.length);break}}
+  if(!per)return;var lt=n?w.taps[n-1]:0,k=Math.min(x.items.length-1,Math.floor((e-lt)/per));
+  for(var j=0;j<x.items.length;j++){var el=$('#hfm'+j);if(el)el.classList.toggle('gd',j===k)}}
 /* ---------- HISTORIQUE ---------- */
 function vHisto(){
   PG={t:'Historique',sub:S.seances.length+' séances'};
@@ -4289,7 +4342,7 @@ function wodTick(){var w=S.wod;if(!w||w.st==='end')return;var now=Date.now();
     setTxt('#wpace',pr>=.5?mmss(e/pr):'—');
     setTxt('#wproj',e>=30&&pr>0?nfmt(Math.floor(pr/e*w.min*600)/10):'—');
     var el=$('#wdelta');if(el&&w.goal){var d=pr*(w.min*60/w.goal)-e;el.textContent=(d>=0?'+':'−')+mmss(Math.abs(d));el.className=d>=0?'ahead':'behind'}
-  }else{setTxt('#wclock',hms(e));if(w.k==='rt'){var wpb=$('#wpb');if(wpb)wpb.style.width=rtProg(w,e)+'%';if(w.cap){if(e>=w.cap){wodEnd(1);return}setTxt('#wclock',mmss(w.cap-e))}}var rp=wReps(w,w.taps.length);setTxt('#wpace',e>=20&&rp?String(Math.round(rp/e*60)):'—');
+  }else{setTxt('#wclock',hms(e));if(w.k==='rt'){var wpb=$('#wpb');if(wpb)wpb.style.width=rtProg(w,e)+'%';if(w.ml)rtHfTick(w,e);if(w.cap){if(e>=w.cap){wodEnd(1);return}setTxt('#wclock',mmss(w.cap-e))}}var rp=wReps(w,w.taps.length);setTxt('#wpace',e>=20&&rp?String(Math.round(rp/e*60)):'—');
     if(isSq(w.k)){var x=wStep(w,w.taps.length);if(x&&x.rest){var lt=w.taps.length?w.taps[w.taps.length-1]:0,rem=rtRem(w,x,e,lt);
       if(rem<=0){w.taps.push(Math.round((x.at?Math.max(lt,x.at):lt+x.rest)*10)/10);w.lc=-1;beep(1320,.4,.3);buzz([200,80,200]);if(w.taps.length>=wSteps(w)){wodEnd(1);return}save();paint();return}
       var s3=Math.ceil(rem);if(s3<=3&&s3!==w.lc){w.lc=s3;beep(760,.12,.24)}setTxt('#wrest',mmss(rem))}}}
@@ -5546,6 +5599,8 @@ document.addEventListener('click',function(ev){
   case 'rti-mv': rtItemMove(+b.dataset.v); break;
   case 'rti-del': rtItemDel(); break;
   case 'rt-fmt': {var rf=rtAct();if(rf){rf.fmt=b.dataset.v;if(rf.fmt==='amrap'&&!rf.cap)rf.cap=600;if(rf.fmt==='emom'&&rf.tours<5)rf.tours=10;rtSane(rf);save();hap('tap');paint()}break}
+  case 'rt-ml': {var rm=rtAct();if(rm){rm.ml=b.dataset.v==='1'?1:0;save();hap('tap');paint()}break}
+  case 'rt-gd': {var rg=rtAct();if(rg){rg.gd=b.dataset.v==='1'?1:0;save();hap('tap');paint()}break}
   case 'rt-cote': {var rc=rtAct();if(rc){rc.cote=b.dataset.v==='1'?1:0;rtSane(rc);save();hap('tap');paint()}break}
   case 'rt-em': {var re2=rtAct();if(re2){re2.em=b.dataset.v;rtSane(re2);save();hap('tap');paint()}break}
   case 'rt-opt': {var ro=rtAct();if(ro){ro.opt=b.dataset.v==='1'?1:0;save();hap('tap');paint()}break}
