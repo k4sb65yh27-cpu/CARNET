@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-MMlSQ82S8ugPjU62MTL/nzjVWAEJF2gRQQuWz5IyxW4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-2BxL2dEJEHZKUgZxCq+pg+mYm34C2D8Stx2YRJZYPoE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark light">
@@ -924,7 +924,7 @@ ol.fgol{margin:0 0 14px;padding:14px 16px 14px 36px;font-size:14px;line-height:1
 .wdy.td{color:var(--tx);font-weight:650}
 .wdy.td:not(.on) i{box-shadow:inset 0 0 0 2px var(--ac)}
 .xdis{flex-wrap:wrap;overflow:visible}
-</style>
+:root[data-pal="bleu"]{--bg:#05070D;--el1:#10141F;--el2:#1A2030;--el3:#252C40;--ac:#7C93FF;--ac2:#A3B4FF;--acs:rgba(47,84,235,.32);--act:#050A1F;--acf:#2F54EB;--acft:#FFFFFF;--rec:#7C93FF;--glass:rgba(12,16,28,.78)}:root[data-pal="bleu"][data-theme="light"]{--bg:#F1F4FB;--el1:#FFFFFF;--el2:#E8EDF8;--el3:#DAE1F1;--ac:#2F54EB;--ac2:#1E3DB8;--acs:rgba(47,84,235,.12);--act:#FFFFFF;--acf:#2F54EB;--acft:#FFFFFF;--rec:#2F54EB;--glass:rgba(248,250,255,.82)}:root[data-pal="orange"]{--bg:#0A0A0C;--el1:#17171B;--el2:#222228;--el3:#2E2E36;--ac:#FF7A3D;--ac2:#FF9A68;--acs:rgba(255,122,61,.22);--act:#1A0800;--acf:#CF4510;--acft:#FFFFFF;--rec:#FF9A68;--glass:rgba(20,20,24,.78)}:root[data-pal="orange"][data-theme="light"]{--bg:#F7F4F1;--el1:#FFFFFF;--el2:#F1ECE7;--el3:#E6DFD8;--ac:#C2410C;--ac2:#9A3412;--acs:rgba(234,88,12,.14);--act:#FFFFFF;--acf:#C2410C;--acft:#FFFFFF;--rec:#C2410C;--glass:rgba(252,250,248,.82)}:root[data-pal="violet"]{--bg:#06050B;--el1:#14121D;--el2:#1E1B2B;--el3:#29253A;--ac:#B49DFF;--ac2:#CFC0FF;--acs:rgba(124,77,255,.28);--act:#12082E;--acf:#6E3CF5;--acft:#FFFFFF;--rec:#B49DFF;--glass:rgba(16,14,26,.78)}:root[data-pal="violet"][data-theme="light"]{--bg:#F4F2FA;--el1:#FFFFFF;--el2:#ECE8F7;--el3:#DFD9F0;--ac:#5B2FD6;--ac2:#4521A8;--acs:rgba(110,60,245,.12);--act:#FFFFFF;--acf:#6E3CF5;--acft:#FFFFFF;--rec:#5B2FD6;--glass:rgba(250,248,255,.82)}.rph .zw{color:var(--tx)}.palseg button{display:flex;align-items:center;justify-content:center;gap:5px;font-size:13px}.pdot{width:10px;height:10px;border-radius:50%;flex:none}</style>
 </head>
 <body>
 <div class="top"><button class="bk" id="tbk" style="display:none"></button><h1 id="ttl">Carnet</h1><span class="sub" id="tsub"></span></div>
@@ -951,7 +951,7 @@ function hlong(s){s=Math.round(s/60);var h=Math.floor(s/60),m=s%60;
 function nfmt(v){return (Math.round(v*10)/10).toString().replace('.',',')}
 
 /* ================= STATE ================= */
-var KEY='carnet-v1', SCHEMA=23, VERSION='1.24.0';
+var KEY='carnet-v1', SCHEMA=24, VERSION='1.24.0';
 /* ================= HALTÉROPHILIE (schéma 18) =================
    RM1 par mouvement (S.halt.rm[k]={v,d}), matériel (barre, colliers, disques cochés), constructeur de séance par blocs en % du RM1,
    programmes « methode:'pct' » (chaque exercice : hm = RM de référence, pct[] par série), partage en % par fichier ou lien (#p=).
@@ -985,7 +985,7 @@ function seedExos(){return SEED.map(function(e){return {id:uid(),nom:e[0],groupe
 var MODAL=['Course extérieur','Course tapis','Echo bike','Rameur','Ski erg','Vélo','Mini elliptique','Salle / plateau','Marche','Escalier','Conditioning KB','Autre'];
 
 function fresh(){return{schema:SCHEMA,exos:seedExos(),seances:[],blocs:[],modeles:[],cur:null,timer:null,
-  prefs:{theme:'auto',rest:120,fcmax:0,w4:0,rpm4:0,vma:0,poids:0,z2goal:180,lock:1,row500:0,ski500:0,age:0,taille:0,mg:0,zpro:1,zet:0,th:thDef()},wod:null,goals:{},prog:null,fig:{},lib:[],rplan:null,halt:hDef(),cotes:cDef(),routines:[]}}
+  prefs:{theme:'auto',pal:'bleu',rest:120,fcmax:0,w4:0,rpm4:0,vma:0,poids:0,z2goal:180,lock:1,row500:0,ski500:0,age:0,taille:0,mg:0,zpro:1,zet:0,th:thDef()},wod:null,goals:{},prog:null,fig:{},lib:[],rplan:null,halt:hDef(),cotes:cDef(),routines:[]}}
 function thDef(){return {cmin:20,cver:'rx',cgoal:0,ltop:10,lver:'rx',hset:3,hpu:12,hlr:10,hpp:25,hrest:4,hsq:100,hver:'rx',wset:4,wsw:25,wpp:15,wrest:60,wkg:16,wver:'rx'}}
 /* v1.17.1 (schéma 17) : aucune donnée importée ou stockée ne peut porter de balisage. Les caractères < > " de toute chaîne
    (sauf images data: validées) deviennent ‹ › ”, à l'import d'un programme ou d'une sauvegarde et à chaque chargement.
@@ -997,11 +997,13 @@ function clean(o,dp){dp=dp||0;if(typeof o==='string')return cleanS(o);if(!o||typ
     if(k==='reo'&&typeof v==='string'){try{v=JSON.stringify(clean(JSON.parse(v),dp+1))}catch(e){return}}else v=clean(v,dp+1);
     o[cleanS(k)]=v});
   return o}
+var PALS=[['bleu','Bleu','#2F54EB'],['orange','Orange','#CF4510'],['violet','Violet','#6E3CF5'],['gris','Gris','#4C7886']];
 function migrate(s){
   clean(s);
   if(!s.prefs)s.prefs={};
   var dp={theme:'auto',rest:120,fcmax:0,w4:0,rpm4:0,vma:0,poids:0,z2goal:180,lock:1,row500:0,ski500:0,age:0,taille:0,mg:0,zpro:1,zet:0};
   for(var k in dp) if(s.prefs[k]===undefined) s.prefs[k]=dp[k];
+  if(PALS.map(function(x){return x[0]}).indexOf(s.prefs.pal)<0)s.prefs.pal='bleu';
   if(!Array.isArray(s.exos)||!s.exos.length)s.exos=seedExos();
   var old=s.schema||0;
   s.exos.forEach(function(e){ if(e.inc===undefined)e.inc=(e.unite==='kg'?2.5:(e.unite==='lvl'?1:0)) });
@@ -1930,6 +1932,7 @@ function promptFallback(t){ openSheet('<h2>Séance</h2><div style="height:10px">
 var KONB='carnet-onb', KVER='carnet-ver', KNVU='carnet-notes-vu', MAJDE='';
 /* Registre des nouveautés : une entrée par version, la plus récente en tête. [pictogramme, titre, texte] */
 var NEWS=[{v:'1.24.0',l:[
+  ['trophy','Couleur au choix','Profil > Affichage > Couleur : bleu (par défaut), orange, violet ou le gris d\'avant, en thème clair comme en sombre.'],
   ['trophy','Nouvelle navigation','Cinq onglets : Aujourd\'hui (que faire maintenant), Plan (programmes, course, objectifs datés), Explorer (tout le contenu), Progrès (journal, bilan, records), Profil (repères, créations, réglages).'],
   ['kbswing','Explorer','Programmes, séances prêtes, catalogue de 513 exercices, nutrition et tests réunis au même endroit, à deux touchers au plus.'],
   ['farmer','Nutrition sans programme','Calculs, menus types et liste de courses consultables sans activer de programme.']]},
@@ -4226,7 +4229,8 @@ function vReg(){
     h+='<div class="sec">'+m[0]+'</div><div class="list">'+['recup','z2','seuil','vo2','vmax'].map(function(k){var t=blockTarget(m[0],k);
       return li({ic:'<span class="dot" style="background:var(--'+INT[k].k+');width:10px;height:10px"></span>',t:INT[k].l,m:t.m2||'',r:'<span class="num">'+esc(t.main.replace(' /500 m',''))+'</span>'})}).join('').replace(/hasic/g,'')+'</div>'});
   h+='<div class="sec">Affichage</div><div class="card" style="padding:12px 16px"><span class="lbl">Apparence</span><div class="seg" style="margin:0">'+
-    [['auto','Automatique'],['dark','Sombre'],['light','Clair']].map(function(x){return '<button data-act="theme" data-v="'+x[0]+'" aria-pressed="'+(p.theme===x[0])+'">'+x[1]+'</button>'}).join('')+'</div></div>'+
+    [['auto','Automatique'],['dark','Sombre'],['light','Clair']].map(function(x){return '<button data-act="theme" data-v="'+x[0]+'" aria-pressed="'+(p.theme===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>'+
+    '<span class="lbl" style="margin-top:12px">Couleur</span><div class="seg palseg" style="margin:0">'+PALS.map(function(x){return '<button data-act="pal" data-v="'+x[0]+'" aria-pressed="'+(p.pal===x[0])+'"><i class="pdot" style="background:'+x[2]+'"></i>'+x[1]+'</button>'}).join('')+'</div></div>'+
     '<div class="list"><div class="li nc"><span class="grow"><div class="t">Écran verrouillé</div><div class="m">bloc et chrono dans les commandes audio</div></span>'+
     '<button class="sw" role="switch" aria-checked="'+(!!p.lock)+'" data-act="lockx" aria-label="Écran verrouillé pendant la séance"></button></div></div>'+
     '<p class="foot">Pendant une séance cardio, lecture et pause pilotent le chrono depuis l\'écran verrouillé.</p>';
@@ -5625,7 +5629,7 @@ var NAVS=[['bilan','Aujourd\'hui','M4 10.5 12 4l8 6.5V20h-5.5v-6h-5v6H4z'],
 var MQ=window.matchMedia?window.matchMedia('(prefers-color-scheme: light)'):null;
 function applyTheme(){
   var t=S.prefs.theme==='light'||(S.prefs.theme==='auto'&&MQ&&MQ.matches)?'light':'dark';
-  document.documentElement.setAttribute('data-theme',t);
+  document.documentElement.setAttribute('data-theme',t);document.documentElement.setAttribute('data-pal',S.prefs.pal||'bleu');
   var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',t==='light'?'#F1F4F5':'#000000');
 }
 if(MQ&&MQ.addEventListener)MQ.addEventListener('change',function(){if(S.prefs.theme==='auto')applyTheme()});
@@ -5943,6 +5947,7 @@ document.addEventListener('click',function(ev){
       S.exos.forEach(function(e){e.rest=0});save();toast('Repos par défaut appliqué');paint()}); break;
   case 'lockx': S.prefs.lock=S.prefs.lock?0:1;b.setAttribute('aria-checked',!!S.prefs.lock);save();hap('tap');if(!S.prefs.lock)msStop();else if(T)msStart(); break;
   case 'theme': S.prefs.theme=b.dataset.v;save();hap('tap');paint(); break;
+  case 'pal': S.prefs.pal=b.dataset.v;save();hap('tap');paint(); break;
   case 'export': doExport();toast('Sauvegarde exportée'); break;
   case 'import': doImport(); break;
   case 'prg-imp': prgImport(); break;
