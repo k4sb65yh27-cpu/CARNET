@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-LSaj9tEgUrKMq9QoJ1ncWKaXrRePCY8D7jk57osfoow='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-MMlSQ82S8ugPjU62MTL/nzjVWAEJF2gRQQuWz5IyxW4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark light">
@@ -916,6 +916,14 @@ ol.fgol{margin:0 0 14px;padding:14px 16px 14px 36px;font-size:14px;line-height:1
 .hfl li.gd{background:var(--acs)}
 .wtap.hf .ht{position:static;margin-top:10px;text-align:center;transform:none}
 .wtap.hf .hfh{width:100%}
+.wdyc{cursor:pointer}
+.wdys{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.wdy{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;color:var(--tx3)}
+.wdy i{width:30px;height:30px;border-radius:50%;background:var(--el2);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:650;color:var(--act)}
+.wdy.on i{background:var(--ac)}
+.wdy.td{color:var(--tx);font-weight:650}
+.wdy.td:not(.on) i{box-shadow:inset 0 0 0 2px var(--ac)}
+.xdis{flex-wrap:wrap;overflow:visible}
 </style>
 </head>
 <body>
@@ -943,7 +951,7 @@ function hlong(s){s=Math.round(s/60);var h=Math.floor(s/60),m=s%60;
 function nfmt(v){return (Math.round(v*10)/10).toString().replace('.',',')}
 
 /* ================= STATE ================= */
-var KEY='carnet-v1', SCHEMA=23, VERSION='1.23.1';
+var KEY='carnet-v1', SCHEMA=23, VERSION='1.24.0';
 /* ================= HALTÉROPHILIE (schéma 18) =================
    RM1 par mouvement (S.halt.rm[k]={v,d}), matériel (barre, colliers, disques cochés), constructeur de séance par blocs en % du RM1,
    programmes « methode:'pct' » (chaque exercice : hm = RM de référence, pct[] par série), partage en % par fichier ou lien (#p=).
@@ -1921,7 +1929,11 @@ function promptFallback(t){ openSheet('<h2>Séance</h2><div style="height:10px">
 /* ================= ONBOARDING ================= */
 var KONB='carnet-onb', KVER='carnet-ver', KNVU='carnet-notes-vu', MAJDE='';
 /* Registre des nouveautés : une entrée par version, la plus récente en tête. [pictogramme, titre, texte] */
-var NEWS=[{v:'1.23.1',l:[
+var NEWS=[{v:'1.24.0',l:[
+  ['trophy','Nouvelle navigation','Cinq onglets : Aujourd\'hui (que faire maintenant), Plan (programmes, course, objectifs datés), Explorer (tout le contenu), Progrès (journal, bilan, records), Profil (repères, créations, réglages).'],
+  ['kbswing','Explorer','Programmes, séances prêtes, catalogue de 513 exercices, nutrition et tests réunis au même endroit, à deux touchers au plus.'],
+  ['farmer','Nutrition sans programme','Calculs, menus types et liste de courses consultables sans activer de programme.']]},
+  {v:'1.23.1',l:[
   ['kb','Bouton Démarrer','Le fond du bouton fixe descend jusqu\'en bas de l\'écran : plus de contenu visible entre le bouton et la bulle de navigation.']]},
   {v:'1.23.0',l:[
   ['kb','Routines mains libres','Réglage Comptage > Par tour : tout le tour reste affiché en grand, un seul tap n\'importe où à la fin du tour (ou au changement de main), bip à chaque minute, annonce à 5 min et 1 min de la fin d\'un AMRAP. À la fin, tu corriges les tours et ajoutes les mouvements du tour entamé.']]},
@@ -1930,22 +1942,22 @@ var NEWS=[{v:'1.23.1',l:[
   ['kbswing','Bibliothèque d\'entraînements','Routines > Bibliothèque : 48 entraînements écrits pour Carnet, par partie du corps, matériel et format, à copier dans tes routines.'],
   ['stopwatch','Calendrier d\'activité','Historique : le mois en un coup d\'œil, séances de la semaine et du mois, records sur 30 jours, badge des records sur chaque séance.'],
   ['spark','Statistiques','Volume, séries ou durée cumulés contre la période précédente, séries par groupe musculaire, semaines d\'affilée. Barre de progression pendant les routines.'],
-  ['trophy','Programmes 12 semaines','Renfo > Programmes : 12 programmes, trois par équipement (machines, haltères, kettlebells) et trois hybrides. Semaine par semaine, décharge toutes les quatre semaines.']]},
+  ['trophy','Programmes 12 semaines','Explorer > Programmes : 12 programmes, trois par équipement (machines, haltères, kettlebells) et trois hybrides. Semaine par semaine, décharge toutes les quatre semaines.']]},
   {v:'1.21.1',l:[
   ['trophy','Correctif de chargement','Une routine enregistrée pouvait empêcher Carnet de relire tes données au démarrage. C\'est corrigé, et si la lecture échoue un jour, Carnet garde une copie de secours et n\'écrit plus par dessus.']]},
   {v:'1.21.0',l:[
   ['kbswing','Catalogue de 513 exercices','Exercices > Catalogue : machines, poulies, Smith, barre, haltères, kettlebell, balistiques à 1 ou 2 kettlebells, poids du corps, callisthénie, Hyrox, mobilité. Recherche et filtre par matériel, pictogramme animé, ajout en un geste, aussi depuis la recherche en séance.'],
   ['machine','Marque et modèle des machines','Précise la marque et le modèle d\'une machine (ex. Hammer Strength, Life Fitness) : chaque machine garde son propre historique et ses records, les charges ne se mélangent plus d\'une salle à l\'autre.']]},
   {v:'1.20.0',l:[
-  ['kb','Routines et complexes','Dans Renfo et Cardio : colle le texte d\'un complex (post, note, message) et Carnet reconnaît mouvements, reps, reps par bras, tours, pause et option de fin de tour. Ou compose-la mouvement par mouvement, ou pars d\'un modèle. Un mouvement peut se faire pendant la pause (ex. 10 pompes) sans arrêter le chrono de pause. Compteur au tap, tenues minutées, temps par tour et records.']]},
+  ['kb','Routines et complexes','Dans Explorer : colle le texte d\'un complex (post, note, message) et Carnet reconnaît mouvements, reps, reps par bras, tours, pause et option de fin de tour. Ou compose-la mouvement par mouvement, ou pars d\'un modèle. Un mouvement peut se faire pendant la pause (ex. 10 pompes) sans arrêter le chrono de pause. Compteur au tap, tenues minutées, temps par tour et records.']]},
   {v:'1.19.0',l:[
   ['hill','Séances de côtes','Dans Cardio, un module dédié : ta pente (longueur, dénivelé, pente calculée), trois formats tirés de la recherche (sprints, 30 s, 2 min), une séance par semaine qui progresse sur 12 semaines, chrono au tap ou entièrement au bip, temps par montée, critère d\'arrêt et historique.']]},
   {v:'1.18.2',l:[
   ['stopwatch','Barre d\'onglets repliée','En faisant défiler, la barre se replie en une bulle ronde qui montre l\'onglet en cours, icône bien centrée. Touche la bulle pour la rouvrir.']]},
   {v:'1.18.1',l:[
   ['dumbbell','Nutrition plus lisible','L\'onglet Nutrition se découpe en rubriques : tes chiffres d\'abord (cible du jour et macros), puis la journée type ou l\'assiette, les menus avec celui qui colle à ta cible déjà ouvert, les repères et les questions. Chaque plat a son pictogramme.'],
-  ['pullup','Programmes intégrés','Deux programmes écrits pour Carnet, prêts à démarrer depuis Renfo : Muscle · Bases solides (avec sa nutrition, ses menus et la liste de courses) et Poids du corps · Progressions (niveaux par mouvement, phases, circuits). Les programmes externes s\'ajoutent à côté.'],
-  ['trophy','Notes de version','Après une mise à jour, une carte en tête de l\'Accueil ouvre directement les notes. Elles restent consultables dans Réglages > Notes de version, version par version.'],
+  ['pullup','Programmes intégrés','Deux programmes écrits pour Carnet, prêts à démarrer depuis Explorer : Muscle · Bases solides (avec sa nutrition, ses menus et la liste de courses) et Poids du corps · Progressions (niveaux par mouvement, phases, circuits). Les programmes externes s\'ajoutent à côté.'],
+  ['trophy','Notes de version','Après une mise à jour, une carte en tête de l\'Accueil ouvre directement les notes. Elles restent consultables dans Profil > Notes de version, version par version.'],
   ['farmer','Liste de courses','Dans Menus, choisis combien de jours pour chaque menu type : l\'app additionne les ingrédients, les range par rayon, et tu partages ou copies la liste.']]},
   {v:'1.18.0',l:[
   ['deadlift','Haltérophilie','Saisis tes RM1, puis construis ta séance en blocs : un mouvement, un pourcentage, séries × reps. La charge s\'affiche aussitôt, arrondie à tes disques, avec le détail par côté.'],
@@ -1974,8 +1986,8 @@ var NEWS=[{v:'1.23.1',l:[
  {v:'1.15.0',l:[
   ['trophy','Nouveau style','Titres affirmés, pilules, bleu pétrole, records en or. Contrastes revus en sombre et en clair.'],
   ['stopwatch','Barre en bulle','Elle se replie en bulle quand tu fais défiler. Touche la bulle pour la rouvrir.'],
-  ['dumbbell','Programme importé','Importe un fichier programme depuis Réglages : séances, séries, repos et prochaine séance proposée chaque jour.'],
-  ['farmer','Calories et macros','Calculées depuis le programme. Renseigne âge, taille et masse grasse dans Réglages.'],
+  ['dumbbell','Programme importé','Importe un fichier programme depuis Profil : séances, séries, repos et prochaine séance proposée chaque jour.'],
+  ['farmer','Calories et macros','Calculées depuis le programme. Renseigne âge, taille et masse grasse dans Profil.'],
   ['run','RPE en un geste','En fin de séance, touche une valeur de 1 à 10 au lieu de la saisir.'],
   ['bench','Techniques rangées','Tempo, unilatéral et rest-pause sont derrière le bouton Technique de chaque exercice.'],
   ['kbswing','Conditioning KB','Nouvelle modalité et séance 40/20 dans la bibliothèque cardio, chronométrée station par station.']]}];
@@ -2005,7 +2017,7 @@ function notesOpen(){try{localStorage.setItem(KNVU,VERSION)}catch(e){}
     NEWS.map(function(n,i){return '<details class="card fgr"'+(i===0?' open':'')+'><summary><span class="grow"><b>Version '+esc(n.v)+'</b>'+(i===0?'<span class="tag" style="margin-left:6px">actuelle</span>':'')+
       '<span class="s12 dim" style="display:block;margin-top:3px">'+n.l.length+' changement'+(n.l.length>1?'s':'')+'</span></span></summary><div class="list rn">'+
       n.l.map(function(x){return li({ic:it(x[0],'c-ac','sm'),icsm:1,t:esc(x[1]),sb:1,m:esc(x[2])})}).join('')+'</div></details>'}).join('')+
-    '<p class="foot" style="margin:10px 4px">Tes séances et réglages sont conservés à chaque mise à jour. Exporte une sauvegarde de temps en temps depuis Réglages.</p>'+
+    '<p class="foot" style="margin:10px 4px">Tes séances et réglages sont conservés à chaque mise à jour. Exporte une sauvegarde de temps en temps depuis Profil.</p>'+
     '<button class="b full" data-act="close">Fermer</button>');paint()}
 function onbSeal(){try{localStorage.setItem(KVER,VERSION);localStorage.setItem(KONB,'1')}catch(e){}}
 function onbClose(){ONB=null;onbSeal();var e=$('#onb');if(e)e.remove();document.body.classList.remove('lock');go(TAB)}
@@ -2036,7 +2048,7 @@ function vOnb(){
     h+='<ol class="news">'+nw.l.map(function(x,i){return '<li style="--d:'+(ND[i]||300)+'ms">'+it(x[0],'c-ac')+'<span><b>'+esc(x[1])+'</b><div class="m">'+esc(x[2])+'</div></span></li>'}).join('')+'</ol>';
     h+='<div class="onbb"><button class="b pri big" data-act="onb-done">Continuer</button>'+
        (ONB==='maj'?'<button class="b gh" data-act="onb-export">Exporter une sauvegarde</button>':'')+'</div>';
-    h+='<p class="ft">Exporte régulièrement ta sauvegarde depuis Réglages : supprimer l\'icône efface les données.<br>Cet écran s\'affiche une fois après chaque mise à jour et reste consultable dans Réglages.</p>';
+    h+='<p class="ft">Exporte régulièrement ta sauvegarde depuis Profil : supprimer l\'icône efface les données.<br>Cet écran s\'affiche une fois après chaque mise à jour et reste consultable dans Profil.</p>';
   }else{
     h+='<h1>Carnet</h1><p class="tag2">Installe l\'app sur ton écran d\'accueil.<br>Elle fonctionne hors ligne et garde tes données sur ton téléphone.</p>';
     if(ONBOS!=='desktop')h+='<div class="seg"><button data-act="onb-os" data-v="ios" aria-pressed="'+(ONBOS==='ios')+'">iPhone</button>'+
@@ -2046,8 +2058,8 @@ function vOnb(){
     h+='<ol class="steps">'+L.map(function(x,i){return st(i+1,x[0],x[1])}).join('')+'</ol>';
     h+='<div class="onbb"><button class="b pri big" data-act="onb-done">J\'ai déjà installé l\'app</button>'+
        '<button class="b big" data-act="onb-import">Importer une sauvegarde</button></div>';
-    h+='<p class="ft">Tes données restent sur cet appareil. Pense à exporter régulièrement depuis Réglages.<br>'+
-       'Cet écran est consultable à tout moment dans Réglages.</p>';
+    h+='<p class="ft">Tes données restent sur cet appareil. Pense à exporter régulièrement depuis Profil.<br>'+
+       'Cet écran est consultable à tout moment dans Profil.</p>';
   }
   return h+'</div>';
 }
@@ -2641,9 +2653,9 @@ function tlBar(ph,lg){
 }
 
 /* ================= VUES ================= */
-var OBJFROM='reg';
+var OBJFROM='plan';
 var TAB='bilan', CFG={modalite:'Course extérieur',fmt:null,par:{},stations:[],nom:null,cat:null,build:0};
-var PG={}, WOFF=0, TREND='act', HF='all', EXQ='', EXFROM='renfo';
+var PG={}, WOFF=0, TREND='act', HF='all', EXQ='', EXFROM='explore';
 
 function ring(pct,val,unit,col){
   var r=47,c=2*Math.PI*r,off=c*(1-Math.max(0,Math.min(1,pct)));
@@ -2675,7 +2687,7 @@ function vBilan(){
   var done=pil.filter(function(c){return cnt[c]}).length,pct=done/pil.length;
   var lab=WOFF===0?'Cette semaine':WOFF===-1?'Semaine dernière':'Semaine du '+dMed(w.debut);
   PG={t:'Accueil',sub:cap(dLong(today()))};
-  var h=(WOFF===0&&!notesVu()?'<div class="list">'+li({act:'news-show',ic:it('trophy','c-ac'),t:'Carnet est passé en '+esc(VERSION),sb:1,m:'Voir les notes de version : ce que la mise à jour apporte',chev:1})+'</div>':'')+(WOFF===0&&!S.cur?homeNext()+'<div class="sec">Ta semaine</div>':'')+'<div class="weeknav"><button class="ib" data-act="wk" data-v="-1" aria-label="Semaine précédente">'+SVGI.prev+'</button>'+
+  var h='<div class="weeknav"><button class="ib" data-act="wk" data-v="-1" aria-label="Semaine précédente">'+SVGI.prev+'</button>'+
     '<div class="wl">'+lab+'<small>'+dMed(w.debut)+' au '+dMed(w.fin)+'</small></div>'+
     '<button class="ib" data-act="wk" data-v="1" aria-label="Semaine suivante"'+(WOFF>=0?' disabled style="opacity:.3"':'')+'>'+SVGI.next+'</button></div>';
   var pz=p.z2goal?Math.min(1,w.z2/p.z2goal):0;
@@ -2692,7 +2704,7 @@ function vBilan(){
     tile('Distance',nfmt(w.seances.reduce(function(a,s){return a+(+s.distance||0)},0)),'km','','c-run')+
     tile('Records',prw,'',prw?'nouveaux PR':'aucun cette semaine')+'</div>';
   var bl=blocActif();
-  if(bl&&WOFF===0){
+  if(bl&&WOFF===0&&0){
     var sm=blocSemaine(bl);
     h+='<div class="card"><div class="ch"><h2>'+esc(bl.nom)+'</h2><span class="s12 dim num">S'+sm+' / '+bl.semaines+'</span></div>'+
       '<div class="prog"><b style="width:'+Math.round(sm/bl.semaines*100)+'%"></b></div>'+
@@ -2701,7 +2713,7 @@ function vBilan(){
       '<button class="b full pri" style="margin-top:12px" data-act="bloc-start" data-id="'+bl.id+'">Démarrer la séance du bloc</button></div>';
   }
   var gks=GORD.filter(function(k){return S.goals[k]&&S.prefs[k]});
-  if(gks.length&&WOFF===0){h+='<div class="sec">Objectifs</div><div class="list">'+gks.map(function(k){var g=S.goals[k],W=gWeeks(g),wk=gWeek(g),G=GK[k];
+  if(gks.length&&WOFF===0&&0){h+='<div class="sec">Objectifs</div><div class="list">'+gks.map(function(k){var g=S.goals[k],W=gWeeks(g),wk=gWeek(g),G=GK[k];
       return li({act:'tab',extra:' data-t="obj"',t:G.l,m:'semaine '+Math.min(wk+1,W)+' sur '+W+' · réf. '+gFmt(k,R(k))+' vers '+gFmt(k,g.target)+' '+G.u,
         r:'<span class="tag '+((+g.adj||0)*G.dir>0?'ok':(+g.adj||0)*G.dir<0?'warn':'')+'">'+((+g.adj||0)*G.dir>0?'avance':(+g.adj||0)*G.dir<0?'retard':'plan')+'</span>',chev:1})}).join('')+'</div>'}
   /* tendances */
@@ -2737,7 +2749,7 @@ function vBilan(){
   }
   h+='<div class="sec">'+(WOFF===0?'Séances de la semaine':'Séances')+'</div>';
   if(w.seances.length)h+='<div class="list">'+w.seances.slice().sort(function(a,c){return a.date<c.date?1:-1}).map(sesRow).join('')+'</div>';
-  else h+='<div class="card"><div class="empty">'+ico('stopwatch')+'<b>Aucune séance</b>'+(WOFF===0?'Lance une séance depuis Renfo ou Cardio.':'Rien d\'enregistré cette semaine-là.')+'</div></div>';
+  else h+='<div class="card"><div class="empty">'+ico('stopwatch')+'<b>Aucune séance</b>'+(WOFF===0?'Lance une séance depuis Aujourd\'hui ou Explorer.':'Rien d\'enregistré cette semaine-là.')+'</div></div>';
   return h;
 }
 
@@ -2747,7 +2759,7 @@ function lastRenfo(){for(var i=S.seances.length-1;i>=0;i--)if(S.seances[i].type=
 function modLast(m){var d=null;S.seances.forEach(function(s){if(s.type==='renfo'&&s.modeleId===m.id&&(!d||s.date>d))d=s.date});return d}
 function vRenfo(){
   if(S.cur)return vRenfoRun();
-  PG={t:'Renfo',sub:''};
+  PG={t:'Musculation',sub:'',back:{act:'tab',t:'explore',label:'Explorer'}};
   var b=blocActif(),h='',last=lastRenfo();
   var tdy=S.seances.filter(function(x){return x.type==='renfo'&&x.date===today()}).slice(-1)[0];
   if(tdy)h+='<div class="sec">Aujourd\'hui</div><div class="list">'+li({act:'today-resume',id:tdy.id,ic:it(sesIco(tdy),'c-mus'),t:'Compléter la séance d\'aujourd\'hui',m:esc(sesTitle(tdy))+' · '+esc(sesMeta(tdy)),chev:1})+'</div>';
@@ -2883,7 +2895,7 @@ function libPlan(x){return FORMATS[x.fmt].build(x.par,x.st||(FORMATS[x.fmt].st?D
 function vCardio(){
   if(T)return '';
   if(CFG.fmt)return vPlan();
-  PG={t:'Cardio',sub:''};
+  PG={t:'Cardio',sub:'',back:{act:'tab',t:CFROM||'explore',label:TLb(CFROM||'explore')}};
   if(!CFG.build){
     var h=(S.rplan?'<div class="sec">Plan de course</div>'+rpHero():'<div class="list">'+li({act:'tab',extra:' data-t="rpnew"',ic:it(modIco('Course extérieur'),'c-run'),t:'Préparer une course',m:'Plan daté pour 5 km, 10 km, semi ou marathon',chev:1})+'</div>')+
       '<div class="sec">Côtes</div><div class="list">'+li({act:'tab',extra:' data-t="cotes"',ic:it('hill','c-run'),t:'Séance de côtes',m:cMeta(),chev:1})+'</div>'+
@@ -2898,7 +2910,7 @@ function vCardio(){
     var vl=LIB.filter(function(x){return x.grp==='vo2'}),nx=vo2Next(),wk=vo2Week();
     h+='<div class="sec">VO2 max sans courir · ski erg</div>'+
       '<p class="foot" style="margin:-4px 4px 8px">Une séance par semaine en rotation, qualité avant tout. '+(wk?'<b>Faite cette semaine : '+esc(wk.nom)+'.</b>':'Conseillée : <b>'+esc(nx.nom)+'</b>.')+
-      (S.prefs.ski500?'':' Split 2000 m absent : fais d\'abord le test ou saisis-le dans Réglages.')+'</p><div class="list">';
+      (S.prefs.ski500?'':' Split 2000 m absent : fais d\'abord le test ou saisis-le dans Profil.')+'</p><div class="list">';
     vl.concat(LIB.filter(function(x){return x.grp==='test'})).forEach(function(x){var ph=libPlan(x),tot=ph.reduce(function(a,q){return a+q.s},0),ld=libLast(x.id);
       h+=li({act:'lib',id:x.id,cls:x.id===nx.id&&!wk?'nextlib':'',ic:it(modIco(x.mod),catCls(x.cat)),t:esc(x.nom)+(x.id===nx.id&&!wk?' <span class="tag ac">conseillée</span>':''),
         m:esc(x.desc)+(ld?' · '+dRel(ld.date)+(ld.eff?' · '+effTxt(refKey(x.mod),ld.eff):''):''),after:tlBar(ph),r:'<span class="num">'+Math.round(tot/60)+'\'</span>',chev:1})});
@@ -2918,7 +2930,7 @@ function vCardio(){
     MODAL.slice(0,8).map(function(m){return '<button data-act="cmod" data-m="'+esc(m)+'" aria-pressed="'+(CFG.modalite===m)+'" style="aspect-ratio:auto;padding:8px 4px 6px">'+
       '<span style="display:block;width:40px;height:40px;margin:0 auto">'+ico(modIco(m))+'</span><span class="s11" style="display:block;margin-top:3px;color:var(--tx2)">'+esc(m.replace('Course ','').replace('Mini ',''))+'</span></button>'}).join('')+'</div>';
   var miss=missingRef(CFG.modalite);
-  if(miss)h+='<p class="s12 muted" style="margin:12px 0 0">'+miss+' non renseignée dans Réglages. Les cibles ne seront pas calculées.</p>';
+  if(miss)h+='<p class="s12 muted" style="margin:12px 0 0">'+miss+' non renseignée dans Profil. Les cibles ne seront pas calculées.</p>';
   h+='</div>';
   var byCat={};Object.keys(FORMATS).forEach(function(k){if(FORMATS[k].plan)return;(byCat[FORMATS[k].cat]=byCat[FORMATS[k].cat]||[]).push(k)});
   ['Course','Ergomètres','Hybride','Zone 2'].forEach(function(c){
@@ -2936,7 +2948,7 @@ function stTarget(s){
 }
 function vPlan(){
   var f=FORMATS[CFG.fmt],ph=buildPlan(),tot=ph.reduce(function(a,p){return a+p.s},0);
-  PG={t:CFG.nom||f.nom,sub:CFG.modalite,back:{act:'cback',label:'Cardio'}};
+  PG={t:CFG.nom||f.nom,sub:CFG.modalite,back:{act:'cback',label:CFROM?TLb(CFROM):'Cardio'}};
   var cat=CFG.cat||f.cat;
   var h='<div class="card"><div class="phero">'+it(modIco(CFG.modalite),catCls(cat),'lg')+'<div class="grow"><div class="tags"><span class="tag cat '+catCls(cat)+'">'+cat+'</span><span class="tag">'+esc(CFG.modalite)+'</span></div>'+
     '<div class="k3"><div>Durée<b>'+hlong(tot)+'</b></div><div>Zone 2<b>'+planZ2(ph)+' min</b></div><div>Blocs<b>'+ph.length+'</b></div></div></div></div>'+tlBar(ph,1);
@@ -3069,7 +3081,7 @@ function cMeta(){var c=CO(),p=cAct(),w=cWeek(),f=c.fmt;
 function cIco(){return 'hill'}
 /* ---------- VUE MODULE ---------- */
 function vCotes(){var c=CO(),p=cAct(),f=c.fmt,F=CF[f],md=c.mode==='bip'?'bip':'tap',wt=c.mode==='watch',k=cStep(f),ix=cIdx(k),n=F.plan[ix],w=cWeek();
-  PG={t:'Côtes',sub:'',back:{act:'tab',t:'cardio',label:'Cardio'}};
+  PG={t:'Côtes',sub:'',back:bk('xses')};
   var t=cClimb(p,f,md),sp=cSpd(p,f),rc=cRec(f,t),tot=cTot(p,f,md,n);
   var h='<div class="card"><div class="phero">'+it('hill','c-run','lg')+'<div class="grow"><div class="tags"><span class="tag cat c-run">Course</span><span class="tag">'+F.l+'</span>'+
     (cDeload(ix)?'<span class="tag ok">semaine allégée</span>':'')+'</div>'+
@@ -3094,7 +3106,7 @@ function vCotes(){var c=CO(),p=cAct(),f=c.fmt,F=CF[f],md=c.mode==='bip'?'bip':'t
     if(md==='tap'&&t)h+='<div class="li nc"><span class="grow"><div class="t">Montée '+(sp.mes?'mesurée':'estimée')+' : '+Math.round(t)+' s</div><div class="m">'+
       (sp.mes?'moyenne de ta dernière séance sur cette pente':'depuis ta VMA et la pente (Minetti 2002), remplacée par tes temps dès la 1re séance')+
       (t<F.dmin?' · trop courte pour ce format, passe sur Sprints ou au bip':t>F.dmax?' · trop longue : passe au bip ou sur '+cFmtTime(t):'')+'</div></span></div>';
-    if(md==='tap'&&!t)h+='<div class="li nc"><span class="grow"><div class="t">Durée de montée inconnue</div><div class="m">'+(+p.m>0?'renseigne ta VMA dans Réglages ou fais une première séance':'ajoute la longueur de la pente')+'</div></span></div>';
+    if(md==='tap'&&!t)h+='<div class="li nc"><span class="grow"><div class="t">Durée de montée inconnue</div><div class="m">'+(+p.m>0?'renseigne ta VMA dans Profil ou fais une première séance':'ajoute la longueur de la pente')+'</div></span></div>';
     if(dist)h+='<div class="li nc"><span class="grow"><div class="t">Repère d\'arrivée vers '+dist+' m</div><div class="m">distance couverte en '+cDur(f)+' s'+(sp.mes?' à ta vitesse mesurée':' (estimation)')+(+p.m>0&&dist>p.m?' · plus long que ta pente : raccourcis la durée':'')+'</div></span></div>';
     h+=(c.pentes.length>1?c.pentes.filter(function(x){return x.id!==p.id}).map(function(x){return li({act:'cp-pick',id:x.id,ic:it('hill','c-run','sm'),icsm:1,t:esc(x.nom),m:cPctTxt(cPct(x))+(+x.m>0?' · '+fmtN(x.m)+' m':''),r:'<span class="s12 dim">choisir</span>'})}).join(''):'')+
       li({act:'cp-new',cls:'acc',t:'Ajouter une pente'})+'</div>'}
@@ -3269,7 +3281,7 @@ function coWatch(){var c=CO(),p=cAct(),f=c.fmt,F=CF[f],n=cN(f),tc=cClimb(p,f,'ta
    Création : coller un texte (post, note, message) analysé localement, composer mouvement par mouvement, ou partir d'un modèle.
    Exécution : moteur des routines en séquence (S.wod, k='rt') : un tap par mouvement, tenues et pauses minutées.
    Résultat : seance.wod={k:'rt',rid,nom,cfg,tot,kg,tours,pzr,mv,...} ; record comparé à configuration identique (cfg). */
-var RTV='',RTFROM='renfo',RTE=null;
+var RTV='',RTFROM='xses',RTE=null;
 var RTPOS={t:'Dans le tour',o:'Option, fin de chaque tour',p:'Pendant la pause'};
 var RTSL=[['','Non'],['bras','Bras'],['jambe','Jambe'],['côté','Côté']];
 var RTSUG=['KB swing','Swing à deux mains','Swing unilatéral','Clean','Clean & press','Press','Push press','Snatch','Goblet squat','Front squat','Deadlift',
@@ -3408,7 +3420,7 @@ function rtParse(txt){
 function vRt(){var r=rtAct();return r?vRtOne(r):RTLV==='lib'?vRtLib():vRtList()}
 function rtMeta(r){var t=rtOf(r,'t'),o=rtOf(r,'o'),p=rtOf(r,'p');
   return rtFmtTxt(r)+' · '+t.length+' mouvement'+(t.length>1?'s':'')+(o.length&&r.opt?' + option':'')+(r.rest&&r.fmt!=='emom'?' · pause '+rtMin(r.rest):'')+(p.length?' active':'')+(r.kg?' · '+nfmt(r.kg)+' kg':'')}
-function vRtList(){PG={t:'Routines',sub:'',back:{act:'tab',t:RTFROM,label:RTFROM==='cardio'?'Cardio':'Renfo'}};
+function vRtList(){PG={t:'Routines',sub:'',back:{act:'tab',t:RTFROM,label:TLb(RTFROM)}};
   var h='<div class="card rtin"><div class="phero">'+it('kb','c-hyb','lg')+'<div class="grow"><div class="t" style="font-weight:680;font-size:17px">Routines et complexes</div>'+
     '<div class="s13 muted" style="margin-top:4px;line-height:1.35">Tours, AMRAP, EMOM ou intervalles, un côté puis l\'autre si besoin. Pause minutée, mouvements possibles pendant la pause.</div></div></div></div>';
   h+='<div class="list">'+li({act:'rt-paste',ic:it('stopwatch','c-hyb'),t:'Coller un texte',m:'Post, note ou message : mouvements, reps, tours et pause reconnus',chev:1})+
@@ -3610,7 +3622,7 @@ function prSvg(cu,pv){var W=320,H=120,mx=Math.max(1,cu[cu.length-1]||0,pv[pv.len
   return '<svg class="pcum" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Cumul sur la période contre la période précédente">'+
     '<polyline points="'+pl(pv)+'" fill="none" stroke="var(--tx3)" stroke-width="1.5" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>'+
     '<polygon points="0,'+H+' '+pl(cu)+' '+W+','+H+'" fill="var(--acs)"/><polyline points="'+pl(cu)+'" fill="none" stroke="var(--ac)" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>'}
-function vStats(){PG={t:'Statistiques',sub:'',back:{act:'tab',t:'histo',label:'Historique'}};
+function vStats(){PG={t:'Statistiques',sub:'',back:{act:'tab',t:'histo',label:'Progrès'}};
   var st=prStreak(),h='<div class="card pstk"><span class="pfl">'+st.n+'</span><div class="grow"><b>'+(st.n?st.n+' semaine'+(st.n>1?'s':'')+' d\'affilée':'Pas encore de série')+'</b><div class="s12 dim">'+(st.cur?'semaine en cours validée':'une séance cette semaine prolonge la série')+'</div></div></div>';
   var P={'30':30,'90':90,'180':180,'365':365},n=P[STP]||30,b=today(),a=addDays(b,-(n-1)),pb=addDays(a,-1),pa=addDays(pb,-(n-1));
   var cu=prCum(a,b,STM),pv=prCum(pa,pb,STM),vc=cu[cu.length-1]||0,vp=pv[pv.length-1]||0,dl=vp?Math.round((vc-vp)/vp*100):0,U={vol:'kg',set:'séries',dur:'min'}[STM];
@@ -3861,7 +3873,7 @@ function pgInstall(id){var p=PG12.filter(function(x){return x.id===id})[0];if(!p
   if(!pgOn(p)){var d=pgDoc(p);if(!prgValid(d)){toast('Programme illisible');return}prgAdd(d)}
   else{var i=(S.lib||[]).map(prgName).indexOf(p.nom);if(i>=0)prgSw(i)}
   save();closeSheet();hap('ok');toast('Programme actif');go('prog')}
-function vPg12(){PG={t:'Programmes 12 semaines',sub:'',back:{act:'tab',t:'renfo',label:'Renfo'}};
+function vPg12(){PG={t:'Programmes 12 semaines',sub:'',back:bk('xprog')};
   return '<p class="foot" style="margin-top:0">'+PG12.length+' programmes écrits pour Carnet, trois par équipement et trois hybrides. Trois blocs de quatre semaines, décharge en fin de bloc, charges guidées par le RIR et tes propres records.</p>'+pgList()+'<div style="height:20px"></div>'}
 /* ---------- MAINS LIBRES (schéma 23) : un tap par tour (ou par côté), tout le tour à l'écran, saisie finale, bips, guidage indicatif ---------- */
 function rtHfOk(r){return !r.fmt||r.fmt==='tours'||r.fmt==='amrap'}
@@ -3903,15 +3915,145 @@ function rtHfTick(w,e){var mi=Math.floor(e/60);if(mi>(w.mb||0)){w.mb=mi;beep(980
   for(var i=n-1;i>=0;i--){var y=wStep(w,i);if(y&&y.rnd){per=(w.taps[i]-(i?w.taps[i-1]:0))/Math.max(1,y.items.length);break}}
   if(!per)return;var lt=n?w.taps[n-1]:0,k=Math.min(x.items.length-1,Math.floor((e-lt)/per));
   for(var j=0;j<x.items.length;j++){var el=$('#hfm'+j);if(el)el.classList.toggle('gd',j===k)}}
+/* ---------- ARCHITECTURE v1.24 : Aujourd'hui · Plan · Explorer · Progrès · Profil ---------- */
+var ROOTS=['bilan','plan','explore','histo','reg','renfo','cardio','xprog','xses','xtool','xnut'],XFROM='explore',CFROM='',PRV='j',XSF='';
+var TL={bilan:'Aujourd\'hui',plan:'Plan',explore:'Explorer',histo:'Progrès',reg:'Profil',renfo:'Musculation',cardio:'Cardio',xprog:'Programmes',xses:'Séances',xtool:'Tests et outils',xnut:'Nutrition',
+  halt:'Haltérophilie',cotes:'Côtes',rt:'Routines',prog:'Programme',rplan:'Plan',cap:'Mes objectifs',stats:'Statistiques',th:'Routine',exos:'Exercices',obj:'Objectifs',pg12:'Programmes'};
+function TLb(t){return TL[t]||'Retour'}
+function isRoot(t){return ROOTS.indexOf(t)>=0}
+function bk(d){var t=isRoot(XFROM)?XFROM:d;return {act:'tab',t:t,label:TLb(t)}}
+function navOf(t){var NK=['bilan','plan','explore','histo','reg'],i=0;
+  while(NK.indexOf(t)<0&&i++<5){
+    t=t==='exos'?EXFROM:t==='th'?THFROM:t==='rt'?RTFROM:t==='obj'?OBJFROM:t==='cardio'?(CFROM||'explore'):t==='renfo'?(S.cur?'bilan':'explore'):
+      /^x/.test(t)?'explore':t==='stats'?'histo':t==='cap'?'reg':t==='prog'||t==='rplan'?'plan':isRoot(XFROM)&&XFROM!==t?XFROM:'explore'}
+  return NK.indexOf(t)<0?'bilan':t}
+function nutSrc(){if(S.prog&&S.prog.data&&S.prog.data.nutrition)return {n:S.prog.data.nutrition,src:prgName(S.prog),act:1};
+  var l=(S.lib||[]).filter(function(x){return x.data&&x.data.nutrition})[0];if(l)return {n:l.data.nutrition,src:prgName(l),act:0};
+  if(!nutSrc.c){var d=cTpl('muscu');nutSrc.c=d&&d.nutrition?{n:d.nutrition,src:d.nom||'Muscle · Bases solides',act:0}:null}return nutSrc.c}
+function xCounts(){return {prog:PG12.length+2+2+4,ses:RTLIB.length+LIB.length+4,exo:catL().length}}
+
+/* ----- Aujourd'hui ----- */
+function weekDots(){var w=weekOf(today()),j=['L','M','M','J','V','S','D'],h='';
+  for(var i=0;i<7;i++){var d=addDays(w.debut,i),n=S.seances.filter(function(s){return s.date===d&&!s.ann}).length;
+    h+='<span class="wdy'+(n?' on':'')+(d===today()?' td':'')+'" aria-label="'+j[i]+(n?', '+n+' séance'+(n>1?'s':''):'')+'"><i>'+(n>1?n:'')+'</i>'+j[i]+'</span>'}
+  return '<div class="card wdyc" data-act="prv" data-v="b"><div class="row" style="gap:8px;margin-bottom:10px"><b class="grow">Cette semaine</b><span class="s12 dim num">'+w.main.length+' séance'+(w.main.length>1?'s':'')+(S.prefs.z2goal?' · Zone 2 '+w.z2+' / '+S.prefs.z2goal+' min':'')+'</span>'+CH+'</div><div class="wdys">'+h+'</div></div>'}
+function xDisc(full){var c=xCounts(),n=nutSrc(),a=[
+  ['xprog',it('trophy','c-mus'),'Programmes',c.prog+' programmes : musculation, poids du corps, course, haltérophilie'],
+  ['xses',it('kbswing','c-hyb'),'Séances',c.ses+' séances prêtes : kettlebell, circuits, ergomètres, course'],
+  ['x-exo',it('dumbbell','c-mus'),'Exercices',c.exo+' exercices avec pictogramme animé et variantes'],
+  ['xnut',foodI(foodK('panier')),'Nutrition',n?'Calories, menus types, liste de courses':'Calories et repères'],
+  ['xtool',it('stopwatch','c-ac'),'Tests et outils','VMA, W4, 2000 m, RM1, construire une séance']];
+  if(!full){var k=Math.floor(Date.parse(today())/864e5)%a.length;a=[a[k]]}
+  return '<div class="list">'+a.map(function(x){return x[0]==='x-exo'?li({act:'x-exo',extra:' data-v="cat"',ic:x[1],t:x[2],m:x[3],chev:1}):li({act:'tab',extra:' data-t="'+x[0]+'"',ic:x[1],t:x[2],m:x[3],chev:1})}).join('')+'</div>'}
+function vToday(){PG={t:'Aujourd\'hui',sub:cap(dLong(today()))};
+  var h=!notesVu()?'<div class="list">'+li({act:'news-show',ic:it('trophy','c-ac'),t:'Carnet est passé en '+esc(VERSION),sb:1,m:'Voir les notes de version : ce que la mise à jour apporte',chev:1})+'</div>':'';
+  if(S.cur)h+='<div class="sec">En cours</div><div class="list">'+li({act:'tab',extra:' data-t="renfo"',ic:it('dumbbell','c-mus'),t:'Reprendre la séance en cours',sb:1,m:esc(S.cur.nom||'Musculation')+' · '+S.cur.sets.length+' série'+(S.cur.sets.length>1?'s':''),chev:1})+'</div>';
+  else h+=homeNext();
+  var bl=blocActif();
+  if(bl&&!S.cur){var sm=blocSemaine(bl);
+    h+='<div class="card"><div class="ch"><h2>'+esc(bl.nom)+'</h2><span class="s12 dim num">S'+sm+' / '+bl.semaines+'</span></div>'+
+      '<div class="prog"><b style="width:'+Math.round(sm/bl.semaines*100)+'%"></b></div>'+
+      (blocFini(bl)?'<p class="s13 muted" style="margin:10px 0 0">Bloc terminé. Change la sélection et démarre un nouveau bloc.</p>':'')+
+      '<button class="b full pri" style="margin-top:12px" data-act="bloc-start" data-id="'+bl.id+'">Démarrer la séance du bloc</button></div>'}
+  if(S.seances.length)h+='<div class="sec">Ta semaine</div>'+weekDots();
+  if(!S.cur){var last=lastRenfo(),tdy=S.seances.filter(function(x){return x.type==='renfo'&&x.date===today()}).slice(-1)[0];
+    h+='<div class="sec">Séance libre</div><div class="list">'+
+      (tdy?li({act:'today-resume',id:tdy.id,ic:it(sesIco(tdy),'c-mus'),t:'Compléter la séance d\'aujourd\'hui',m:esc(sesTitle(tdy)),chev:1}):'')+
+      (last&&last!==tdy?li({act:'repeat-last',ic:it(exoIco(exo(last.order[0])),'c-mus'),t:'Reprendre la séance du '+dMed(last.date),m:esc(last.order.map(function(id){var e=exo(id);return e?e.nom:''}).filter(Boolean).slice(0,4).join(', ')),chev:1}):'')+
+      li({act:'new-renfo',ic:it('dumbbell','c-mus'),t:'Musculation, séance vide',m:'Ajoute les exercices au fil de l\'eau',chev:1})+
+      li({act:'tab',extra:' data-t="xses"',ic:it('kbswing','c-hyb'),t:'Choisir une séance prête',m:'Kettlebell, circuits, ergomètres, course, Zone 2',chev:1})+
+      li({act:'cardio-manual',ic:it('stopwatch','c-ac'),t:'Enregistrer une séance déjà faite',m:'Saisie manuelle, sans chronomètre',chev:1})+'</div>'}
+  h+='<div class="sec">'+(S.seances.length<5?'Ce que contient Carnet':'À découvrir')+'</div>'+xDisc(S.seances.length<5);
+  return h}
+
+/* ----- Plan ----- */
+function vPlanT(){PG={t:'Plan',sub:''};var h='',n=0,zp=prgCur(),bl=blocActif();
+  if(zp){n++;h+='<div class="sec">'+esc(S.prog.data.nom||'Programme')+'</div>'+prgHero(zp,prgNext(zp),1)}
+  if(bl){n++;var sm=blocSemaine(bl);h+='<div class="sec">Bloc en cours</div><div class="list">'+li({act:'bloc-start',id:bl.id,ic:it('machine','c-mus'),t:esc(bl.nom),m:'Semaine '+sm+' sur '+bl.semaines+' · '+bl.series+' × '+bl.reps+' par exercice',r:'<span class="tag ac">S'+sm+'</span>',chev:1})+'</div>'}
+  if(S.rplan){n++;h+='<div class="sec">Plan de course</div>'+rpHero()}
+  var co=CO();if(co.pentes&&co.pentes.length){n++;h+='<div class="sec">Côtes</div><div class="list">'+li({act:'tab',extra:' data-t="cotes"',ic:it('hill','c-run'),t:'Cycle de côtes',m:cMeta(),chev:1})+'</div>'}
+  if(hAny()){n++;h+='<div class="sec">Haltérophilie</div><div class="list">'+li({act:'h-v',extra:' data-v="seance"',ic:it('deadlift','c-mus'),t:'Séance en % de tes RM1',m:HM.filter(function(m){var r=H().rm[m[0]];return r&&r.v}).slice(0,3).map(function(m){return esc(m[1])+' '+nfmt(H().rm[m[0]].v)}).join(' · '),chev:1})+'</div>'}
+  if(!n)h+='<div class="card capcta"><span class="rpk">Aucun plan en cours</span><h2 class="rpt">Choisis un programme ou une course</h2><p class="s13 muted" style="margin:4px 0 12px">Un programme donne la séance du jour et la progression. Un plan de course date chaque sortie jusqu\'au jour J.</p>'+
+    '<button class="b pri full" data-act="tab" data-t="xprog">Voir les programmes</button><button class="b full" style="margin-top:8px" data-act="tab" data-t="rpnew">Préparer une course</button></div>';
+  else h+='<div class="list" style="margin-top:20px">'+li({act:'tab',extra:' data-t="xprog"',cls:'acc',t:'Ajouter ou changer de programme'})+'</div>';
+  var gks=GORD.filter(function(k){return S.goals[k]&&S.prefs[k]}),ng=gks.length;
+  h+='<div class="sec">Objectifs datés</div><div class="list">'+gks.map(function(k){var g=S.goals[k],W=gWeeks(g),wk=gWeek(g),G=GK[k];
+      return li({act:'tab',extra:' data-t="obj"',t:G.l,m:'semaine '+Math.min(wk+1,W)+' sur '+W+' · '+gFmt(k,R(k))+' vers '+gFmt(k,g.target)+' '+G.u,
+        r:'<span class="tag '+((+g.adj||0)*G.dir>0?'ok':(+g.adj||0)*G.dir<0?'warn':'')+'">'+((+g.adj||0)*G.dir>0?'avance':(+g.adj||0)*G.dir<0?'retard':'plan')+'</span>',chev:1})}).join('')+
+    li({act:'tab',extra:' data-t="obj"',ic:ng?'':it('trophy','c-hyb','sm'),icsm:1,t:ng?'Tous les objectifs':'Fixer un objectif daté',m:ng?'':'VMA, W4, splits : progression sur 8 ou 12 semaines à partir de ton repère',chev:1})+'</div>';
+  return h}
+
+/* ----- Explorer ----- */
+function vExplore(){PG={t:'Explorer',sub:''};
+  return '<p class="foot" style="margin:0 4px 14px">Tout le contenu de Carnet, rangé par type. Chaque élément se lance depuis sa fiche.</p>'+xDisc(1)+
+    '<div class="sec">Par discipline</div><div class="chips xdis">'+[['muscle','Musculation','xprog'],['kb','Kettlebell et poids du corps','xses'],['course','Course','xprog'],['ergo','Ergomètres','xses'],['hyb','Hybride','xses'],['halt','Haltérophilie','halt']].map(function(x){
+      return x[2]==='halt'?'<button data-act="h-v" data-v="seance">'+x[1]+'</button>':'<button data-act="xdis" data-t="'+x[2]+'" data-v="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'}
+function vXprog(){PG={t:'Programmes',sub:'',back:{act:'tab',t:'explore',label:'Explorer'}};
+  var h='<div class="sec">Musculation et poids du corps</div>'+cTplList();
+  h+='<div class="sec">Course</div><div class="list">'+(S.rplan?li({act:'tab',extra:' data-t="rplan"',ic:it(modIco('Course extérieur'),'c-run'),t:'Plan '+RPD[S.rplan.d].c,m:'Course le '+dMed(S.rplan.date),r:'<span class="tag ac">actif</span>',chev:1}):
+    li({act:'tab',extra:' data-t="rpnew"',ic:it(modIco('Course extérieur'),'c-run'),t:'Plan de course 5 km, 10 km, semi, marathon',m:'Plan daté, allures calculées depuis ta VMA ou le temps visé',chev:1}))+
+    li({act:'tab',extra:' data-t="cotes"',ic:it('hill','c-run'),t:'Cycle de côtes · 12 semaines',m:'Une séance par semaine, une montée de plus à chaque séance validée',chev:1})+'</div>';
+  h+='<div class="sec">Haltérophilie</div><div class="list">'+li({act:'h-v',extra:' data-v="seance"',ic:it('deadlift','c-mus'),t:'Initiation et Force',m:'Séances par blocs en % du RM1 (charge maximale sur une répétition)',chev:1})+'</div>';
+  return h}
+var XSG=[['','Tout'],['kb','Kettlebell et poids du corps'],['vo2','VO2 max'],['Hybride','Hybride'],['Ergomètres','Ergomètres'],['Course','Course'],['Zone 2','Zone 2']];
+function xLib(x){var ph=libPlan(x),tot=ph.reduce(function(a,q){return a+q.s},0);
+  return li({act:'lib',id:x.id,ic:it(modIco(x.mod),catCls(x.cat)),t:esc(x.nom),m:esc(x.desc),after:tlBar(ph),r:'<span class="num">'+Math.round(tot/60)+'\'</span>',chev:1})}
+function vXses(){PG={t:'Séances',sub:'',back:{act:'tab',t:'explore',label:'Explorer'}};
+  var f=XSF,h='<div class="chips">'+XSG.map(function(x){return '<button data-act="xsf" data-v="'+x[0]+'" aria-pressed="'+(f===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>';
+  if(!f||f==='kb'){var P=thP(),pc=wodBest('cindy',P.cver,P.cmin),pl=wodBest('ladder',P.lver,P.ltop),ph2=wodBest('home',P.hver,homeCfg(P)),pw=wodBest('wake',P.wver,sqCfg('wake',P));
+    h+='<div class="sec">Kettlebell et poids du corps</div><div class="list">'+
+      li({act:'rtl-home',ic:it('kbswing','c-hyb'),t:'Bibliothèque · '+RTLIB.length+' entraînements',sb:1,m:'Par partie du corps, matériel et format : AMRAP, EMOM, tours, intervalles',chev:1})+
+      (S.routines.length?li({act:'rt-home',ic:it('kb','c-hyb'),t:'Mes routines',m:S.routines.length+' routine'+(S.routines.length>1?'s':''),chev:1}):'')+
+      li({act:'th-open',extra:' data-k="wake"',ic:it('kbswing','c-hyb'),t:'Routine réveil',m:pw?'Record '+wodTxt(pw.s)+' · '+P.wkg+' kg':P.wset+' × ('+P.wsw+' KB swings, '+P.wpp+' pompes) · '+P.wkg+' kg',chev:1})+
+      li({act:'th-open',extra:' data-k="home"',ic:it('legraise','c-hyb'),t:'Routine maison',m:ph2?'Record '+wodTxt(ph2.s):P.hset+' × ('+P.hpu+' tractions, '+P.hlr+' relevés, '+P.hpp+' pompes) + '+P.hsq+' squats',chev:1})+
+      li({act:'th-open',extra:' data-k="cindy"',ic:it('pullup','c-hyb'),t:'Cindy · '+P.cmin+' min',m:pc?'Record '+wodTxt(pc.s):'5 tractions, 10 pompes, 15 squats en boucle',chev:1})+
+      li({act:'th-open',extra:' data-k="ladder"',ic:it('dips','c-hyb'),t:'Échelle '+fmtN(15*P.ltop*P.ltop),m:pl?'Record '+wodTxt(pl.s):'1 à '+P.ltop+' puis retour : 5 mouvements',chev:1})+'</div>'}
+  if(!f||f==='vo2'){var nx=vo2Next(),wk=vo2Week();
+    h+='<div class="sec">VO2 max sans courir · ski erg</div><p class="foot" style="margin:-4px 4px 8px">Une séance par semaine en rotation. '+(wk?'Faite cette semaine : '+esc(wk.nom)+'.':'Conseillée : <b>'+esc(nx.nom)+'</b>.')+'</p><div class="list">'+LIB.filter(function(x){return x.grp==='vo2'}).map(xLib).join('')+'</div>'}
+  ['Hybride','Ergomètres','Course','Zone 2'].forEach(function(c){if(f&&f!==c)return;
+    var L=LIB.filter(function(x){return x.cat===c&&!x.grp&&!/^Test/.test(x.nom)});if(!L.length)return;
+    h+='<div class="sec">'+c+'</div><div class="list">'+L.map(xLib).join('')+(c==='Course'?li({act:'tab',extra:' data-t="cotes"',ic:it('hill','c-run'),t:'Séance de côtes',m:cMeta(),chev:1}):'')+'</div>'});
+  return h}
+function vXtool(){PG={t:'Tests et outils',sub:'',back:{act:'tab',t:'explore',label:'Explorer'}};
+  var T=LIB.filter(function(x){return x.grp==='test'||/^Test/.test(x.nom)}),last=lastRenfo();
+  var h='<div class="sec">Tests</div><p class="foot" style="margin:-4px 4px 8px">Un test fixe le repère dont dérivent les cibles des séances : allures, watts, splits, charges.</p><div class="list">'+T.map(xLib).join('')+
+    li({act:'h-v',extra:' data-v="rm"',ic:it('deadlift','c-mus'),t:'RM1 en haltérophilie',m:'Charge maximale sur une répétition, mouvement par mouvement',chev:1})+'</div>';
+  h+='<div class="sec">Créer</div><div class="list">'+
+    li({act:'x-cbuild',ic:it('stopwatch','c-ac'),t:'Construire une séance cardio',m:'Modalité, format, paramètres, stations',chev:1})+
+    li({act:'rt-home',ic:it('kb','c-hyb'),t:'Routine ou complexe',m:'Colle un texte ou compose : tours, enchaînement, pause active',chev:1})+
+    (blocActif()?'':li({act:'bloc-new',ic:it('machine','c-mus'),t:'Bloc de 4 semaines',m:'Sélection figée, surcharge progressive pilotée',chev:1}))+
+    (last?li({act:'mod-from-last',ic:it('dumbbell','c-mus'),t:'Modèle depuis la séance du '+dshort(last.date),m:'Relance la même séance en un geste, charges pré-calculées',chev:1}):'')+
+    li({act:'exo-new',ic:it('trophy','c-mus'),t:'Nouvel exercice',m:'Hors catalogue, avec ta machine ou ton matériel',chev:1})+'</div>';
+  h+='<div class="sec">Montre et tapis</div><p class="foot" style="margin:-4px 4px 0">Depuis une séance cardio ouverte, le bouton d\'envoi propose l\'export .FIT pour montre Garmin, la fiche d\'étapes Apple Watch et le mode tapis.</p>';
+  return h}
+function vXnut(){PG={t:'Nutrition',sub:'',back:{act:'tab',t:'explore',label:'Explorer'}};var s=nutSrc();
+  if(!s)return '<div class="card"><div class="empty"><b>Nutrition indisponible</b>Importe un programme qui contient une partie nutrition.</div></div>';
+  return '<p class="foot" style="margin:0 4px 12px">Calculs à partir de ton profil'+(s.act?', selon le programme actif '+esc(s.src):', selon la nutrition du programme '+esc(s.src)+' (sans l\'activer)')+'.</p>'+nutView(s.n)}
+
+/* ----- Progrès ----- */
+function vProgres(){var v=PRV==='b'?vBilan():vHisto(),sub=S.seances.length+' séance'+(S.seances.length>1?'s':'');PG={t:'Progrès',sub:sub};
+  return '<div class="seg"><button data-act="prv" data-v="j" aria-pressed="'+(PRV!=='b')+'">Journal</button><button data-act="prv" data-v="b" aria-pressed="'+(PRV==='b')+'">Bilan de la semaine</button></div>'+
+    (PRV!=='b'?'<div class="list">'+li({act:'x-exo',extra:' data-v="mes"',ic:it('trophy','c-hyb'),t:'Records et courbes par exercice',m:S.exos.length+' exercices suivis',chev:1})+'</div>':'')+v}
+
+/* ----- Profil ----- */
+function profTop(){var c=S.prefs.cap||[],h='<div class="list">'+li({act:'tab',extra:' data-t="cap"',ic:it('trophy','c-ac'),t:'Mes objectifs',m:c.length?CAPS.filter(function(C){return c.indexOf(C.k)>=0}).map(function(C){return C.t}).join(', '):'à choisir : l\'accueil s\'adapte',chev:1})+'</div>';
+  h+='<div class="sec">Mes créations</div>';
+  if(S.modeles.length)h+='<div class="list">'+S.modeles.map(function(m){var ex=m.exos.map(exo).filter(Boolean);
+    return li({act:'mod-start',id:m.id,ic:it(exoIco(ex[0]),'c-mus'),t:esc(m.nom),m:ex.length+' exercice'+(ex.length>1?'s':'')+' · modèle',r:'<button class="ib" data-act="mod-menu" data-id="'+m.id+'" aria-label="Options">'+SVGI.more+'</button>'})}).join('')+'</div>';
+  h+='<div class="list">'+li({act:'rt-home',ic:it('kb','c-hyb'),t:'Routines et complexes',r:S.routines.length||'',chev:1})+
+    li({act:'x-exo',extra:' data-v="mes"',ic:it('dumbbell','c-mus'),t:'Mes exercices',r:S.exos.length,chev:1})+
+    li({act:'tab',extra:' data-t="cotes"',ic:it('hill','c-run'),t:'Pentes de côtes',r:(CO().pentes||[]).length||'',chev:1})+
+    (S.modeles.length?'':li({t:'Aucun modèle',m:'Un modèle relance une séance type en un geste : crée-le depuis Explorer > Tests et outils.'}))+'</div>';
+  return h}
 /* ---------- HISTORIQUE ---------- */
 function vHisto(){
   PG={t:'Historique',sub:S.seances.length+' séances'};
   var h='<div class="seg"><button data-act="hf" data-v="all" aria-pressed="'+(HF==='all')+'">Tout</button>'+
-    '<button data-act="hf" data-v="renfo" aria-pressed="'+(HF==='renfo')+'">Renfo</button>'+
+    '<button data-act="hf" data-v="renfo" aria-pressed="'+(HF==='renfo')+'">Musculation</button>'+
     '<button data-act="hf" data-v="cardio" aria-pressed="'+(HF==='cardio')+'">Cardio</button></div>';
   if(HF==='all')h+=vCal()+'<div class="list">'+li({act:'tab',extra:' data-t="stats"',ic:it('trophy','c-ac'),t:'Statistiques',m:'Volume, séries par groupe, régularité',chev:1})+'</div>';
   var a=S.seances.filter(function(s){return HF==='all'||s.type===HF}).sort(function(x,y){return x.date<y.date?1:x.date>y.date?-1:0});
-  if(!a.length)return h+'<div class="card"><div class="empty">'+ico('stopwatch')+'<b>Aucune séance</b>Importe ton historique depuis Réglages ou lance ta première séance.</div></div>';
+  if(!a.length)return h+'<div class="card"><div class="empty">'+ico('stopwatch')+'<b>Aucune séance</b>Importe ton historique depuis Profil ou lance ta première séance.</div></div>';
   var groups=[],cur=null;
   a.forEach(function(s){var k=s.date.slice(0,7);if(!cur||cur.k!==k){cur={k:k,l:[]};groups.push(cur)}cur.l.push(s)});
   groups.forEach(function(g){
@@ -4018,7 +4160,7 @@ function exoInfoSheet(id){
   return h;
 }
 function vExos(){
-  PG={t:'Exercices',sub:S.exos.length+' exercices',back:{act:'tab',t:EXFROM,label:EXFROM==='reg'?'Réglages':'Renfo'}};
+  PG={t:'Exercices',sub:S.exos.length+' exercices',back:{act:'tab',t:EXFROM,label:TLb(EXFROM)}};
   if(EXV==='cat')return exSeg()+vCat();
   var g={},order=[];S.exos.forEach(function(e){if(!g[e.groupe]){g[e.groupe]=[];order.push(e.groupe)}g[e.groupe].push(e)});
   var h=exSeg()+'<input id="exq" placeholder="Rechercher un exercice" value="'+esc(EXQ)+'" style="margin-bottom:12px">'+
@@ -4038,12 +4180,12 @@ function prow(k,t,u,v,m,dec){return '<div class="li nc"><span class="grow"><div 
 function prowS(k,t,m,v){return '<div class="li nc"><span class="grow"><div class="t">'+t+'</div><div class="m">'+m+'</div></span>'+
   '<input type="text" inputmode="decimal" data-pref="'+k+'" data-fmt="split" value="'+(v?splitStr(v):'')+'" placeholder="—"><span class="u">/500</span></div>'}
 function vObj(){
-  PG={t:'Objectifs',sub:'',back:{act:'tab',t:OBJFROM,label:OBJFROM==='bilan'?'Bilan':'Réglages'}};
+  PG={t:'Objectifs',sub:'',back:{act:'tab',t:OBJFROM,label:TLb(OBJFROM)}};
   var h='<p class="foot" style="margin:0 4px 14px">L\'app propose un objectif à 8 ou 12 semaines à partir de ton repère mesuré. Les cibles des séances suivent la référence de la semaine. '+
     'Chaque séance saisie avec l\'effort réalisé et le RPE l\'ajuste d\'un pas (1 s, 5 W ou 0,1 km/h), 4 pas au plus.</p>';
   GORD.forEach(function(k){var G=GK[k],b=+S.prefs[k]||0,g=S.goals[k];
     h+='<div class="card goal"><div class="ch"><h2 style="font-size:17px">'+G.l+'</h2>'+(g?'<span class="tag '+((+g.adj||0)*G.dir>0?'ok':(+g.adj||0)*G.dir<0?'warn':'')+'">'+((+g.adj||0)*G.dir>0?'en avance':(+g.adj||0)*G.dir<0?'en retard':'dans le plan')+'</span>':'')+'</div>';
-    if(!b){h+='<p class="s13 muted" style="margin:6px 0 0">Repère absent. Fais le '+G.test+' ou saisis la valeur dans Réglages.</p></div>';return}
+    if(!b){h+='<p class="s13 muted" style="margin:6px 0 0">Repère absent. Fais le '+G.test+' ou saisis la valeur dans Profil.</p></div>';return}
     if(!g){var w=OBJH[k]||8,pv=gPropose(k,w);
       h+='<div class="seg" style="margin:10px 0">'+[8,12].map(function(x){return '<button data-act="gh" data-k="'+k+'" data-v="'+x+'" aria-pressed="'+(w===x)+'">'+x+' semaines</button>'}).join('')+'</div>'+
         '<div class="gk3"><div>Aujourd\'hui<b>'+gFmt(k,b)+'</b></div><div>Objectif proposé<b class="acc">'+gFmt(k,pv)+'</b></div><div>Échéance<b>'+dMed(addDays(today(),w*7))+'</b></div></div>'+
@@ -4063,8 +4205,8 @@ function vObj(){
   return h;
 }
 function vReg(){
-  var p=S.prefs;PG={t:'Réglages',sub:''};
-  var h='<div class="sec">Physiologie</div><div class="list">'+
+  var p=S.prefs;PG={t:'Profil',sub:''};
+  var h=profTop()+'<div class="sec">Repères physiologiques</div><div class="list">'+
     prow('vma','VMA','km/h',p.vma,'allures course',1)+prow('fcmax','FC max','bpm',p.fcmax,'zones cardiaques')+
     prow('w4','W4 echo bike','W',p.w4,'puissance test 4 min')+prow('rpm4','Cadence du test','rpm',p.rpm4,'cibles de cadence')+
     prow('poids','Poids','kg',p.poids,'',1)+'</div>'+
@@ -4073,7 +4215,7 @@ function vReg(){
     '<p class="foot">Toutes les cibles cardio en dérivent. Rien n\'est codé en dur. Split au format 2:00.</p>';
   var custom=S.exos.filter(function(e){return e.rest>0}).length;
   var ng=Object.keys(S.goals||{}).length;
-  h+='<div class="list">'+li({act:'tab',extra:' data-t="obj"',ic:it('trophy','c-hyb','sm'),icsm:1,t:'Objectifs',m:ng?ng+' objectif'+(ng>1?'s':'')+' en cours':'propose une progression datée sur tes repères',chev:1})+'</div>';
+  h+='<div class="list">'+li({act:'tab',extra:' data-t="xtool"',ic:it('stopwatch','c-ac','sm'),icsm:1,t:'Faire un test',m:'VMA, W4, 2000 m, RM1 : le repère se met à jour à la fin du test',chev:1})+li({act:'tab',extra:' data-t="obj"',ic:it('trophy','c-hyb','sm'),icsm:1,t:'Objectifs datés',m:ng?ng+' objectif'+(ng>1?'s':'')+' en cours':'propose une progression datée sur tes repères',chev:1})+'</div>';
   h+='<div class="sec">Entraînement</div><div class="list">'+prow('rest','Repos par défaut','s',p.rest)+prow('z2goal','Objectif Zone 2','min',p.z2goal,'par semaine')+
     (custom?li({act:'rest-reset',cls:'acc',t:'Supprimer les repos personnalisés',r:custom}):'')+'</div>';
   if(p.vma){h+='<div class="sec">Allures course</div><div class="list">'+['recup','z2','z3','seuil','vo2','vmax'].map(function(k){var t=blockTarget('Course extérieur',k);
@@ -4089,7 +4231,6 @@ function vReg(){
     '<button class="sw" role="switch" aria-checked="'+(!!p.lock)+'" data-act="lockx" aria-label="Écran verrouillé pendant la séance"></button></div></div>'+
     '<p class="foot">Pendant une séance cardio, lecture et pause pilotent le chrono depuis l\'écran verrouillé.</p>';
   h+='<div class="sec">Données</div><div class="list">'+
-    li({act:'tab',extra:' data-t="exos"',t:'Exercices',r:S.exos.length,chev:1})+
     li({act:'export',cls:'acc',t:'Exporter la sauvegarde'})+li({act:'import',cls:'acc',t:'Importer une sauvegarde'})+li({act:'prg-imp',cls:'acc',t:'Importer un programme',m:S.lib&&S.lib.length?(S.lib.length+1)+' programmes sur ce téléphone':''})+
     li({act:'onb-show',t:'Procédure d\'installation',chev:1})+li({act:'news-show',t:'Notes de version'+(notesVu()?'':'<span class="rnew">Nouveau</span>'),m:'Ce que chaque version a apporté',r:esc(VERSION),chev:1})+'</div>'+
     '<p class="foot">Les données restent sur ce téléphone. Exporte avant chaque mise à jour.</p>';
@@ -4301,7 +4442,7 @@ function homeSeq(p,v){var mv=TH.home.moves(v,p),q=[];
 function parOf(k,w){return k==='cindy'?w.min:isSq(k)?w.cfg:w.top}
 function thPar(k){var p=thP();return k==='cindy'?p.cmin:isSq(k)?sqCfg(k,p):p.ltop}
 function thVer(k){var p=thP();return k==='cindy'?p.cver:isSq(k)?sqVer(k):p.lver}
-var THK='wake',THFROM='cardio',HOLLAND=27,_wt=0;
+var THK='wake',THFROM='xses',HOLLAND=27,_wt=0;
 function thP(){return S.prefs.th}
 function verLbl(k,v){var a=TH[k].vers.filter(function(x){return x[0]===v})[0];return a?a[1]:v}
 function wStep(w,i){
@@ -4492,7 +4633,7 @@ function wodDetail(s){var wd=s.wod,h='';if(wd.k==='rt')return rtDetail(s);
 function thSeg(k){return '<div class="seg">'+[['wake','Réveil'],['home','Maison'],['cindy','Cindy'],['ladder','Échelle']].map(function(x){
   return '<button data-act="thk" data-v="'+x[0]+'" aria-pressed="'+(k===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>'}
 function vTHHome(k){k=k||'home';var p=thP(),wk=k==='wake',ver=sqVer(k),par=sqCfg(k,p),T0=TH[k];
-  PG={t:T0.nom,sub:'',back:{act:'tab',t:THFROM,label:THFROM==='renfo'?'Renfo':'Cardio'}};
+  PG={t:T0.nom,sub:'',back:{act:'tab',t:THFROM,label:TLb(THFROM)}};
   var h=thSeg(k),all=S.seances.filter(function(s){return s.wod&&s.wod.k===k}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});
   var same=all.filter(function(s){return s.wod.ver===ver&&s.wod.cfg===par}),pb=wodBest(k,ver,par),last=all[all.length-1];
   var ns=wk?p.wset:p.hset;
@@ -4521,7 +4662,7 @@ function vTHHome(k){k=k||'home';var p=thP(),wk=k==='wake',ver=sqVer(k),par=sqCfg
   else h+='<div class="card"><div class="empty">'+ico('stopwatch')+'<b>Aucune séance</b>Le premier essai fixe ta référence.</div></div>';
   return h+'<div style="height:20px"></div>'}
 function vTH(){var p=thP(),k=THK;if(isSq(k))return vTHHome(k);var T0=TH[k],ver=k==='cindy'?p.cver:p.lver,par=k==='cindy'?p.cmin:p.ltop;
-  PG={t:'Tom Holland',sub:'',back:{act:'tab',t:THFROM,label:THFROM==='renfo'?'Renfo':'Cardio'}};
+  PG={t:'Tom Holland',sub:'',back:{act:'tab',t:THFROM,label:TLb(THFROM)}};
   var h=thSeg(k);
   var all=S.seances.filter(function(s){return s.wod&&s.wod.k===k}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0});
   var same=all.filter(function(s){return s.wod.ver===ver&&(k==='cindy'?s.wod.min:s.wod.top)===par});
@@ -4958,7 +5099,7 @@ function rpPaces(rp){var v=rpVma(),D=RPD[rp.d],sp=rpSpd(rp);
   return '<div class="list">'+rows.join('')+'</div>'}
 function vRplan(){var rp=S.rplan;if(!rp){TAB='rpnew';return vRpnew()}
   var D=RPD[rp.d],W=rpW(rp),cw=rpWk(rp),v=rpVma(),est=rpEst(rp.d,v),h='';
-  PG={t:'Plan '+D.c,sub:'Course le '+dMed(rp.date),back:{act:'tab',t:'cardio',label:'Cardio'}};
+  PG={t:'Plan '+D.c,sub:'Course le '+dMed(rp.date),back:bk('plan')};
   h+='<div class="grid">'+tile('Temps visé',rp.cible>0?hms(rp.cible):'—','',rp.cible>0?'allure '+paceStr(rpSpd(rp))+' /km':'facultatif')+
     tile('Estimé',est?hms(est):'—','',est?'selon ta VMA':'VMA à renseigner')+tile('Semaines',W,'',cw<W?'semaine '+Math.min(cw+1,W)+' en cours':'terminé')+tile('Séances',rp.n,'','par semaine')+'</div>';
   var fz=rpFeas(rp);if(fz)h+='<p class="foot" style="margin-top:-4px">'+esc(fz)+'</p>';
@@ -4980,7 +5121,7 @@ function rpParse(t){t=String(t||'').trim();if(!t)return 0;var p=t.split(/[:h'′
 function rpnInit(){var rp=S.rplan,d=rp?rp.d:10;RPN=rp?{d:rp.d,date:rp.date,n:rp.n,cible:rp.cible?hms(rp.cible):'',cd:10,ct:''}:
   {d:d,date:addDays(monday(today()),RPD[d].def*7-1),n:3,cible:'',cd:10,ct:''}}
 function vRpnew(){if(!RPN)rpnInit();var N=RPN,D=RPD[N.d],v=rpVma(),h='';
-  PG={t:S.rplan?'Modifier le plan':'Préparer une course',sub:'',back:{act:'tab',t:S.rplan?'rplan':'cardio',label:S.rplan?'Plan':'Cardio'}};
+  PG={t:S.rplan?'Modifier le plan':'Préparer une course',sub:'',back:S.rplan?{act:'tab',t:'rplan',label:'Plan'}:bk('xprog')};
   h+='<div class="sec">Distance</div><div class="seg">'+[5,10,21,42].map(function(k){return '<button data-act="rpn" data-f="d" data-v="'+k+'" aria-pressed="'+(N.d===k)+'">'+RPD[k].c+'</button>'}).join('')+'</div>';
   h+='<div class="sec">Jour de la course</div><div class="list"><div class="li nc"><span class="grow"><div class="t">Date</div><div class="m">'+(N.date?cap(JN[(pDate(N.date).getDay()+6)%7])+' '+dMed(N.date):'')+'</div></span>'+
     '<input type="date" data-rpn="date" min="'+addDays(today(),7)+'" value="'+esc(N.date)+'" style="width:auto"></div></div>';
@@ -5042,7 +5183,7 @@ function hRec(){var R=H().rm,o=[];HM.forEach(function(m){var e=exoByName(m[1]);i
       var c=+st.charge||0;if(c>cur&&(!best||c>best.v))best={k:m[0],v:c,d:s.date,old:cur}})});
     if(best)o.push(best)});return o}
 function hSes(){var h0=H();if(!Array.isArray(h0.ses)||!h0.ses.length)h0.ses=[{nom:'Séance 1',bl:[]}];h0.cur=Math.min(Math.max(0,+h0.cur||0),h0.ses.length-1);return h0.ses[h0.cur]}
-function vHalt(){PG={t:'Haltérophilie',sub:'',back:{act:'tab',t:'renfo',label:'Renfo'}};
+function vHalt(){PG={t:'Haltérophilie',sub:'',back:bk('xprog')};
   var t=[['seance','Séance'],['rm','RM1'],['prog','Programmes'],['club','Club']];
   var h='<div class="pgt" role="tablist">'+t.map(function(x){return '<button role="tab" data-act="h-v" data-v="'+x[0]+'" aria-selected="'+(HV===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>';
   if(HV==='rm')return h+hRmView();if(HV==='prog')return h+hPrgView();if(HV==='club')return h+hClubView();return h+hSesView()}
@@ -5201,8 +5342,8 @@ function capStep(k){
     li({act:'tab',extra:' data-t="rpnew"',t:'Préparer une course',m:'Distance, date, séances par semaine',chev:1});
   if(k==='hybride')return li({act:'tab',extra:' data-t="cardio"',t:'Séance conseillée : '+esc(vo2Next().nom),m:'Une séance VO2 max par semaine en rotation, puis le catalogue',chev:1});
   return li({act:'th-open',extra:' data-k="wake"',t:'Routine réveil',m:thP().wset+' tours, quelques minutes',chev:1})}
-function vCap(){var c=S.prefs.cap||[],h='';PG={t:'Mes objectifs',sub:'',back:{act:'tab',t:'bilan',label:'Accueil'}};
-  h+='<p class="foot" style="margin-top:0">Choisis ce qui compte pour toi. L\'accueil te propose ensuite la prochaine séance de chaque objectif. Tout le catalogue reste accessible depuis Renfo et Cardio.</p>';
+function vCap(){var c=S.prefs.cap||[],h='';PG={t:'Mes objectifs',sub:'',back:bk('reg')};
+  h+='<p class="foot" style="margin-top:0">Choisis ce qui compte pour toi. L\'accueil te propose ensuite la prochaine séance de chaque objectif. Tout le contenu reste accessible depuis Explorer.</p>';
   h+='<div class="list">'+CAPS.map(function(C){var on=c.indexOf(C.k)>=0;
     return '<button type="button" class="li capi" data-act="cap-t" data-k="'+C.k+'" aria-pressed="'+on+'">'+capIco(C)+'<span class="grow" style="text-align:left"><div class="t sb">'+C.t+'</div><div class="m">'+C.m+'</div></span><span class="capc" aria-hidden="true"></span></button>'}).join('')+'</div>';
   if(c.length){h+='<div class="sec">Ton parcours</div>';CAPS.forEach(function(C){if(c.indexOf(C.k)<0)return;h+='<div class="capk">'+C.t+'</div><div class="list">'+capStep(C.k)+'</div>'});
@@ -5225,7 +5366,7 @@ function homeNext(){var c=S.prefs.cap||[],a=[];
   return h}
 
 function vProg(){var d=S.prog&&S.prog.data,p=prgCur();
-  PG={t:d&&d.nom?d.nom:'Programme',sub:p?p.nom:'',back:{act:'tab',t:'renfo',label:'Renfo'}};
+  PG={t:d&&d.nom?d.nom:'Programme',sub:p?p.nom:'',back:bk('plan')};
   if(!p)return '<div class="card"><div class="empty">'+ico('dumbbell')+'<b>Aucun programme</b>Importe un fichier programme (JSON) : séances, schémas de séries, repos. Il reste sur ce téléphone et n\'est jamais publié avec l\'app.</div>'+
     '</div><div class="sec">Programmes intégrés</div>'+cTplList();
   var all=prgAll(),nx=prgNext(p),h='',cv=zImg('cover'),lg=zImg('logo'),tabs=pgTabs(d);
@@ -5404,7 +5545,7 @@ function crsBody(n){var L=crsList(n),h='<div class="sec" style="margin-top:4px">
   return h+'<div class="row" style="gap:8px;margin-top:14px"><button class="b grow" data-act="crs-copy">Copier</button><button class="b pri grow" data-act="crs-share">Partager</button></div>'}
 function crsText(n){var L=crsList(n),o=['Liste de courses ('+L.sel.join(', ')+')'];
   L.ray.forEach(function(r){o.push('',r.t.toUpperCase());r.l.forEach(function(a){o.push('- '+crsName(a)+' : '+crsQ(a))})});return o.join('\n')}
-function crsNut(){return S.prog&&S.prog.data&&S.prog.data.nutrition}
+function crsNut(){var s=nutSrc();return s&&s.n}
 function crsOpen(){var n=crsNut();if(!n||!(n.menus||[]).length)return;
   if(!Object.keys(CRS).some(function(k){return CRS[k]>0})){var bm=nutBest(n);CRS={};CRS[bm.i>=0?bm.i:0]=7}
   openSheet('<div class="shh">'+foodI(foodK('panier'),'')+'<div class="grow"><h2>Liste de courses</h2><div class="s">Cumul des menus types choisis</div></div></div><div id="crsb">'+crsBody(n)+'</div><button class="b full" data-act="close" style="margin-top:10px">Fermer</button>')}
@@ -5476,11 +5617,11 @@ function nutView(n){var p=S.prefs,h='';if(!n)return '';
   return h}
 
 /* ================= PAINT ================= */
-var NAVS=[['bilan','Accueil','M4 10.5 12 4l8 6.5V20h-5.5v-6h-5v6H4z'],
-  ['renfo','Renfo','M6.5 8.5v7M17.5 8.5v7M9.5 12h5M3.5 10.5v3M20.5 10.5v3'],
-  ['cardio','Cardio','M3 12h4l2.5-6 4 12 2.5-6H21'],
-  ['histo','Historique','M12 7.5V12l3 1.8M20.5 12a8.5 8.5 0 1 1-2.5-6M20.5 4v3.5H17'],
-  ['reg','Réglages','M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6M19.4 13a7.5 7.5 0 0 0 0-2l2-1.5-2-3.4-2.4 1a7.5 7.5 0 0 0-1.7-1L14.9 3H9.1l-.4 2.6a7.5 7.5 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.5a7.5 7.5 0 0 0 0 2l-2 1.5 2 3.4 2.4-1a7.5 7.5 0 0 0 1.7 1l.4 2.6h5.8l.4-2.6a7.5 7.5 0 0 0 1.7-1l2.4 1 2-3.4z']];
+var NAVS=[['bilan','Aujourd\'hui','M4 10.5 12 4l8 6.5V20h-5.5v-6h-5v6H4z'],
+  ['plan','Plan','M5 6.5h14v13H5zM5 10.5h14M9 4v4M15 4v4'],
+  ['explore','Explorer','M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17M15.5 8.5l-2 5-5 2 2-5z'],
+  ['histo','Progrès','M4 20h16M7 16v-4M12 16V8M17 16V5'],
+  ['reg','Profil','M12 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5']];
 var MQ=window.matchMedia?window.matchMedia('(prefers-color-scheme: light)'):null;
 function applyTheme(){
   var t=S.prefs.theme==='light'||(S.prefs.theme==='auto'&&MQ&&MQ.matches)?'light':'dark';
@@ -5497,7 +5638,7 @@ function paint(){
     var rw=$('.runner.wod');if(rw&&S.wod&&S.wod.st==='end')rw.scrollTop=ys;return}
   if(CO().cur){var cy=$('.runner.co')?$('.runner.co').scrollTop:0;$('#app').innerHTML=vCoRun();$('#nav').innerHTML='';$('#tbk').style.display='none';coTick();
     var rc=$('.runner.co');if(rc&&CO().cur&&CO().cur.st==='end')rc.scrollTop=cy;return}
-  var v=TAB==='bilan'?vBilan():TAB==='renfo'?vRenfo():TAB==='cardio'?vCardio():TAB==='histo'?vHisto():TAB==='exos'?vExos():TAB==='th'?vTH():TAB==='obj'?vObj():TAB==='prog'?vProg():TAB==='rplan'?vRplan():TAB==='rpnew'?vRpnew():TAB==='cap'?vCap():TAB==='stats'?vStats():TAB==='pg12'?vPg12():TAB==='halt'?vHalt():TAB==='cotes'?vCotes():TAB==='rt'?vRt():vReg();
+  var v=TAB==='bilan'?vToday():TAB==='plan'?vPlanT():TAB==='explore'?vExplore():TAB==='xprog'?vXprog():TAB==='xses'?vXses():TAB==='xtool'?vXtool():TAB==='xnut'?vXnut():TAB==='renfo'?vRenfo():TAB==='cardio'?vCardio():TAB==='histo'?vProgres():TAB==='exos'?vExos():TAB==='th'?vTH():TAB==='obj'?vObj():TAB==='prog'?vProg():TAB==='rplan'?vRplan():TAB==='rpnew'?vRpnew():TAB==='cap'?vCap():TAB==='stats'?vStats():TAB==='pg12'?vPg12():TAB==='halt'?vHalt():TAB==='cotes'?vCotes():TAB==='rt'?vRt():vReg();
   $('#app').innerHTML=(PG.nolt?'':'<h1 class="lt"><span>'+esc(PG.t)+'</span>'+(PG.sub?'<span class="dt">'+esc(PG.sub)+'</span>':'')+'</h1>')+v;
   if(_vfade){_vfade=0;$('#app').classList.remove('fade');void $('#app').offsetWidth;$('#app').classList.add('fade')}
   $('#ttl').textContent=PG.t;
@@ -5505,9 +5646,9 @@ function paint(){
   if(PG.back){bk.style.display='';bk.setAttribute('data-act',PG.back.act);if(PG.back.t)bk.setAttribute('data-t',PG.back.t);else bk.removeAttribute('data-t');
     bk.innerHTML=SVGI.back+'<span>'+esc(PG.back.label)+'</span>'}else bk.style.display='none';
   $('#tsub').textContent=PG.back?'':(PG.sub||'');
-  var navT=TAB==='exos'?EXFROM:(TAB==='th'?THFROM:TAB==='rt'?RTFROM:(TAB==='obj'?OBJFROM:(TAB==='prog'?'renfo':(TAB==='rplan'||TAB==='rpnew'||TAB==='cotes'?'cardio':(TAB==='stats'?'histo':TAB==='cap'?'bilan':TAB==='halt'||TAB==='pg12'?'renfo':TAB)))));
+  var navT=navOf(TAB);
   $('#nav').innerHTML=NAVS.map(function(n){return '<button data-act="tab" data-t="'+n[0]+'" aria-current="'+(navT===n[0])+'" aria-label="'+n[1]+'"><svg viewBox="0 0 24 24"><path d="'+n[2]+'"/></svg><span class="lb">'+n[1]+'</span>'+
-    (n[0]==='renfo'&&S.cur&&TAB!=='renfo'?'<span class="dotlive"></span>':'')+'</button>'}).join('');
+    (n[0]==='bilan'&&S.cur&&TAB!=='renfo'?'<span class="dotlive"></span>':'')+'</button>'}).join('');
   navPos();
   if(TAB==='th'){
     var c0=document.createElement('div');c0.className='cta';c0.id='cta';
@@ -5535,7 +5676,7 @@ function paint(){
 function scrollRunner(){var r=$('#rlist');if(!r)return;var c=r.querySelector('.cur');if(c)r.scrollTop=Math.max(0,c.offsetTop-r.offsetTop-40)}
 var _vfade=1,_sy=0;
 function navPos(){var n=$('#nav'),c=n&&n.querySelector('[aria-current="true"]');if(c)n.style.setProperty('--cx',(c.offsetLeft+c.offsetWidth/2-30)+'px')}
-function go(t){var chg=t&&t!==TAB;if(t)TAB=t;if(chg)_vfade=1;closeSheet(1);document.body.classList.remove('lock');window.scrollTo(0,0);
+function go(t){var chg=t&&t!==TAB;if(chg&&isRoot(TAB)&&!isRoot(t))XFROM=TAB;if(t)TAB=t;if(chg)_vfade=1;closeSheet(1);document.body.classList.remove('lock');window.scrollTo(0,0);
   document.body.classList.remove('sc','navmin');_sy=0;paint();if(chg)hap('tap')}
 window.addEventListener('scroll',function(){var y=window.scrollY,d=y-_sy;document.body.classList.toggle('sc',y>30);
   if(y<60||d<-14)document.body.classList.remove('navmin');else if(d>14)document.body.classList.add('navmin');
@@ -5549,7 +5690,7 @@ document.addEventListener('click',function(ev){
   var a=b.dataset.act,id=b.dataset.id;
   switch(a){
   case 'tab': if(document.body.classList.contains('navmin')&&b.closest('#nav')){document.body.classList.remove('navmin');hap('tap');break}
-    if(b.dataset.t==='obj'&&TAB!=='obj')OBJFROM=(TAB==='bilan'?'bilan':TAB==='cardio'?'reg':'reg');if(b.dataset.t==='exos'&&TAB!=='exos')EXFROM=TAB;EXQ='';go(b.dataset.t); break;
+    if(b.dataset.t==='obj'&&TAB!=='obj')OBJFROM=isRoot(TAB)?TAB:'plan';if(b.dataset.t==='exos'&&TAB!=='exos')EXFROM=TAB;EXQ='';go(b.dataset.t); break;
   case 'close': closeSheet(); break;
   case 'gh': OBJH[b.dataset.k]=+b.dataset.v;hap('tap');paint(); break;
   case 'gset': {var k4=b.dataset.k,w4=+b.dataset.v,b4=+S.prefs[k4]||0;if(!b4)break;
@@ -5570,7 +5711,7 @@ document.addEventListener('click',function(ev){
   case 'wu-skip': {var r2=$('#r_'+id),c2=$('#c_'+id),sb2=$('#sb_'+id);if(r2)r2.value=b.dataset.r;if(c2)c2.value=b.dataset.c;
     if(sb2){sb2.removeAttribute('data-w');sb2.textContent='Valider la série 1'}var wh3=$('#wuh_'+id);if(wh3)wh3.remove();hap('tap'); break}
   /* Tom Holland */
-  case 'th-open': THK=b.dataset.k||THK;THFROM=(TAB==='renfo'?'renfo':'cardio');go('th'); break;
+  case 'th-open': THK=b.dataset.k||THK;THFROM=isRoot(TAB)?TAB:THFROM;go('th'); break;
   case 'thk': THK=b.dataset.v;hap('tap');paint(); break;
   case 'thv': if(THK==='cindy')S.prefs.th.cver=b.dataset.v;else if(THK==='home')S.prefs.th.hver=b.dataset.v;else if(THK==='wake')S.prefs.th.wver=b.dataset.v;else S.prefs.th.lver=b.dataset.v;save();hap('tap');paint(); break;
   case 'th-start': if(S.wod)break;wodStart(THK); break;
@@ -5581,10 +5722,10 @@ document.addEventListener('click',function(ev){
   case 'cat-add': catAddAct(+b.dataset.v); break;
   case 'cat-back': if(PKA)openSheet(exoPicker(PKA[0]===1,PKA[1]));else closeSheet(); break;
   /* Routines */
-  case 'rt-home': RTFROM=TAB==='renfo'?'renfo':TAB==='cardio'?'cardio':RTFROM;RTV='';go('rt'); break;
+  case 'rt-home': RTFROM=isRoot(TAB)?TAB:RTFROM;RTV='';go('rt'); break;
   case 'rt-open': RTV=id;go('rt'); break;
   case 'rt-list': RTV='';RTLV='';go('rt'); break;
-  case 'rtl-home': RTV='';RTLV='lib';go('rt'); break;
+  case 'rtl-home': RTFROM=isRoot(TAB)?TAB:RTFROM;RTV='';RTLV='lib';go('rt'); break;
   case 'rtl-f': RTLF[b.dataset.k]=RTLF[b.dataset.k]===b.dataset.v?'':b.dataset.v;hap('tap');paint(); break;
   case 'rtl-one': openSheet(rtLibSheet(b.dataset.v)); break;
   case 'rtl-add': rtLibAdd(b.dataset.v); break;
@@ -5718,7 +5859,7 @@ document.addEventListener('click',function(ev){
     CFG.modalite=L.mod;CFG.fmt=L.fmt;CFG.nom=L.nom;CFG.cat=L.cat;CFG.lib=L.id;
     CFG.par=JSON.parse(JSON.stringify(L.par));
     CFG.stations=L.st?JSON.parse(JSON.stringify(L.st)):(FORMATS[L.fmt].st?JSON.parse(JSON.stringify(DEF_ST[FORMATS[L.fmt].st])):[]);
-    window.scrollTo(0,0);paint(); break}
+    if(TAB!=='cardio'){CFROM=TAB;go('cardio')}else{window.scrollTo(0,0);paint()} break}
   case 'cbuild': CFG.build=1;CFG.nom=null;CFG.cat=null;CFG.lib=null;hap('tap');paint(); break;
   case 'clib': CFG.build=0;CFG.fmt=null;CFG.nom=null;hap('tap');paint(); break;
   case 'cmod': CFG.modalite=b.dataset.m;hap('tap');paint(); break;
@@ -5726,7 +5867,12 @@ document.addEventListener('click',function(ev){
     FORMATS[CFG.fmt].par.forEach(function(p){CFG.par[p[0]]=p[2]});
     CFG.stations=FORMATS[CFG.fmt].st?JSON.parse(JSON.stringify(DEF_ST[FORMATS[CFG.fmt].st])):[];
     window.scrollTo(0,0);paint(); break}
-  case 'cback': CFG.fmt=null;CFG.nom=null;window.scrollTo(0,0);document.body.classList.remove('sc');paint(); break;
+  case 'xsf': XSF=b.dataset.v||'';hap('tap');paint(); break;
+  case 'xdis': XSF={kb:'kb',ergo:'Ergomètres',hyb:'Hybride'}[b.dataset.v]||'';go(b.dataset.t); break;
+  case 'x-exo': EXV=b.dataset.v||'cat';EXFROM=isRoot(TAB)?TAB:EXFROM;EXQ='';go('exos'); break;
+  case 'x-cbuild': CFG.build=1;CFG.fmt=null;CFG.nom=null;CFG.cat=null;CFG.lib=null;CFROM=TAB;go('cardio'); break;
+  case 'prv': PRV=b.dataset.v==='b'?'b':'j';if(TAB!=='histo')go('histo');else{hap('tap');paint()} break;
+  case 'cback': if(CFROM){var cf=CFROM;CFROM='';CFG.fmt=null;CFG.nom=null;go(cf);break}CFG.fmt=null;CFG.nom=null;window.scrollTo(0,0);document.body.classList.remove('sc');paint(); break;
   case 'st-edit': openSheet(stSheet(+b.dataset.i)); break;
   case 'st-add': CFG.stations.push({t:'',m:'w',s:60,dm:0,i:'z3',tg:'effort',ch:''});paint();openSheet(stSheet(CFG.stations.length-1)); break;
   case 'st-ok': closeSheet();paint(); break;
