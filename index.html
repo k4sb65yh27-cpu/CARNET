@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-cUb2AeG3wzzH0Vvfc+acev4eluei9YddZbFKYrHaYqA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-nwfX7+UFD8EBbZbvutqXVnQdT96CupdY/PFV0xw3Wr4='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark light">
@@ -51,7 +51,7 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{height:100%;-webkit-text-size-adjust:100%;touch-action:manipulation;overflow-x:clip}
-body{margin:0;min-height:calc(100% + 1px);background:var(--bg);color:var(--tx);
+body{margin:0;min-height:calc(100% + 1px);min-height:calc(100lvh + 1px);background:var(--bg);color:var(--tx);
   font-family:var(--sans);font-size:17px;line-height:1.3;letter-spacing:-.012em;
   -webkit-font-smoothing:antialiased;overscroll-behavior-y:none;font-variant-numeric:tabular-nums;overflow-x:clip;
   padding-bottom:calc(var(--tb) + var(--sb) + 16px);-webkit-user-select:none;user-select:none}
@@ -925,7 +925,9 @@ ol.fgol{margin:0 0 14px;padding:14px 16px 14px 36px;font-size:14px;line-height:1
 .wdy.td{color:var(--tx);font-weight:650}
 .wdy.td:not(.on) i{box-shadow:inset 0 0 0 2px var(--ac)}
 .xdis{flex-wrap:wrap;overflow:visible}
-:root[data-pal="bleu"]{--bg:#05070D;--el1:#10141F;--el2:#1A2030;--el3:#252C40;--ac:#7C93FF;--ac2:#A3B4FF;--acs:rgba(47,84,235,.32);--act:#050A1F;--acf:#2F54EB;--acft:#FFFFFF;--rec:#7C93FF;--glass:rgba(12,16,28,.78)}:root[data-pal="bleu"][data-theme="light"]{--bg:#F1F4FB;--el1:#FFFFFF;--el2:#E8EDF8;--el3:#DAE1F1;--ac:#2F54EB;--ac2:#1E3DB8;--acs:rgba(47,84,235,.12);--act:#FFFFFF;--acf:#2F54EB;--acft:#FFFFFF;--rec:#2F54EB;--glass:rgba(248,250,255,.82)}:root[data-pal="orange"]{--bg:#0A0A0C;--el1:#17171B;--el2:#222228;--el3:#2E2E36;--ac:#FF7A3D;--ac2:#FF9A68;--acs:rgba(255,122,61,.22);--act:#1A0800;--acf:#CF4510;--acft:#FFFFFF;--rec:#FF9A68;--glass:rgba(20,20,24,.78)}:root[data-pal="orange"][data-theme="light"]{--bg:#F7F4F1;--el1:#FFFFFF;--el2:#F1ECE7;--el3:#E6DFD8;--ac:#C2410C;--ac2:#9A3412;--acs:rgba(234,88,12,.14);--act:#FFFFFF;--acf:#C2410C;--acft:#FFFFFF;--rec:#C2410C;--glass:rgba(252,250,248,.82)}:root[data-pal="violet"]{--bg:#06050B;--el1:#14121D;--el2:#1E1B2B;--el3:#29253A;--ac:#B49DFF;--ac2:#CFC0FF;--acs:rgba(124,77,255,.28);--act:#12082E;--acf:#6E3CF5;--acft:#FFFFFF;--rec:#B49DFF;--glass:rgba(16,14,26,.78)}:root[data-pal="violet"][data-theme="light"]{--bg:#F4F2FA;--el1:#FFFFFF;--el2:#ECE8F7;--el3:#DFD9F0;--ac:#5B2FD6;--ac2:#4521A8;--acs:rgba(110,60,245,.12);--act:#FFFFFF;--acf:#6E3CF5;--acft:#FFFFFF;--rec:#5B2FD6;--glass:rgba(250,248,255,.82)}.rph .zw{color:var(--tx)}.palseg button{display:flex;align-items:center;justify-content:center;gap:5px;font-size:13px}.pdot{width:10px;height:10px;border-radius:50%;flex:none}</style>
+:root[data-pal="bleu"]{--bg:#05070D;--el1:#10141F;--el2:#1A2030;--el3:#252C40;--ac:#7C93FF;--ac2:#A3B4FF;--acs:rgba(47,84,235,.32);--act:#050A1F;--acf:#2F54EB;--acft:#FFFFFF;--rec:#7C93FF;--glass:rgba(12,16,28,.78)}:root[data-pal="bleu"][data-theme="light"]{--bg:#F1F4FB;--el1:#FFFFFF;--el2:#E8EDF8;--el3:#DAE1F1;--ac:#2F54EB;--ac2:#1E3DB8;--acs:rgba(47,84,235,.12);--act:#FFFFFF;--acf:#2F54EB;--acft:#FFFFFF;--rec:#2F54EB;--glass:rgba(248,250,255,.82)}:root[data-pal="orange"]{--bg:#0A0A0C;--el1:#17171B;--el2:#222228;--el3:#2E2E36;--ac:#FF7A3D;--ac2:#FF9A68;--acs:rgba(255,122,61,.22);--act:#1A0800;--acf:#CF4510;--acft:#FFFFFF;--rec:#FF9A68;--glass:rgba(20,20,24,.78)}:root[data-pal="orange"][data-theme="light"]{--bg:#F7F4F1;--el1:#FFFFFF;--el2:#F1ECE7;--el3:#E6DFD8;--ac:#C2410C;--ac2:#9A3412;--acs:rgba(234,88,12,.14);--act:#FFFFFF;--acf:#C2410C;--acft:#FFFFFF;--rec:#C2410C;--glass:rgba(252,250,248,.82)}:root[data-pal="violet"]{--bg:#06050B;--el1:#14121D;--el2:#1E1B2B;--el3:#29253A;--ac:#B49DFF;--ac2:#CFC0FF;--acs:rgba(124,77,255,.28);--act:#12082E;--acf:#6E3CF5;--acft:#FFFFFF;--rec:#B49DFF;--glass:rgba(16,14,26,.78)}:root[data-pal="violet"][data-theme="light"]{--bg:#F4F2FA;--el1:#FFFFFF;--el2:#ECE8F7;--el3:#DFD9F0;--ac:#5B2FD6;--ac2:#4521A8;--acs:rgba(110,60,245,.12);--act:#FFFFFF;--acf:#6E3CF5;--acft:#FFFFFF;--rec:#5B2FD6;--glass:rgba(250,248,255,.82)}.rph .zw{color:var(--tx)}.palseg button{display:flex;align-items:center;justify-content:center;gap:5px;font-size:13px}.pdot{width:10px;height:10px;border-radius:50%;flex:none}@media (display-mode:standalone){html{min-height:100lvh}}
+body.swb{-webkit-user-select:none;user-select:none}
+</style>
 </head>
 <body>
 <div class="top"><button class="bk" id="tbk" style="display:none"></button><h1 id="ttl">Carnet</h1><span class="sub" id="tsub"></span></div>
@@ -952,7 +954,7 @@ function hlong(s){s=Math.round(s/60);var h=Math.floor(s/60),m=s%60;
 function nfmt(v){return (Math.round(v*10)/10).toString().replace('.',',')}
 
 /* ================= STATE ================= */
-var KEY='carnet-v1', SCHEMA=24, VERSION='1.24.1';
+var KEY='carnet-v1', SCHEMA=24, VERSION='1.24.2';
 /* ================= HALTÉROPHILIE (schéma 18) =================
    RM1 par mouvement (S.halt.rm[k]={v,d}), matériel (barre, colliers, disques cochés), constructeur de séance par blocs en % du RM1,
    programmes « methode:'pct' » (chaque exercice : hm = RM de référence, pct[] par série), partage en % par fichier ou lien (#p=).
@@ -1932,7 +1934,10 @@ function promptFallback(t){ openSheet('<h2>Séance</h2><div style="height:10px">
 /* ================= ONBOARDING ================= */
 var KONB='carnet-onb', KVER='carnet-ver', KNVU='carnet-notes-vu', MAJDE='';
 /* Registre des nouveautés : une entrée par version, la plus récente en tête. [pictogramme, titre, texte] */
-var NEWS=[{v:'1.24.1',l:[
+var NEWS=[{v:'1.24.2',l:[
+  ['kb','Geste retour','Glisse du bord gauche de l\'écran vers le centre pour revenir à l\'écran précédent, comme sur iPhone.'],
+  ['kb','Barre de navigation','Correctif complet : la barre du bas reste en place sur Plan et Explorer.']]},
+  {v:'1.24.1',l:[
   ['kb','Barre de navigation','Sur iPhone, la barre du bas ne remonte plus sur les pages courtes comme Explorer.'],
   ['kb','Haut des pages','Le bouton retour et le haut des sous-pages ne restent plus estompés par un flou.']]},
   {v:'1.24.0',l:[
@@ -6100,6 +6105,19 @@ function healView(){var a=document.activeElement;if(a&&a.matches&&a.matches('inp
 document.addEventListener('focusout',function(e){var f=e.target;if(f&&f.matches&&f.matches('input:not([readonly]),textarea,select')){clearTimeout(_hv);_hv=setTimeout(healView,180)}});
 if(window.visualViewport)window.visualViewport.addEventListener('resize',function(){clearTimeout(_hv);_hv=setTimeout(healView,220)});
 window.addEventListener('pageshow',function(){setTimeout(healView,60)});
+/* Geste retour : glisser du bord gauche vers le centre (équivaut au bouton retour du haut) */
+var SWB=null;
+function swbOk(){var b=$('#tbk');return !!b&&b.style.display!=='none'&&!document.body.classList.contains('run')&&!document.body.classList.contains('lock')&&!$('#sheet')&&!KP}
+document.addEventListener('touchstart',function(e){SWB=null;if(e.touches.length!==1)return;var t=e.touches[0];if(t.clientX>28||!swbOk())return;
+  SWB={x:t.clientX,y:t.clientY,t:Date.now(),on:0,dx:0}},{passive:true});
+document.addEventListener('touchmove',function(e){if(!SWB)return;var t=e.touches[0],dx=t.clientX-SWB.x,dy=t.clientY-SWB.y;
+  if(!SWB.on){if(Math.abs(dy)>10&&Math.abs(dy)>=Math.abs(dx)){SWB=null;return}if(dx>10&&dx>Math.abs(dy)){SWB.on=1;SWB.t=Date.now();document.body.classList.add('swb')}else return}
+  if(e.cancelable)e.preventDefault();SWB.dx=Math.max(0,dx);var a=$('#app');a.style.transition='none';a.style.transform='translateX('+SWB.dx+'px)';a.style.opacity=String(1-Math.min(.4,SWB.dx/innerWidth*.6))},{passive:false});
+function swbEnd(){var s=SWB;SWB=null;if(!s||!s.on)return;document.body.classList.remove('swb');var a=$('#app'),v=s.dx/Math.max(1,Date.now()-s.t);
+  if(s.dx>innerWidth*.33||(s.dx>50&&v>.45)){a.style.transition='transform .16s ease-out,opacity .16s';a.style.transform='translateX('+innerWidth+'px)';a.style.opacity='0';hap('tap');
+    setTimeout(function(){a.style.transition='';a.style.transform='';a.style.opacity='';var b=$('#tbk');if(b&&b.style.display!=='none')b.click()},150)}
+  else{a.style.transition='transform .2s ease-out,opacity .2s';a.style.transform='';a.style.opacity='';setTimeout(function(){a.style.transition=''},220)}}
+document.addEventListener('touchend',swbEnd,{passive:true});document.addEventListener('touchcancel',swbEnd,{passive:true});
 /* Clavier numérique intégré : remplace le clavier système sur les champs chiffrés des séances et formulaires */
 var KP=null;
 function kpLabel(inp){var h=inp.closest('.exo,.prow,.li,.edr');if(!h)return '';
