@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-r5xqaLO1y3mvHRK8/ucBNmYrok3aGshCGcc1A2jCftc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-d7BMhembz/BjvxjeITISLnYmb/iBX8TYwmDIn2oFDK0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark light">
@@ -138,6 +138,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .ib::before,button.b.xs::before,.set button.i::before,.edr button.n::before,.ch .more::before{content:"";position:absolute;inset:-8px}
 button.b.xs::before{inset:-8px -2px}
 .btns{display:flex;gap:10px}
+.stvx{background:color-mix(in srgb,var(--tx) 8%,transparent);border-radius:var(--r);padding:10px 12px;font-size:14px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
+.stvx.t{font-weight:620}.stvc .btns{margin-top:12px}.stvc .btns .b{flex:1;font-size:15px;padding-left:6px;padding-right:6px;white-space:nowrap}
 .btns>*{flex:1}
 
 input,select,textarea{background:var(--el2);border:0;border-radius:10px;padding:12px;width:100%;
@@ -954,7 +956,7 @@ function hlong(s){s=Math.round(s/60);var h=Math.floor(s/60),m=s%60;
 function nfmt(v){return (Math.round(v*10)/10).toString().replace('.',',')}
 
 /* ================= STATE ================= */
-var KEY='carnet-v1', SCHEMA=24, VERSION='1.24.3';
+var KEY='carnet-v1', SCHEMA=25, VERSION='1.25.0';
 /* ================= HALTÉROPHILIE (schéma 18) =================
    RM1 par mouvement (S.halt.rm[k]={v,d}), matériel (barre, colliers, disques cochés), constructeur de séance par blocs en % du RM1,
    programmes « methode:'pct' » (chaque exercice : hm = RM de référence, pct[] par série), partage en % par fichier ou lien (#p=).
@@ -1004,7 +1006,7 @@ var PALS=[['bleu','Bleu','#2F54EB'],['orange','Orange','#CF4510'],['violet','Vio
 function migrate(s){
   clean(s);
   if(!s.prefs)s.prefs={};
-  var dp={theme:'auto',rest:120,fcmax:0,w4:0,rpm4:0,vma:0,poids:0,z2goal:180,lock:1,row500:0,ski500:0,age:0,taille:0,mg:0,zpro:1,zet:0};
+  var dp={theme:'auto',rest:120,fcmax:0,w4:0,rpm4:0,vma:0,poids:0,z2goal:180,lock:1,row500:0,ski500:0,age:0,taille:0,mg:0,zpro:1,zet:0,stv:1};
   for(var k in dp) if(s.prefs[k]===undefined) s.prefs[k]=dp[k];
   if(PALS.map(function(x){return x[0]}).indexOf(s.prefs.pal)<0)s.prefs.pal='bleu';
   if(!Array.isArray(s.exos)||!s.exos.length)s.exos=seedExos();
@@ -1745,7 +1747,7 @@ function commitRenfo(wu,cd,rpe,note){ var z2=(+wu||0)+(+cd||0);
   s.order=s.order.filter(function(id){return s.sets.some(function(x){return x.exoId===id})});
   warmMark(s.sets,1); recalcPR(s); delete s.reo; delete s.tqo;
   s.wu=+wu||0; s.cd=+cd||0; s.z2=z2; s.rpe=rpe||null; s.note=note||'';
-  S.seances.push(s); S.cur=null; save(); restStop(); closeSheet(); toast('Séance enregistrée'); go('histo');
+  S.seances.push(s); S.cur=null; save(); restStop(); closeSheet(); toast('Séance enregistrée'); go('histo'); stvAfter(s.id);
 }
 function saveCardio(o){
   o.id=uid();o.type='cardio';if(!o.date)o.date=today();if(!o.lib)delete o.lib;if(!o.eff)delete o.eff;
@@ -1756,7 +1758,7 @@ function saveCardio(o){
   else{var ad=gAdjust(o);if(ad)msg=GK[ad.k].l+(ad.r==='ahead'?' : en avance, référence relevée d\'un pas':ad.r==='behind'?' : en retard, référence allégée d\'un pas':' : dans le plan')}
   if(o.fcmax&&o.fcmax>S.prefs.fcmax)S.prefs.fcmax=o.fcmax;
   if(!T){CFG.fmt=null;CFG.nom=null;CFG.build=0}
-  save();closeSheet();toast(t&&o.watts?('W4 mis à jour : '+o.watts+' W'):(msg||'Séance enregistrée'));go('histo');
+  save();closeSheet();toast(t&&o.watts?('W4 mis à jour : '+o.watts+' W'):(msg||'Séance enregistrée'));go('histo');stvAfter(o.id);
 }
 
 /* ================= CATÉGORIES ET SEMAINE ================= */
@@ -1931,10 +1933,73 @@ function sharePlan(nom,modalite,ph){
 }
 function promptFallback(t){ openSheet('<h2>Séance</h2><div style="height:10px"></div><textarea rows="14" readonly>'+esc(t)+'</textarea>'+
   '<button class="b full gh" style="margin-top:12px" data-act="close">Fermer</button>') }
+/* ================= STRAVA : TITRE ET DESCRIPTION =================
+   Texte brut à coller dans l'activité Strava (créée par la montre). Rien n'est envoyé : presse-papiers uniquement. */
+function stvSets(e,l){var g=[];
+  l.forEach(function(x){var k=(+x.reps||0)+'|'+(+x.charge||0),p=g[g.length-1];if(p&&p.k===k){p.n++;p.pr=p.pr||x.pr}else g.push({k:k,n:1,r:+x.reps||0,c:+x.charge||0,pr:x.pr})});
+  return g.map(function(y){var u=e?e.unite:'kg',r;
+    if(u==='sec')r=y.r+' s'+(y.c?' @ '+nfmt(y.c)+' kg':'');
+    else if(u==='bw')r=y.r+' reps'+(y.c?' @ +'+nfmt(y.c)+' kg':'');
+    else if(u==='lvl')r=y.r+' reps (niv '+y.c+')';
+    else r=y.r+' @ '+nfmt(y.c)+' kg';
+    return (y.n>1?y.n+' × ':'')+r+(y.pr?' (record)':'')}).join(', ')}
+function stvDur(v){v=Math.round(+v||0);return v<60?v+' s':v%60?mmss(v):(v/60)+' min'}
+function stvPlan(ph,mod){
+  function bl(p){var t=blockTarget(mod,p.i,p);return p.l+' '+(p.m==='w'?'~':'')+stvDur(p.s)+(t&&t.main?' · '+t.main:'')}
+  function eq(a,b){return a.l===b.l&&a.s===b.s&&a.i===b.i&&a.m===b.m}
+  function same(i,j,k){for(var q=0;q<k;q++)if(!ph[j+q]||!eq(ph[i+q],ph[j+q]))return false;return true}
+  var L=[],i=0;
+  while(i<ph.length){var dn=0;
+    for(var k=1;k<=2&&!dn;k++){var n=1;while(i+(n+1)*k<=ph.length&&same(i,i+n*k,k))n++;
+      if(n>1){L.push('- '+n+' × '+(k===1?bl(ph[i]):'('+bl(ph[i])+' / '+bl(ph[i+1])+')'));i+=n*k;dn=1}}
+    if(!dn){L.push('- '+bl(ph[i]));i++}}
+  return L}
+function stvTxt(s){var L=[],f=[],wd=s.wod;
+  if(s.type==='renfo'){
+    (s.order||[]).forEach(function(eid){var e=exo(eid),w=workSets((s.sets||[]).filter(function(x){return x.exoId===eid}));if(!w.length)return;
+      L.push((e?e.nom:'Exercice')+' : '+stvSets(e,w))});
+    if(s.duree)f.push(hlong(s.duree));var nw=nWork(s.sets);if(nw)f.push(nw+' série'+(nw>1?'s':''));var v=volume(s);if(v)f.push('volume '+fmtKg(v));
+  }else if(wd&&wd.k==='rt'){
+    L.push((wd.fx||(wd.tours||'?')+' tours')+(wd.kg?' · '+nfmt(wd.kg)+' kg':''));
+    L.push('Score : '+wodTxt(s)+(wd.pr?' (record)':''));
+    if(wd.mv&&wd.mv.length){L.push('','Total :');wd.mv.forEach(function(a){L.push('- '+cap(a[0])+' : '+rtU(a[1],a[2])+(a[2]==='r'?' reps':''))})}
+    if(wd.pm&&wd.pm.length){L.push('','Pendant les pauses :');wd.pm.forEach(function(a){L.push('- '+cap(a[0])+' : '+rtU(a[1],a[2])+(a[2]==='r'?' reps':''))})}
+    if(s.duree&&wodTxt(s)!==hms(s.duree))f.push(hms(s.duree));
+  }else if(wd&&TH[wd.k]){
+    L.push(TH[wd.k].nom+' · '+verLbl(wd.k,wd.ver));
+    L.push('Score : '+wodTxt(s)+(wd.reps?' · '+fmtN(wd.reps)+' reps':'')+(wd.pr?' (record)':''));
+    if(s.duree)f.push(hms(s.duree));
+  }else if(s.cote){var c=s.cote,tt=c.t||[];
+    L.push(tt.length+' montée'+(tt.length>1?'s':'')+(c.n?' sur '+c.n:'')+(CF[c.fmt]?' · '+CF[c.fmt].l:'')+(c.mode==='bip'?' · '+c.d+' s au bip':''));
+    if(c.m||c.pct)L.push('Pente'+(c.m?' '+c.m+' m':'')+(c.pct?' à '+nfmt(c.pct)+' %':''));
+    if(c.mode==='tap'&&tt.length)L.push('Meilleure '+cSec(cBest(tt))+' s · moyenne '+cSec(cMean(tt))+' s');
+    if(c.m&&c.pct&&tt.length)L.push('Dénivelé cumulé '+fmtN(tt.length*c.m*c.pct/100)+' m');
+    if(s.duree)f.push(hlong(s.duree));
+  }else{
+    if(s.duree)f.push(hlong(s.duree));if(s.distance)f.push(nfmt(s.distance)+' km');
+    if(s.distance&&s.duree)f.push(isRun(s.modalite)?paceStr(s.distance/(s.duree/3600))+' /km':nfmt(s.distance/(s.duree/3600))+' km/h');
+    if(s.watts)f.push(s.watts+' W moy');
+    L.push(s.modalite);
+    if(s.plan&&s.plan.length){L.push('');L=L.concat(stvPlan(s.plan,s.modalite))}
+  }
+  if(s.fc)f.push('FC moy '+s.fc+' bpm');if(s.rpe)f.push('RPE '+s.rpe+'/10');
+  if(f.length){if(L.length)L.push('');L.push(f.join(' · '))}
+  return {t:sesTitle(s),d:L.join('\n').replace(/\n{3,}/g,'\n\n').trim()}}
+function stvBlock(id){var s=seanceById(id);if(!s)return '';var x=stvTxt(s);
+  return '<div class="card stvc"><div class="ch" style="margin-bottom:8px"><h2 style="font-size:17px">Pour Strava</h2><span class="s12 dim">à coller dans l\'activité</span></div>'+
+    '<span class="lbl">Titre</span><div class="stvx t">'+esc(x.t)+'</div><span class="lbl" style="margin-top:10px">Description</span><div class="stvx">'+esc(x.d)+'</div>'+
+    '<div class="btns"><button class="b tint" data-act="stv-t" data-id="'+id+'">Copier titre</button><button class="b tint" data-act="stv-d" data-id="'+id+'">Copier description</button></div></div>'}
+function stvCopy(id,k){var s=seanceById(id);if(!s)return;var v=stvTxt(s)[k],m=k==='t'?'Titre copié':'Description copiée';
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(function(){toast(m);hap('ok')},function(){promptFallback(v)});else promptFallback(v)}
+function stvAfter(id){if(!S.prefs.stv)return;var s=seanceById(id);if(!s)return;
+  openSheet('<div class="shh">'+it(sesIco(s),catCls(catOf(s)),'lg')+'<div class="grow"><h2>Séance enregistrée</h2><div class="s">Titre et description prêts pour Strava</div></div></div>'+stvBlock(id)+
+    '<button class="b full" data-act="close">Fermer</button><p class="foot" style="text-align:center">Désactivable dans Profil > Réglages</p>')}
 /* ================= ONBOARDING ================= */
 var KONB='carnet-onb', KVER='carnet-ver', KNVU='carnet-notes-vu', MAJDE='';
 /* Registre des nouveautés : une entrée par version, la plus récente en tête. [pictogramme, titre, texte] */
-var NEWS=[{v:'1.24.3',l:[
+var NEWS=[{v:'1.25.0',l:[
+  ['stopwatch','Titre et description pour Strava','Après chaque séance, et dans le détail de l\'historique : copie le titre et le détail des exercices (séries, reps, charges, routines) pour les coller dans l\'activité Strava de la montre. Réglable dans Profil > Réglages.']]},
+  {v:'1.24.3',l:[
   ['kb','Côtés alternés','Routines > Côtés > Alterné : chaque mouvement côté droit, puis côté gauche, puis le mouvement suivant (complexes unilatéraux).'],
   ['kbswing','8 complexes kettlebell alternés','Routines > Bibliothèque : 8 nouveaux complexes kettlebell en côtés alternés, du niveau 1 au niveau 3.']]},
   {v:'1.24.2',l:[
@@ -3215,7 +3280,7 @@ function coSave(){var u=CO().cur;if(!u)return;var g=function(i){var e=$('#'+i);r
   var o={id:uid(),type:'cardio',date:today(),modalite:'Course extérieur',cat:'Course',duree:Math.round(((u.endAt||Date.now())-u.t0)/1000),ann:0,wu:0,cd:0,z2:0,
     distance:null,kcal:null,watts:null,rpm:null,fc:parseInt(g('cofc'))||null,fcmax:parseInt(g('cofx'))||null,rpe:rpe,note:cleanS(g('cono')),plan:null,cote:cd};
   S.seances.push(o);if(o.fcmax&&o.fcmax>S.prefs.fcmax)S.prefs.fcmax=o.fcmax;
-  CO().cur=null;save();hap('ok');toast(cd.ok?'Séance validée · étape suivante la semaine prochaine':'Séance enregistrée · même étape la semaine prochaine');go('cotes')}
+  CO().cur=null;save();hap('ok');toast(cd.ok?'Séance validée · étape suivante la semaine prochaine':'Séance enregistrée · même étape la semaine prochaine');go('cotes');stvAfter(o.id)}
 function vCoRun(){var u=CO().cur,F=CF[u.fmt],i=u.t.length,e=coEl(u);
   var h='<div class="runner wod co"><div class="rhead">'+it('hill','c-run','sm')+'<span class="grow"><div class="t ell">'+F.lg+' · '+esc(u.nom)+'</div><div class="m">'+
     (u.mode==='bip'?u.d+' s au bip':'pente entière')+(u.pct?' · '+nfmt(u.pct)+' %':'')+' · '+F.eff.toLowerCase()+'</div></span></div>';
@@ -3276,7 +3341,7 @@ function coMsave(){var c=CO(),p=cAct(),f=c.fmt,g=function(i){var e=$('#'+i);retu
   cd.ok=coOk(cd)?1:0;
   var rpe=parseInt(g('cmr'))||null,o={id:uid(),type:'cardio',date:dt,modalite:'Course extérieur',cat:'Course',duree:Math.round((parseFloat(g('cmd'))||0)*60)||Math.round(cTot(p,f,mode,n)),ann:0,wu:0,cd:0,z2:0,
     distance:null,kcal:null,watts:null,rpm:null,fc:parseInt(g('cmf'))||null,fcmax:parseInt(g('cmx'))||null,rpe:rpe,note:cleanS(g('cmno')).slice(0,500),plan:null,cote:cd};
-  S.seances.push(o);if(o.fcmax&&o.fcmax>S.prefs.fcmax)S.prefs.fcmax=o.fcmax;save();closeSheet();hap('ok');toast(cd.ok?'Séance validée · étape suivante':'Séance enregistrée · même étape la prochaine fois');paint()}
+  S.seances.push(o);if(o.fcmax&&o.fcmax>S.prefs.fcmax)S.prefs.fcmax=o.fcmax;save();closeSheet();hap('ok');toast(cd.ok?'Séance validée · étape suivante':'Séance enregistrée · même étape la prochaine fois');paint();stvAfter(o.id)}
 /* fiche Apple Watch : entraînement personnalisé à créer une fois dans l'app Exercice */
 function coWatch(){var c=CO(),p=cAct(),f=c.fmt,F=CF[f],n=cN(f),tc=cClimb(p,f,'tap')||cDur(f),rc=cRec(f,tc),w=Math.max(0,rc-0);
   var L=[li({t:'Échauffement',m:'Durée 15 min · footing Z2, gammes, 2 montées progressives'}),
@@ -4136,6 +4201,7 @@ function seanceSheet(id){
   var sd=S.seances.filter(function(o){return o.date===s.date&&o.id!==s.id});
   if(sd.length)h+='<div class="sec" style="margin-left:4px">Le même jour</div><div class="list">'+sd.map(sesRow).join('')+'</div>';
   if(s.note)h+='<div class="card"><span class="lbl">Note</span><div class="s13" style="white-space:pre-wrap;line-height:1.4">'+esc(s.note)+'</div></div>';
+  h+=stvBlock(id);
   h+='<div class="btns"><button class="b tint" data-act="s-edit" data-id="'+id+'">Modifier</button><button class="b" data-act="close">Fermer</button></div>';
   h+='<button class="b full dgr" style="margin-top:6px" data-act="s-del" data-id="'+id+'">Supprimer la séance</button>';
   return h;
@@ -4247,7 +4313,10 @@ function vReg(){
     '<span class="lbl" style="margin-top:12px">Couleur</span><div class="seg palseg" style="margin:0">'+PALS.map(function(x){return '<button data-act="pal" data-v="'+x[0]+'" aria-pressed="'+(p.pal===x[0])+'"><i class="pdot" style="background:'+x[2]+'"></i>'+x[1]+'</button>'}).join('')+'</div></div>'+
     '<div class="list"><div class="li nc"><span class="grow"><div class="t">Écran verrouillé</div><div class="m">bloc et chrono dans les commandes audio</div></span>'+
     '<button class="sw" role="switch" aria-checked="'+(!!p.lock)+'" data-act="lockx" aria-label="Écran verrouillé pendant la séance"></button></div></div>'+
-    '<p class="foot">Pendant une séance cardio, lecture et pause pilotent le chrono depuis l\'écran verrouillé.</p>';
+    '<p class="foot">Pendant une séance cardio, lecture et pause pilotent le chrono depuis l\'écran verrouillé.</p>'+
+    '<div class="sec">Strava</div><div class="list"><div class="li nc"><span class="grow"><div class="t">Texte pour Strava</div><div class="m">titre et description à copier après chaque séance</div></span>'+
+    '<button class="sw" role="switch" aria-checked="'+(!!p.stv)+'" data-act="stvx" aria-label="Proposer le texte pour Strava après chaque séance"></button></div></div>'+
+    '<p class="foot">L\'activité enregistrée par la montre arrive dans Strava ; Carnet fournit le titre et le détail des exercices à coller dans Modifier l\'activité. Aussi dans le détail de chaque séance de l\'historique.</p>';
   h+='<div class="sec">Données</div><div class="list">'+
     li({act:'export',cls:'acc',t:'Exporter la sauvegarde'})+li({act:'import',cls:'acc',t:'Importer une sauvegarde'})+li({act:'prg-imp',cls:'acc',t:'Importer un programme',m:S.lib&&S.lib.length?(S.lib.length+1)+' programmes sur ce téléphone':''})+
     li({act:'onb-show',t:'Procédure d\'installation',chev:1})+li({act:'news-show',t:'Notes de version'+(notesVu()?'':'<span class="rnew">Nouveau</span>'),m:'Ce que chaque version a apporté',r:esc(VERSION),chev:1})+'</div>'+
@@ -4539,7 +4608,7 @@ function wodSave(){var w=S.wod;if(!w)return;var g=function(i){var e=$('#'+i);ret
   S.seances.push(o);if(o.fcmax&&o.fcmax>S.prefs.fcmax)S.prefs.fcmax=o.fcmax;
   S.wod=null;save();
   if(wd.pr){toast('Record personnel');beep(1320,.18);setTimeout(function(){beep(1600,.22)},160);hap('big')}else toast('Workout enregistré');
-  if(w.k==='rt'){RTV=w.rid;go('rt');return}THK=w.k;go('th')}
+  if(w.k==='rt'){RTV=w.rid;go('rt')}else{THK=w.k;go('th')}stvAfter(o.id)}
 function vWod(){if(S.wod.k==='rt')return vRtRun(S.wod);var w=S.wod,T0=TH[w.k],e=wEl(w),n=w.taps.length,x=wStep(w,n);
   var h='<div class="runner wod'+(w.pz?' paused':'')+'"><div class="rhead">'+it(w.k==='ladder'?'dips':w.k==='wake'?'kbswing':'pullup','c-hyb','sm')+
     '<span class="grow"><div class="t ell">'+T0.nom+' · '+esc(verLbl(w.k,w.ver))+'</div><div class="m">'+
@@ -5899,6 +5968,9 @@ document.addEventListener('click',function(ev){
     var tmp=CFG.stations[i0];CFG.stations[i0]=CFG.stations[j];CFG.stations[j]=tmp;hap('tap');sheetRefresh(stSheet(j)); break}
   case 'stset': {var si=+b.dataset.i;CFG.stations[si][b.dataset.f]=b.dataset.v;hap('tap');sheetRefresh(stSheet(si)); break}
   case 'cshare': sharePlan(CFG.nom||FORMATS[CFG.fmt].nom,CFG.modalite,buildPlan()); break;
+  case 'stv-t': stvCopy(id,'t'); break;
+  case 'stv-d': stvCopy(id,'d'); break;
+  case 'stvx': S.prefs.stv=S.prefs.stv?0:1;b.setAttribute('aria-checked',!!S.prefs.stv);save();hap('tap'); break;
   case 's-share': {var sh=seanceById(id);if(sh&&sh.plan)sharePlan(sesTitle(sh),sh.modalite,sh.plan);else toast('Pas de plan sur cette séance'); break}
   case 'cstart': {var f=FORMATS[CFG.fmt];tStart({phases:buildPlan(),fmt:CFG.fmt,nom:CFG.nom||f.nom,cat:CFG.cat||f.cat,modalite:CFG.modalite,lib:CFG.lib||null}); break}
   case 'cardio-manual': openSheet(cardioForm({modalite:CFG.modalite})); break;
