@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-d7BMhembz/BjvxjeITISLnYmb/iBX8TYwmDIn2oFDK0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-u1RQf7DgDAXTe1XbEVDcByjXO7l+gg7jVScp28XMCXE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark light">
@@ -956,7 +956,7 @@ function hlong(s){s=Math.round(s/60);var h=Math.floor(s/60),m=s%60;
 function nfmt(v){return (Math.round(v*10)/10).toString().replace('.',',')}
 
 /* ================= STATE ================= */
-var KEY='carnet-v1', SCHEMA=25, VERSION='1.25.0';
+var KEY='carnet-v1', SCHEMA=26, VERSION='1.26.0';
 /* ================= HALTÉROPHILIE (schéma 18) =================
    RM1 par mouvement (S.halt.rm[k]={v,d}), matériel (barre, colliers, disques cochés), constructeur de séance par blocs en % du RM1,
    programmes « methode:'pct' » (chaque exercice : hm = RM de référence, pct[] par série), partage en % par fichier ou lien (#p=).
@@ -1006,9 +1006,10 @@ var PALS=[['bleu','Bleu','#2F54EB'],['orange','Orange','#CF4510'],['violet','Vio
 function migrate(s){
   clean(s);
   if(!s.prefs)s.prefs={};
-  var dp={theme:'auto',rest:120,fcmax:0,w4:0,rpm4:0,vma:0,poids:0,z2goal:180,lock:1,row500:0,ski500:0,age:0,taille:0,mg:0,zpro:1,zet:0,stv:1};
+  var dp={theme:'auto',rest:120,fcmax:0,w4:0,rpm4:0,vma:0,poids:0,z2goal:180,lock:1,row500:0,ski500:0,age:0,taille:0,mg:0,zpro:1,zet:0,stv:1,rq:''};
   for(var k in dp) if(s.prefs[k]===undefined) s.prefs[k]=dp[k];
   if(PALS.map(function(x){return x[0]}).indexOf(s.prefs.pal)<0)s.prefs.pal='bleu';
+  if(typeof s.prefs.rq!=='string'||!/^(|none|wake|home|cindy|ladder|rt:[A-Za-z0-9_-]{1,40})$/.test(s.prefs.rq))s.prefs.rq='';
   if(!Array.isArray(s.exos)||!s.exos.length)s.exos=seedExos();
   var old=s.schema||0;
   s.exos.forEach(function(e){ if(e.inc===undefined)e.inc=(e.unite==='kg'?2.5:(e.unite==='lvl'?1:0)) });
@@ -1997,7 +1998,10 @@ function stvAfter(id){if(!S.prefs.stv)return;var s=seanceById(id);if(!s)return;
 /* ================= ONBOARDING ================= */
 var KONB='carnet-onb', KVER='carnet-ver', KNVU='carnet-notes-vu', MAJDE='';
 /* Registre des nouveautés : une entrée par version, la plus récente en tête. [pictogramme, titre, texte] */
-var NEWS=[{v:'1.25.0',l:[
+var NEWS=[{v:'1.26.0',l:[
+  ['stopwatch','Saisir une séance déjà faite','En tête de l\'accueil et dans Progrès > Journal : musculation (séries, reps, charges, séance du programme ou modèle pré-remplis), cardio, routines et entraînements kettlebell, côtes. Date au choix.'],
+  ['kbswing','Routine quotidienne au choix','Choisis la routine affichée chaque jour sur l\'accueil : routine réveil, routine maison, Cindy, échelle ou l\'une de tes routines. Bouton ⋯ sur la ligne de l\'accueil, Profil, ou depuis la fiche d\'une routine.']]},
+  {v:'1.25.0',l:[
   ['stopwatch','Titre et description pour Strava','Après chaque séance, et dans le détail de l\'historique : copie le titre et le détail des exercices (séries, reps, charges, routines) pour les coller dans l\'activité Strava de la montre. Réglable dans Profil > Réglages.']]},
   {v:'1.24.3',l:[
   ['kb','Côtés alternés','Routines > Côtés > Alterné : chaque mouvement côté droit, puis côté gauche, puis le mouvement suivant (complexes unilatéraux).'],
@@ -3541,6 +3545,7 @@ function vRtOne(r){PG={t:r.nom,sub:'',back:{act:'rt-list',label:'Routines'}};
   if(pts.length>1)h+='<div class="card"><div class="ch" style="margin-bottom:6px"><h2 style="font-size:17px">Temps (min)</h2><span class="s12 dim">routines complètes</span></div>'+
     lineChart('ch-rt',pts,{yf:function(v){return Math.round(v)},aria:'Progression '+r.nom})+'</div>';
   if(all.length)h+='<div class="sec">Historique</div><div class="list">'+all.slice().reverse().map(sesRow).join('')+'</div>';
+  var rqOn=rqKey()==='rt:'+r.id;h+='<div class="list">'+li({act:rqOn?'rq-pick':'rq-set',extra:rqOn?'':' data-v="rt:'+esc(r.id)+'"',ic:it('kbswing','c-hyb','sm'),icsm:1,t:rqOn?'Routine quotidienne de l\'accueil':'En faire ma routine quotidienne',m:rqOn?'Affichée chaque jour sur l\'accueil':'Affichée chaque jour sur l\'accueil, à la place de l\'actuelle',r:rqOn?'<span class="tag ac">active</span>':''})+'</div>';
   h+='<div class="list">'+li({act:'rt-dup',t:'Dupliquer'})+li({act:'rt-del',cls:'dgr',t:'Supprimer la routine'})+'</div>';
   return h+'<div style="height:20px"></div>'}
 /* ---------- FEUILLES ---------- */
@@ -4029,6 +4034,7 @@ function xDisc(full){var c=xCounts(),n=nutSrc(),a=[
   return '<div class="list">'+a.map(function(x){return x[0]==='x-exo'?li({act:'x-exo',extra:' data-v="cat"',ic:x[1],t:x[2],m:x[3],chev:1}):li({act:'tab',extra:' data-t="'+x[0]+'"',ic:x[1],t:x[2],m:x[3],chev:1})}).join('')+'</div>'}
 function vToday(){PG={t:'Aujourd\'hui',sub:cap(dLong(today()))};
   var h=!notesVu()?'<div class="list">'+li({act:'news-show',ic:it('trophy','c-ac'),t:'Carnet est passé en '+esc(VERSION),sb:1,m:'Voir les notes de version : ce que la mise à jour apporte',chev:1})+'</div>':'';
+  h+='<div class="list">'+logLi()+'</div>';
   if(S.cur)h+='<div class="sec">En cours</div><div class="list">'+li({act:'tab',extra:' data-t="renfo"',ic:it('dumbbell','c-mus'),t:'Reprendre la séance en cours',sb:1,m:esc(S.cur.nom||'Musculation')+' · '+S.cur.sets.length+' série'+(S.cur.sets.length>1?'s':''),chev:1})+'</div>';
   else h+=homeNext();
   var bl=blocActif();
@@ -4043,8 +4049,7 @@ function vToday(){PG={t:'Aujourd\'hui',sub:cap(dLong(today()))};
       (tdy?li({act:'today-resume',id:tdy.id,ic:it(sesIco(tdy),'c-mus'),t:'Compléter la séance d\'aujourd\'hui',m:esc(sesTitle(tdy)),chev:1}):'')+
       (last&&last!==tdy?li({act:'repeat-last',ic:it(exoIco(exo(last.order[0])),'c-mus'),t:'Reprendre la séance du '+dMed(last.date),m:esc(last.order.map(function(id){var e=exo(id);return e?e.nom:''}).filter(Boolean).slice(0,4).join(', ')),chev:1}):'')+
       li({act:'new-renfo',ic:it('dumbbell','c-mus'),t:'Musculation, séance vide',m:'Ajoute les exercices au fil de l\'eau',chev:1})+
-      li({act:'tab',extra:' data-t="xses"',ic:it('kbswing','c-hyb'),t:'Choisir une séance prête',m:'Kettlebell, circuits, ergomètres, course, Zone 2',chev:1})+
-      li({act:'cardio-manual',ic:it('stopwatch','c-ac'),t:'Enregistrer une séance déjà faite',m:'Saisie manuelle, sans chronomètre',chev:1})+'</div>'}
+      li({act:'tab',extra:' data-t="xses"',ic:it('kbswing','c-hyb'),t:'Choisir une séance prête',m:'Kettlebell, circuits, ergomètres, course, Zone 2',chev:1})+'</div>'}
   h+='<div class="sec">'+(S.seances.length<5?'Ce que contient Carnet':'À découvrir')+'</div>'+xDisc(S.seances.length<5);
   return h}
 
@@ -4115,18 +4120,94 @@ function vXnut(){PG={t:'Nutrition',sub:'',back:{act:'tab',t:'explore',label:'Exp
 /* ----- Progrès ----- */
 function vProgres(){var v=PRV==='b'?vBilan():vHisto(),sub=S.seances.length+' séance'+(S.seances.length>1?'s':'');PG={t:'Progrès',sub:sub};
   return '<div class="seg"><button data-act="prv" data-v="j" aria-pressed="'+(PRV!=='b')+'">Journal</button><button data-act="prv" data-v="b" aria-pressed="'+(PRV==='b')+'">Bilan de la semaine</button></div>'+
-    (PRV!=='b'?'<div class="list">'+li({act:'x-exo',extra:' data-v="mes"',ic:it('trophy','c-hyb'),t:'Records et courbes par exercice',m:S.exos.length+' exercices suivis',chev:1})+'</div>':'')+v}
+    (PRV!=='b'?'<div class="list">'+logLi()+li({act:'x-exo',extra:' data-v="mes"',ic:it('trophy','c-hyb'),t:'Records et courbes par exercice',m:S.exos.length+' exercices suivis',chev:1})+'</div>':'')+v}
 
 /* ----- Profil ----- */
 function profTop(){var c=S.prefs.cap||[],h='<div class="list">'+li({act:'tab',extra:' data-t="cap"',ic:it('trophy','c-ac'),t:'Mes objectifs',m:c.length?CAPS.filter(function(C){return c.indexOf(C.k)>=0}).map(function(C){return C.t}).join(', '):'à choisir : l\'accueil s\'adapte',chev:1})+'</div>';
   h+='<div class="sec">Mes créations</div>';
   if(S.modeles.length)h+='<div class="list">'+S.modeles.map(function(m){var ex=m.exos.map(exo).filter(Boolean);
     return li({act:'mod-start',id:m.id,ic:it(exoIco(ex[0]),'c-mus'),t:esc(m.nom),m:ex.length+' exercice'+(ex.length>1?'s':'')+' · modèle',r:'<button class="ib" data-act="mod-menu" data-id="'+m.id+'" aria-label="Options">'+SVGI.more+'</button>'})}).join('')+'</div>';
-  h+='<div class="list">'+li({act:'rt-home',ic:it('kb','c-hyb'),t:'Routines et complexes',r:S.routines.length||'',chev:1})+
+  h+='<div class="list">'+li({act:'rq-pick',ic:it('kbswing','c-hyb'),t:'Routine quotidienne de l\'accueil',m:rqKey()==='none'?'aucune':esc((rqOpt(rqKey())||[])[1]||''),chev:1})+li({act:'rt-home',ic:it('kb','c-hyb'),t:'Routines et complexes',r:S.routines.length||'',chev:1})+
     li({act:'x-exo',extra:' data-v="mes"',ic:it('dumbbell','c-mus'),t:'Mes exercices',r:S.exos.length,chev:1})+
     li({act:'tab',extra:' data-t="cotes"',ic:it('hill','c-run'),t:'Pentes de côtes',r:(CO().pentes||[]).length||'',chev:1})+
     (S.modeles.length?'':li({t:'Aucun modèle',m:'Un modèle relance une séance type en un geste : crée-le depuis Explorer > Tests et outils.'}))+'</div>';
   return h}
+/* ================= SAISIE APRÈS COUP ET ROUTINE QUOTIDIENNE (schéma 26) =================
+   Une entrée unique « Saisir une séance déjà faite » : musculation (éditeur de séance, date au choix), cardio, routines et entraînements KB, côtes.
+   Routine quotidienne : S.prefs.rq choisit la routine affichée chaque jour sur l'accueil ('' = routine réveil, 'none' = aucune). */
+function sesIns(o){var i=S.seances.length;while(i>0&&S.seances[i-1].date>o.date)i--;S.seances.splice(i,0,o)}
+function logLi(){return li({act:'log-pick',ic:it('stopwatch','c-ac'),t:'Saisir une séance déjà faite',sb:1,m:'Musculation, cardio, routine, côtes : date au choix',chev:1})}
+function logPick(){var h='<div class="shh">'+it('stopwatch','c-ac','lg')+'<div class="grow"><h2>Séance déjà faite</h2><div class="s">Choisis le type, la date se règle ensuite</div></div></div>';
+  h+='<div class="list">'+li({act:'log-renfo',ic:it('dumbbell','c-mus'),t:'Musculation',m:'Exercices, séries, reps et charges'+(prgCur()?', séance du programme':''),chev:1})+
+    li({act:'cardio-manual',ic:it(modIco('Course extérieur'),'c-run'),t:'Cardio',m:'Course, tapis, vélo, rameur, ski erg : durée, distance, FC',chev:1})+
+    li({act:'log-rt',ic:it('kbswing','c-hyb'),t:'Routine ou entraînement kettlebell',m:'Routine réveil, tes routines et complexes, Cindy, échelle',chev:1})+
+    ((CO().pentes||[]).length?li({act:'co-manual',ic:it('hill','c-run'),t:'Séance de côtes',m:'Nombre de montées, temps si tu les as',chev:1}):'')+'</div>';
+  return h+'<button class="b full" data-act="close">Fermer</button>'}
+function logRenfo(){var last=lastRenfo(),p=prgCur(),nx=p?prgNext(p):null,h='<div class="shh">'+it('dumbbell','c-mus','lg')+'<div class="grow"><h2>Musculation déjà faite</h2><div class="s">Point de départ, tout reste modifiable</div></div></div><div class="list">';
+  if(nx&&nx.s)h+=li({act:'log-rf',extra:' data-v="p"',ic:it('trophy','c-mus'),t:'Séance '+esc(nx.s.code)+' du programme',m:esc(nx.s.nom)+' · compte dans la progression du programme',chev:1});
+  if(last)h+=li({act:'log-rf',extra:' data-v="l"',ic:it(exoIco(exo(last.order[0])),'c-mus'),t:'Comme la séance du '+dMed(last.date),m:esc(last.order.map(function(id){var e=exo(id);return e?e.nom:''}).filter(Boolean).slice(0,4).join(', ')),chev:1});
+  S.modeles.forEach(function(m){var ex=m.exos.map(exo).filter(Boolean);h+=li({act:'log-rf',extra:' data-v="m"',id:m.id,ic:it(exoIco(ex[0]),'c-mus'),t:esc(m.nom),m:'Modèle · '+ex.length+' exercice'+(ex.length>1?'s':''),chev:1})});
+  h+=li({act:'log-rf',extra:' data-v="v"',ic:it('dumbbell','c-mus'),t:'Séance vide',m:'Ajoute les exercices un par un',chev:1})+'</div>';
+  return h+'<p class="foot" style="margin:-4px 4px 12px">Les séries sont pré-remplies avec tes dernières valeurs : corrige reps et charges, puis enregistre.</p><button class="b full" data-act="log-pick">Retour</button>'}
+function logRf(v,id){var o={id:uid(),type:'renfo',date:today(),sets:[],order:[],note:'',duree:0,wu:0,cd:0,z2:0,rpe:null,nw:1},src=null;
+  if(v==='l'){src=lastRenfo();if(src)o.order=src.order.slice()}
+  if(v==='m'){var m=S.modeles.filter(function(x){return x.id===id})[0];if(m){o.order=m.exos.filter(function(x){return exo(x)});o.nom=m.nom}}
+  if(v==='p'){var p=prgCur(),q=p&&prgNext(p).s;if(q){prgEx(p,q).forEach(function(x){var e=prgExo(x);if(o.order.indexOf(e.id)<0)o.order.push(e.id)});
+    o.nom=(S.prog.data.nom||'Programme')+' '+q.code+' · '+q.nom;o.prog={pid:p.id,code:q.code}}}
+  o.order.forEach(function(eid){var l=src?src.sets.filter(function(x){return x.exoId===eid}):((lastSetsFor(eid)||{}).sets||[]);
+    l=l.filter(function(x){return !x.w});if(!l.length){var e=exo(eid);l=[{reps:e&&e.unite==='sec'?30:6,charge:0}]}
+    l.forEach(function(x){var st={id:uid(),exoId:eid,reps:+x.reps||0,charge:+x.charge||0,rpe:null,pr:false};if(x.tq)st.tq=x.tq;o.sets.push(st)})});
+  EDS=o;openSheet(renderEdit())}
+/* routines : options communes à la saisie après coup et au choix de la routine quotidienne */
+function rqOpts(){var P=thP(),a=[['wake','Routine réveil',P.wset+' × ('+P.wsw+' KB swings, '+P.wpp+' pompes) · '+P.wkg+' kg','kbswing'],
+    ['home','Routine maison',P.hset+' × ('+P.hpu+' tractions, '+P.hlr+' relevés, '+P.hpp+' pompes) + '+P.hsq+' squats','legraise']];
+  S.routines.forEach(function(r){a.push(['rt:'+r.id,r.nom,rtMeta(r),(rtOf(r,'t')[0]||{}).ic||'kb'])});
+  a.push(['cindy','Cindy · '+P.cmin+' min','5 tractions, 10 pompes, 15 squats en boucle','pullup'],['ladder','Échelle '+fmtN(15*P.ltop*P.ltop),'1 à '+P.ltop+' puis retour : 5 mouvements','dips']);
+  return a}
+function rqOpt(k){return rqOpts().filter(function(x){return x[0]===k})[0]||null}
+function rqKey(){var k=S.prefs.rq||'';if(k==='none')return k;return rqOpt(k)?k:'wake'}
+function rqLi(){var k=rqKey();if(k==='none')return '';var o=rqOpt(k),rid=k.indexOf('rt:')===0?k.slice(3):'';
+  var dn=S.seances.some(function(x){return x.date===today()&&x.wod&&(rid?x.wod.k==='rt'&&x.wod.rid===rid:x.wod.k===k)});
+  return li({act:'rq-go',extra:' data-v="'+esc(k)+'"',ic:it(o[3],'c-hyb'),t:esc(o[1]),m:(dn?'Faite aujourd\'hui':'Routine quotidienne')+' · '+esc(o[2]),
+    r:(dn?'<span class="tag ac">faite</span>':'')+'<button class="ib" data-act="rq-pick" aria-label="Changer la routine quotidienne">'+SVGI.more+'</button>'})}
+function rqSheet(){var k=rqKey(),h='<div class="shh">'+it('kbswing','c-hyb','lg')+'<div class="grow"><h2>Routine quotidienne</h2><div class="s">Affichée chaque jour sur l\'accueil</div></div></div><div class="list">';
+  rqOpts().concat([['none','Aucune','Pas de routine quotidienne sur l\'accueil','']]).forEach(function(o){
+    h+=li({act:'rq-set',extra:' data-v="'+esc(o[0])+'"',ic:o[3]?it(o[3],'c-hyb'):'',t:esc(o[1]),m:esc(o[2]),r:o[0]===k?'<span class="tag ac">choisie</span>':''})});
+  return h+'</div><p class="foot" style="margin:-4px 4px 12px">Pour en ajouter une : Explorer > Tests et outils > Routine ou complexe (texte collé, composition ou bibliothèque).</p><button class="b full" data-act="close">Fermer</button>'}
+function logRt(){var h='<div class="shh">'+it('kbswing','c-hyb','lg')+'<div class="grow"><h2>Routine déjà faite</h2><div class="s">Choisis la routine</div></div></div><div class="list">';
+  rqOpts().forEach(function(o){h+=li({act:'log-rtf',extra:' data-v="'+esc(o[0])+'"',ic:it(o[3],'c-hyb'),t:esc(o[1]),m:esc(o[2]),chev:1})});
+  return h+'</div><button class="b full" data-act="log-pick">Retour</button>'}
+/* workout reconstitué (même structure que wodStart / rtStart), terminé, sans chrono */
+function wodMk(v){var p=thP(),w;
+  if(v.indexOf('rt:')===0){var r=rtGet(v.slice(3));if(!r)return null;var q=rtSeq(r),ml=r.ml&&rtHfOk(r)?1:0;if(ml)q=rtGroup(q);if(!q.some(function(x){return !x.rest||x.hold}))return null;
+    w={k:'rt',rid:r.id,nom:r.nom,ver:'rx',kg:r.kg,tours:r.tours,ic:(rtOf(r,'t')[0]||{}).ic||'kb',cfg:rtSig(r),seq:q,rp:{},pq:{},tot:rtTot(q),fmt:r.fmt||'tours',fx:rtFmtTxt(r),
+      cap:r.fmt==='emom'||r.fmt==='int'?0:(r.cap||0),loop:r.fmt==='amrap'?1:0,ml:ml,gd:r.gd?1:0,mb:0}}
+  else{if(!TH[v])return null;w={k:v,ver:thVer(v),min:p.cmin,top:p.ltop};if(isSq(v)){w.cfg=sqCfg(v,p);w.seq=v==='wake'?wakeSeq(p,p.wver):homeSeq(p,p.hver);w.rp={}}}
+  w.st='end';w.t0=0;w.off=0;w.pz=0;w.taps=[];w.goal=0;w.lc=-1;w.m1=0;w.endAt=0;return w}
+function lgEnds(w){if(w.k==='cindy')return {loop:1,per:3};if(w.k==='rt'&&w.loop)return {loop:1,per:Math.max(1,w.seq.length)};
+  if(w.k==='ladder')return {loop:1,per:5,tot:2*w.top-1};
+  var e=[];w.seq.forEach(function(y,i){if(y.end&&!y.fin)e.push(i)});
+  if(!e.length){var t=Math.max(1,+w.tours||1);return {loop:1,per:Math.max(1,Math.round(w.seq.length/t)),tot:t}}
+  return {e:e,tot:e.length,n:w.seq.length}}
+function logRtForm(v){var w=wodMk(v),o=rqOpt(v);if(!w||!o)return logRt();var L=lgEnds(w),op=L.loop&&!L.tot,fx=w.k==='cindy'?w.min*60:(w.loop&&w.cap?w.cap:0);
+  var h='<div class="shh">'+it(o[3],'c-hyb','lg')+'<div class="grow"><h2>'+esc(o[1])+'</h2><div class="s">'+esc(o[2])+'</div></div></div>';
+  h+='<div class="field"><span class="lbl">Date</span><input id="lgd" type="date" value="'+today()+'" max="'+today()+'"></div>';
+  h+='<div class="list">'+nrow(op?'Tours complets':'Tours faits','lgr',op?'':L.tot,'',op?'':'sur '+L.tot)+(op?nrow('Reps en plus','lgx','','reps','tour entamé'):'')+
+    nrow('Durée','lgm',fx?Math.floor(fx/60):'','min')+nrow('Secondes','lgs',fx?fx%60:'','s','facultatif')+'</div>';
+  h+='<div class="list">'+nrow('FC moyenne','wfc','','bpm')+nrow('FC max','wfx','','bpm')+'</div>'+rpeSel('wre',0);
+  h+='<div class="field"><span class="lbl">Note</span><textarea id="wno" rows="2" placeholder="Sensations, charge, adaptations"></textarea></div>';
+  return h+'<div class="btns"><button class="b" data-act="log-rt">Retour</button><button class="b pri" data-act="log-rts" data-v="'+esc(v)+'">Enregistrer</button></div>'}
+function logRtSave(v){if(S.wod){toast('Termine d\'abord le workout en cours');return}var w=wodMk(v);if(!w){toast('Routine introuvable');return}
+  var g=function(i){var e=$('#'+i);return e?e.value:''},dt=g('lgd')||today();if(!/^\d{4}-\d\d-\d\d$/.test(dt)||dt>today())dt=today();
+  var dur=Math.round((parseFloat(String(g('lgm')).replace(',','.'))||0)*60)+(parseInt(g('lgs'))||0),nr=Math.max(0,parseInt(g('lgr'))||0),ex=Math.max(0,parseInt(g('lgx'))||0),L=lgEnds(w),n;
+  if(L.loop)n=(L.tot?Math.min(nr,L.tot):nr)*L.per;else n=nr>=L.tot?L.n:(nr>0?L.e[nr-1]+1:0);
+  if(!n&&!ex){toast('Indique les tours faits');return}
+  if(!dur){toast('Indique la durée');return}
+  for(var i=0;i<n;i++)w.taps.push(Math.round(dur*(i+1)/Math.max(1,n)*10)/10);
+  w.endAt=dur*1000;closeSheet(1);S.wod=w;
+  wodSave({date:dt,fix:function(w,wd){wd.man=1;wd.cum=[];
+    if(L.loop&&!L.tot&&ex){wd.reps=wReps(w,n)+ex;if(w.k==='cindy')wd.part=ex;else wd.rr=ex}
+    if(w.fmt==='int'||w.fmt==='emom'){var b=w.seq.filter(function(y){return y.iw||y.em}).length;wd.ivt=b;wd.ivd=Math.min(nr,b);wd.full=wd.ivd>=b?1:0}}})}
 /* ---------- HISTORIQUE ---------- */
 function vHisto(){
   PG={t:'Historique',sub:S.seances.length+' séances'};
@@ -4415,8 +4496,8 @@ function cardioForm(pre){
 }
 function renderEdit(){
   var s=EDS;
-  var h='<div class="shh">'+it(sesIco(s),'c-mus','lg')+'<div class="grow"><h2>Modifier la séance</h2><div class="s">'+cap(dLong(s.date))+'</div></div></div>';
-  h+='<div class="list"><div class="li nc"><span class="grow"><div class="t">Date</div></span><input type="date" id="ed_date" value="'+s.date+'" style="width:auto;font-family:var(--sans)"></div>'+
+  var h='<div class="shh">'+it(sesIco(s),'c-mus','lg')+'<div class="grow"><h2>'+(s.nw?'Séance déjà faite':'Modifier la séance')+'</h2><div class="s">'+(s.nw?esc(s.nom||'Musculation')+' · date à régler ci-dessous':cap(dLong(s.date)))+'</div></div></div>';
+  h+='<div class="list"><div class="li nc"><span class="grow"><div class="t">Date</div></span><input type="date" id="ed_date" value="'+s.date+'"'+(s.nw?' max="'+today()+'"':'')+' style="width:auto;font-family:var(--sans)"></div>'+
     nrow('Durée','ed_dur',Math.round((s.duree||0)/60),'min')+nrow('Échauffement','ed_wu',s.wu||'','min')+nrow('Retour au calme','ed_cd',s.cd||'','min')+nrow('RPE','ed_rpe',s.rpe||'','/ 10')+'</div>';
   (s.order||[]).forEach(function(eid){
     var e=exo(eid),sets=s.sets.filter(function(x){return x.exoId===eid}),k=0;
@@ -4592,7 +4673,7 @@ function wodEnd(auto){var w=S.wod;if(!w)return;var now=Date.now();
   w.st='end';wakeOff();
   if(auto){beep(1320,.5);setTimeout(function(){beep(880,.6)},320);buzz([300,120,300])}
   save();paint()}
-function wodSave(){var w=S.wod;if(!w)return;var g=function(i){var e=$('#'+i);return e?e.value:''};
+function wodSave(man){var w=S.wod;if(!w)return;var g=function(i){var e=$('#'+i);return e?e.value:''};
   var n=w.taps.length,cur=wStep(w,n),per=w.k==='cindy'?3:5,part=Math.max(0,parseInt(g('wpr'))||0);
   part=cur&&!cur.rest?Math.min(part,cur.reps-1):0;
   var wd={k:w.k,ver:w.ver,rounds:Math.floor(n/per),part:part,reps:wReps(w,n)+part,cum:wCum(w)};
@@ -4601,11 +4682,12 @@ function wodSave(){var w=S.wod;if(!w)return;var g=function(i){var e=$('#'+i);ret
     wd.rounds=w.taps.filter(function(t,i){var x=wStep(w,i);return x&&x.end&&!x.fin}).length;wd.rp=w.rp||{}}
   if(w.k==='rt')rtSaveX(w,wd);
   else{wd.top=w.top;wd.done=n>=wSteps(w)?1:0}
-  var o={id:uid(),type:'cardio',date:today(),modalite:'Salle / plateau',cat:'Hybride',duree:Math.round(wEl(w)),ann:0,wu:0,cd:0,z2:0,
+  if(man&&man.fix)man.fix(w,wd);
+  var o={id:uid(),type:'cardio',date:man&&man.date||today(),modalite:'Salle / plateau',cat:'Hybride',duree:Math.round(wEl(w)),ann:0,wu:0,cd:0,z2:0,
     distance:null,kcal:null,watts:null,rpm:null,fc:parseInt(g('wfc'))||null,fcmax:parseInt(g('wfx'))||null,rpe:parseInt(g('wre'))||null,note:g('wno'),plan:null,wod:wd};
   var pb=wodBest(w.k,w.ver,parOf(w.k,w));
   wd.pr=pb&&wodVal(o)>pb.v?1:0;
-  S.seances.push(o);if(o.fcmax&&o.fcmax>S.prefs.fcmax)S.prefs.fcmax=o.fcmax;
+  if(man)sesIns(o);else S.seances.push(o);if(o.fcmax&&o.fcmax>S.prefs.fcmax)S.prefs.fcmax=o.fcmax;
   S.wod=null;save();
   if(wd.pr){toast('Record personnel');beep(1320,.18);setTimeout(function(){beep(1600,.22)},160);hap('big')}else toast('Workout enregistré');
   if(w.k==='rt'){RTV=w.rid;go('rt')}else{THK=w.k;go('th')}stvAfter(o.id)}
@@ -5406,7 +5488,7 @@ var CAPS=[{k:'muscle',t:'Muscle et silhouette',m:'Programme intégré ou import�
   {k:'pdc',t:'Poids du corps',m:'Figures et progressions par niveaux, circuits',ic:'pullup',c:'c-hyb'},
   {k:'course',t:'Courir une distance',m:'5 km, 10 km, semi ou marathon, plan daté',ic:'',c:'c-run'},
   {k:'hybride',t:'Condition physique',m:'Cardio hybride, ergomètres, VO2 max',ic:'stopwatch',c:'c-hyb'},
-  {k:'forme',t:'Forme au quotidien',m:'Routine réveil et routines courtes',ic:'kbswing',c:'c-hyb'},
+  {k:'forme',t:'Forme au quotidien',m:'Une routine quotidienne au choix sur l\'accueil',ic:'kbswing',c:'c-hyb'},
   {k:'halt',t:'Haltérophilie',m:'Arraché, épaulé-jeté : RM1, séances en %, programmation du club',ic:'deadlift',c:'c-mus'}];
 /* Programmes intégrés (écrits pour Carnet, aucun contenu tiers) : copie fraîche à chaque ajout */
 var CTPL={muscu:"{\"format\": \"carnet-programme/1\", \"nom\": \"Muscle · Bases solides\", \"source\": \"Programme écrit pour Carnet. Principes publics : surcharge progressive, répétitions en réserve, volume hebdomadaire de 10 à 20 séries par muscle.\", \"pas\": 8000, \"programmes\": [{\"id\": \"cb-fb3\", \"nom\": \"Corps entier, 3 séances\", \"rythme\": \"3 séances par semaine, un jour de repos entre deux\", \"jours\": [1, 3, 5], \"regles\": [\"Premier exercice en série dégressive : une série lourde, puis environ 10 % de moins à chaque série.\", \"Exercices de base : arrête-toi à une ou deux répétitions de l'échec.\", \"Isolation : va jusqu'à l'échec propre sur la dernière série.\", \"Toutes les séries en haut de la fourchette : ajoute la plus petite charge possible la séance suivante.\", \"Une semaine plus légère toutes les 6 à 8 semaines si la fatigue s'accumule.\"], \"seances\": [{\"code\": \"A\", \"nom\": \"Squat et poussée\", \"exos\": [{\"nom\": \"Back squat\", \"groupe\": \"Jambes\", \"unite\": \"kg\", \"mode\": \"pyramide\", \"reps\": [\"5-7\", \"6-8\", \"8-10\"], \"repos\": 180, \"note\": \"Descends sous la parallèle si la mobilité le permet, dos gainé.\", \"baisse\": 0.1}, {\"nom\": \"Développé couché\", \"groupe\": \"Pecs\", \"unite\": \"kg\", \"mode\": \"classique\", \"reps\": [\"6-8\", \"6-8\", \"6-8\"], \"repos\": 150, \"note\": \"Omoplates serrées, pieds ancrés, barre sur le bas des pectoraux.\"}, {\"nom\": \"Row unilatéral\", \"groupe\": \"Dos\", \"unite\": \"kg\", \"mode\": \"classique\", \"reps\": [\"8-12\", \"8-12\", \"8-12\"], \"repos\": 90, \"note\": \"Tire le coude vers la hanche, sans tourner le buste.\"}, {\"nom\": \"Élévation latérale\", \"groupe\": \"Épaules\", \"unite\": \"kg\", \"mode\": \"echec\", \"reps\": [\"12-20\", \"12-20\", \"12-20\"], \"repos\": 60}, {\"nom\": \"Planche\", \"groupe\": \"Tronc\", \"unite\": \"sec\", \"mode\": \"classique\", \"reps\": [\"45\", \"45\"], \"repos\": 60}]}, {\"code\": \"B\", \"nom\": \"Charnière et tirage\", \"exos\": [{\"nom\": \"Soulevé de terre roumain\", \"groupe\": \"Jambes\", \"unite\": \"kg\", \"mode\": \"pyramide\", \"reps\": [\"6-8\", \"8-10\", \"8-10\"], \"repos\": 180, \"note\": \"Hanches en arrière, barre collée aux cuisses, dos neutre.\", \"baisse\": 0.1}, {\"nom\": \"Tractions\", \"groupe\": \"Dos\", \"unite\": \"bw\", \"mode\": \"classique\", \"reps\": [\"5-8\", \"5-8\", \"5-8\"], \"repos\": 150, \"note\": \"Élastique ou machine si besoin, amplitude complète.\"}, {\"nom\": \"Strict press\", \"groupe\": \"Épaules\", \"unite\": \"kg\", \"mode\": \"classique\", \"reps\": [\"6-8\", \"6-8\", \"8-10\"], \"repos\": 120}, {\"nom\": \"Fentes marchées\", \"groupe\": \"Unilatéral\", \"unite\": \"kg\", \"mode\": \"classique\", \"reps\": [\"10-12\", \"10-12\"], \"repos\": 90, \"note\": \"Répétitions par jambe.\"}, {\"nom\": \"Leg curl\", \"groupe\": \"Jambes\", \"unite\": \"kg\", \"mode\": \"echec\", \"reps\": [\"10-15\", \"10-15\"], \"repos\": 60}]}, {\"code\": \"C\", \"nom\": \"Volume\", \"exos\": [{\"nom\": \"Presse à cuisses\", \"groupe\": \"Jambes\", \"unite\": \"kg\", \"mode\": \"pyramide\", \"reps\": [\"8-12\", \"8-12\", \"10-15\"], \"repos\": 120, \"baisse\": 0.1}, {\"nom\": \"Développé incliné\", \"groupe\": \"Pecs\", \"unite\": \"kg\", \"mode\": \"classique\", \"reps\": [\"8-10\", \"8-10\", \"8-10\"], \"repos\": 120}, {\"nom\": \"Lat pulldown\", \"groupe\": \"Dos\", \"unite\": \"kg\", \"mode\": \"classique\", \"reps\": [\"10-12\", \"10-12\", \"10-12\"], \"repos\": 90}, {\"nom\": \"Dips\", \"groupe\": \"Pecs\", \"unite\": \"bw\", \"mode\": \"classique\", \"reps\": [\"6-10\", \"6-10\"], \"repos\": 120}, {\"nom\": \"Mollets debout\", \"groupe\": \"Jambes\", \"unite\": \"kg\", \"mode\": \"echec\", \"reps\": [\"12-15\", \"12-15\", \"12-15\"], \"repos\": 60}]}]}, {\"id\": \"cb-hb4\", \"nom\": \"Haut et bas, 4 séances\", \"rythme\": \"4 séances par semaine : haut, bas, repos, haut, bas\", \"jours\": [1, 2, 4, 5], \"regles\": [\"Deux passages par muscle et par semaine.\", \"Exercices de base : une ou deux répétitions en réserve.\", \"Isolation : dernière série à l'échec propre.\", \"Progression : charge en plus quand toutes les séries sont au plafond de la fourchette.\"], \"seances\": [{\"code\": \"H1\", \"nom\": \"Haut · Force\", \"exos\": [{\"nom\": \"Développé couché\", \"groupe\": \"Pecs\", \"unite\": \"kg\", \"mode\": \"pyramide\", \"reps\": [\"4-6\", \"6-8\", \"8-10\"], \"repos\": 180, \"baisse\": 0.1}, {\"nom\": \"Row unilatéral\", \"groupe\": \"Dos\", \"unite\": \"kg\", \"mode\": \"classique\", \"reps\": [\"6-8\", \"6-8\", \"6-8\"], \"repos\": 120}, {\"nom\": \"Strict press\", \"groupe\": \"Épaules\", \"unite\": \"kg\", \"mode\": \"classique\", \"reps\": [\"6-8\", \"6-8\"], \"repos\": 120}, {\"nom\": \"Chin ups\", \"groupe\": \"Dos\", \"unite\": \"bw\", \"mode\": \"classique\", \"reps\": [\"6-10\", \"6-10\"], \"repos\": 120}, {\"nom\": \"Élévation latérale\", \"groupe\": \"Épaules\", \"unite\": \"kg\", \"mode\": \"echec\", \"reps\": [\"12-20\", \"12-20\"], \"repos\": 60}]}, {\"code\": \"B1\", \"nom\": \"Bas · Force\", \"exos\": [{\"nom\": \"Back squat\", \"groupe\": \"Jambes\", \"unite\": \"kg\", \"mode\": \"pyramide\", \"reps\": [\"4-6\", \"6-8\", \"8-10\"], \"repos\": 180, \"baisse\": 0.1}, {\"nom\": \"Soulevé de terre roumain\", \"groupe\": \"Jambes\", \"unite\": \"kg\", \"mode\": \"classique\", \"reps\": [\"6-8\", \"6-8\"], \"repos\": 150}, {\"nom\": \"Bulgarian split squat\", \"groupe\": \"Unilatéral\", \"unite\": \"kg\", \"mode\": \"classique\", \"reps\": [\"8-10\", \"8-10\"], \"repos\": 90}, {\"nom\": \"Mollets debout\", \"groupe\": \"Jambes\", \"unite\": \"kg\", \"mode\": \"echec\", \"reps\": [\"10-15\", \"10-15\"], \"repos\": 60}, {\"nom\": \"Hollow hold\", \"groupe\": \"Tronc\", \"unite\": \"sec\", \"mode\": \"classique\", \"reps\": [\"30\", \"30\"], \"repos\": 45}]}, {\"code\": \"H2\", \"nom\": \"Haut · Volume\", \"exos\": [{\"nom\": \"Développé incliné\", \"groupe\": \"Pecs\", \"unite\": \"kg\", \"mode\": \"classique\", \"reps\": [\"8-12\", \"8-12\", \"8-12\"], \"repos\": 120}, {\"nom\": \"Lat pulldown\", \"groupe\": \"Dos\", \"unite\": \"kg\", \"mode\": \"classique\", \"reps\": [\"10-12\", \"10-12\", \"10-12\"], \"repos\": 90}, {\"nom\": \"Chest press\", \"groupe\": \"Pecs\", \"unite\": \"kg\", \"mode\": \"echec\", \"reps\": [\"10-15\", \"10-15\"], \"repos\": 90}, {\"nom\": \"Pompes\", \"groupe\": \"Pecs\", \"unite\": \"bw\", \"mode\": \"classique\", \"reps\": [\"max\", \"max\"], \"repos\": 60}]}, {\"code\": \"B2\", \"nom\": \"Bas · Volume\", \"exos\": [{\"nom\": \"Presse à cuisses\", \"groupe\": \"Jambes\", \"unite\": \"kg\", \"mode\": \"classique\", \"reps\": [\"10-12\", \"10-12\", \"10-15\"], \"repos\": 120}, {\"nom\": \"Leg curl\", \"groupe\": \"Jambes\", \"unite\": \"kg\", \"mode\": \"classique\", \"reps\": [\"10-15\", \"10-15\", \"10-15\"], \"repos\": 60}, {\"nom\": \"Leg extension\", \"groupe\": \"Jambes\", \"unite\": \"kg\", \"mode\": \"echec\", \"reps\": [\"12-15\", \"12-15\"], \"repos\": 60}, {\"nom\": \"Fentes marchées\", \"groupe\": \"Unilatéral\", \"unite\": \"kg\", \"mode\": \"classique\", \"reps\": [\"10-12\", \"10-12\"], \"repos\": 90}]}]}], \"nutrition\": {\"titre\": \"Nutrition\", \"intro\": \"Calories estimées à partir de ton profil (Mifflin-St Jeor et Katch-McArdle), puis ajustées selon ton objectif. Pèse-toi trois matins par semaine et suis la moyenne.\", \"bmr\": [10, 625, 5, 5], \"katch\": [21.6, 370], \"facteur\": 1.5, \"proteines\": [1.8, 2.2], \"lipides\": 1.0, \"protocoles\": [{\"n\": 1, \"nom\": \"Maintien\", \"ecarts\": [0], \"desc\": \"Pour démarrer, ou pour progresser en force sans changer de poids. Deux semaines ici avant tout autre protocole.\"}, {\"n\": 2, \"nom\": \"Perte de gras progressive\", \"ecarts\": [-250, -400, -550], \"desc\": \"Un déficit modéré qui garde le muscle. Passe à l'étape suivante seulement si la moyenne du poids ne bouge plus pendant deux semaines.\"}, {\"n\": 3, \"nom\": \"Prise de muscle maîtrisée\", \"ecarts\": [150, 250, 350], \"desc\": \"Un léger surplus, ajouté surtout en glucides autour de l'entraînement. Vise environ 0,25 à 0,5 % du poids par semaine.\"}], \"journee\": [{\"h\": \"Matin\", \"items\": [\"Un grand verre d'eau au lever.\", \"Petit-déjeuner avec une source de protéines : œufs, fromage blanc ou skyr.\"]}, {\"h\": \"Midi\", \"items\": [\"Assiette complète : légumes, une protéine, un féculent, un filet d'huile.\"]}, {\"h\": \"Entraînement\", \"items\": [\"Repas ou collation 1 à 3 h avant. Eau pendant la séance.\", \"Après : un repas complet dans les heures qui suivent suffit.\"]}, {\"h\": \"Soir\", \"items\": [\"Même structure qu'à midi, féculents ajustés selon la dépense du jour.\", \"Un laitage ou un fruit en dessert si la cible n'est pas atteinte.\"]}], \"menus\": [{\"nom\": \"Essentiel\", \"kcal\": 1800, \"mac\": [233, 106, 51], \"repas\": [{\"nom\": \"Porridge\", \"items\": [\"70 g de flocons d'avoine\", \"250 ml de lait demi-écrémé\", \"1 banane\", \"15 g de beurre de cacahuète\"], \"mac\": [85, 20, 16], \"kcal\": 560}, {\"nom\": \"Poulet riz\", \"items\": [\"150 g de blanc de poulet\", \"200 g de riz pesé cuit\", \"200 g de haricots verts\", \"10 ml d'huile d'olive\"], \"mac\": [68, 42, 13], \"kcal\": 560}, {\"nom\": \"Collation\", \"items\": [\"150 g de fromage blanc\", \"1 pomme\"], \"mac\": [25, 12, 4], \"kcal\": 180}, {\"nom\": \"Saumon patate douce\", \"items\": [\"130 g de saumon\", \"250 g de patate douce\", \"150 g de brocoli\"], \"mac\": [55, 32, 18], \"kcal\": 510}]}, {\"nom\": \"Équilibre\", \"kcal\": 2000, \"mac\": [220, 152, 57], \"repas\": [{\"nom\": \"Œufs et tartines\", \"items\": [\"3 œufs\", \"80 g de pain complet\", \"1 orange\"], \"mac\": [52, 27, 16], \"kcal\": 460}, {\"nom\": \"Bœuf pâtes\", \"items\": [\"150 g de steak haché 5 %\", \"100 g de pâtes pesées crues\", \"80 g de coulis de tomate\", \"15 g de parmesan\"], \"mac\": [80, 48, 16], \"kcal\": 660}, {\"nom\": \"Skyr fruits rouges\", \"items\": [\"200 g de skyr\", \"100 g de fruits rouges\", \"30 g de muesli\", \"10 g de miel\"], \"mac\": [42, 25, 3], \"kcal\": 300}, {\"nom\": \"Bowl lentilles\", \"items\": [\"200 g de lentilles pesées cuites\", \"120 g de thon\", \"1 avocat\", \"100 g de tomates cerises\"], \"mac\": [46, 52, 22], \"kcal\": 590}]}, {\"nom\": \"Actif\", \"kcal\": 2300, \"mac\": [274, 144, 70], \"repas\": [{\"nom\": \"Pancakes avoine\", \"items\": [\"60 g de flocons d'avoine\", \"2 œufs\", \"1 banane\", \"150 g de fromage blanc\", \"10 g de miel\"], \"mac\": [82, 35, 14], \"kcal\": 590}, {\"nom\": \"Wrap poulet\", \"items\": [\"2 tortillas de blé\", \"150 g de blanc de poulet\", \"30 g de cheddar\", \"Salade et crudités\"], \"mac\": [62, 48, 20], \"kcal\": 620}, {\"nom\": \"Collation\", \"items\": [\"1 banane\", \"30 g d'amandes\", \"1 yaourt nature\"], \"mac\": [36, 12, 18], \"kcal\": 350}, {\"nom\": \"Riz dinde légumes\", \"items\": [\"250 g de riz pesé cuit\", \"150 g d'escalope de dinde\", \"200 g de légumes poêlés\", \"10 ml d'huile d'olive\"], \"mac\": [80, 42, 12], \"kcal\": 600}, {\"nom\": \"Dessert\", \"items\": [\"1 carré de chocolat noir\", \"200 ml de lait demi-écrémé\"], \"mac\": [14, 7, 6], \"kcal\": 140}]}, {\"nom\": \"Gros appétit\", \"kcal\": 2900, \"mac\": [347, 166, 92], \"repas\": [{\"nom\": \"Petit-déjeuner complet\", \"items\": [\"100 g de pain complet\", \"3 œufs\", \"20 g de beurre de cacahuète\", \"1 orange\"], \"mac\": [66, 32, 26], \"kcal\": 630}, {\"nom\": \"Pâtes bolognaise\", \"items\": [\"130 g de pâtes pesées crues\", \"170 g de steak haché 5 %\", \"100 g de coulis de tomate\", \"20 g de parmesan\"], \"mac\": [103, 55, 19], \"kcal\": 800}, {\"nom\": \"Shaker et fruit\", \"items\": [\"30 g de whey\", \"300 ml de lait demi-écrémé\", \"1 banane\", \"40 g de flocons d'avoine\"], \"mac\": [74, 39, 8], \"kcal\": 520}, {\"nom\": \"Saumon riz\", \"items\": [\"150 g de saumon\", \"250 g de riz pesé cuit\", \"150 g de courgettes\", \"10 ml d'huile d'olive\"], \"mac\": [76, 36, 30], \"kcal\": 720}, {\"nom\": \"Glace\", \"items\": [\"1 pot de glace vanille\"], \"mac\": [28, 4, 9], \"kcal\": 210}]}], \"exterieur\": [{\"nom\": \"Sandwich poulet\", \"items\": [\"Pain, poulet, crudités\", \"Sans sauce grasse\"], \"mac\": [62, 35, 14], \"kcal\": 510}, {\"nom\": \"Bowl riz saumon\", \"items\": [\"Riz, saumon, légumes, edamame\"], \"mac\": [85, 38, 22], \"kcal\": 690}, {\"nom\": \"Salade composée\", \"items\": [\"Poulet ou thon, œuf, féculent\", \"Vinaigrette à part\"], \"mac\": [45, 40, 20], \"kcal\": 520}], \"sections\": [{\"t\": \"Les bases\", \"items\": [\"Atteins ta cible de protéines chaque jour : c'est le levier le plus simple pour garder ou construire du muscle.\", \"Ajuste les calories par les glucides, en gardant protéines et lipides stables.\", \"Des légumes à deux repas par jour au moins.\"]}, {\"t\": \"Suivre ses progrès\", \"items\": [\"Pèse-toi dans les mêmes conditions et regarde la moyenne de la semaine.\", \"Tour de taille une fois par semaine.\", \"Photos toutes les quatre semaines, même lumière, même endroit.\"]}, {\"t\": \"Compléments\", \"items\": [\"Rien n'est obligatoire. Une poudre de protéines dépanne quand l'alimentation ne suffit pas.\", \"La créatine monohydrate (3 à 5 g par jour) est le complément le plus étudié pour la force.\"]}], \"faq\": [{\"q\": \"Je n'ai pas faim le matin, c'est grave ?\", \"r\": \"Non. Répartis les repas comme tu veux, seul le total de la journée compte vraiment.\"}, {\"q\": \"Le poids remonte après un repas copieux, j'ai repris du gras ?\", \"r\": \"Non, c'est surtout de l'eau et du contenu digestif. Regarde la moyenne de la semaine.\"}, {\"q\": \"Faut-il manger juste après la séance ?\", \"r\": \"Pas besoin de se précipiter : un repas complet dans les heures qui suivent suffit.\"}, {\"q\": \"Et l'alcool ?\", \"r\": \"Il apporte des calories et freine la récupération. Garde-le pour les occasions et compte-le dans la journée.\"}]}}",
@@ -5428,7 +5510,7 @@ function capStep(k){
   if(k==='course')return S.rplan?li({act:'tab',extra:' data-t="rplan"',t:'Plan '+RPD[S.rplan.d].c,m:'Course le '+dMed(S.rplan.date),r:'<span class="tag ac">actif</span>',chev:1}):
     li({act:'tab',extra:' data-t="rpnew"',t:'Préparer une course',m:'Distance, date, séances par semaine',chev:1});
   if(k==='hybride')return li({act:'tab',extra:' data-t="cardio"',t:'Séance conseillée : '+esc(vo2Next().nom),m:'Une séance VO2 max par semaine en rotation, puis le catalogue',chev:1});
-  return li({act:'th-open',extra:' data-k="wake"',t:'Routine réveil',m:thP().wset+' tours, quelques minutes',chev:1})}
+  return rqKey()==='none'?li({act:'rq-pick',t:'Choisir une routine quotidienne',m:'Affichée chaque jour sur l\'accueil',chev:1}):rqLi()}
 function vCap(){var c=S.prefs.cap||[],h='';PG={t:'Mes objectifs',sub:'',back:bk('reg')};
   h+='<p class="foot" style="margin-top:0">Choisis ce qui compte pour toi. L\'accueil te propose ensuite la prochaine séance de chaque objectif. Tout le contenu reste accessible depuis Explorer.</p>';
   h+='<div class="list">'+CAPS.map(function(C){var on=c.indexOf(C.k)>=0;
@@ -5444,10 +5526,9 @@ function homeNext(){var c=S.prefs.cap||[],a=[];
   ['muscle','pdc'].forEach(function(k){if(c.indexOf(k)>=0&&!capProg(k==='pdc'))l.push(li({act:'tab',extra:' data-t="cap"',ic:capIco(CAPS[k==='pdc'?1:0]),t:CAPS[k==='pdc'?1:0].t,m:'Démarre le programme intégré ou importe le tien',chev:1}))});
   if(c.indexOf('hybride')>=0){var wk=vo2Week(),nx=vo2Next();l.push(li({act:'lib',id:nx.id,ic:capIco(CAPS[3]),t:wk?'VO2 max faite cette semaine':'Séance conseillée : '+esc(nx.nom),m:wk?esc(wk.nom)+' · le catalogue reste ouvert':esc(nx.desc),r:wk?'<span class="tag ac">faite</span>':'',chev:1}))}
   if(c.indexOf('halt')>=0&&!(S.prog&&S.prog.data.methode==='pct')){var hr=hAny();l.push(li({act:'h-v',extra:' data-v="'+(hr?'seance':'rm')+'"',ic:capIco(CAPS[5]),t:'Haltérophilie',m:hr?'Construis ta séance en % de tes RM1':'Saisis tes RM1 pour commencer',chev:1}))}
-  if(c.indexOf('forme')>=0){var dn=S.seances.some(function(x){return x.date===today()&&x.wod&&x.wod.k==='wake'});
-    l.push(li({act:'th-open',extra:' data-k="wake"',ic:capIco(CAPS[4]),t:'Routine réveil',m:dn?'Faite aujourd\'hui':thP().wset+' tours · '+thP().wkg+' kg',r:dn?'<span class="tag ac">faite</span>':'',chev:1}))}
+  if(rqKey()!=='none'&&(c.indexOf('forme')>=0||S.prefs.rq))l.push(rqLi());
   var h='';
-  if(!c.length&&!a.length)return '<div class="card capcta"><span class="rpk">Pour commencer</span><h2 class="rpt">Choisis tes objectifs</h2><p class="s13 muted" style="margin:4px 0 12px">Muscle, poids du corps, course, condition physique : l\'accueil te montrera ensuite la suite logique, séance après séance.</p><button class="b pri full" data-act="tab" data-t="cap">Choisir mes objectifs</button></div>';
+  if(!c.length&&!a.length&&!l.length)return '<div class="card capcta"><span class="rpk">Pour commencer</span><h2 class="rpt">Choisis tes objectifs</h2><p class="s13 muted" style="margin:4px 0 12px">Muscle, poids du corps, course, condition physique : l\'accueil te montrera ensuite la suite logique, séance après séance.</p><button class="b pri full" data-act="tab" data-t="cap">Choisir mes objectifs</button></div>';
   h+='<div class="sec">À suivre</div>'+a.join('')+(l.length?'<div class="list">'+l.join('')+'</div>':'');
   h+='<div class="list">'+li({act:'tab',extra:' data-t="cap"',t:'Mes objectifs',m:c.length?CAPS.filter(function(C){return c.indexOf(C.k)>=0}).map(function(C){return C.t}).join(', '):'à choisir',chev:1})+'</div>';
   return h}
@@ -5974,6 +6055,15 @@ document.addEventListener('click',function(ev){
   case 's-share': {var sh=seanceById(id);if(sh&&sh.plan)sharePlan(sesTitle(sh),sh.modalite,sh.plan);else toast('Pas de plan sur cette séance'); break}
   case 'cstart': {var f=FORMATS[CFG.fmt];tStart({phases:buildPlan(),fmt:CFG.fmt,nom:CFG.nom||f.nom,cat:CFG.cat||f.cat,modalite:CFG.modalite,lib:CFG.lib||null}); break}
   case 'cardio-manual': openSheet(cardioForm({modalite:CFG.modalite})); break;
+  case 'log-pick': openSheet(logPick()); break;
+  case 'log-renfo': openSheet(logRenfo()); break;
+  case 'log-rf': logRf(b.dataset.v,id); break;
+  case 'log-rt': openSheet(logRt()); break;
+  case 'log-rtf': openSheet(logRtForm(b.dataset.v)); break;
+  case 'log-rts': logRtSave(b.dataset.v); break;
+  case 'rq-pick': if(ev&&ev.stopPropagation)ev.stopPropagation();openSheet(rqSheet()); break;
+  case 'rq-set': S.prefs.rq=b.dataset.v||'';save();hap('ok');closeSheet();toast(S.prefs.rq==='none'?'Plus de routine quotidienne sur l\'accueil':'Routine quotidienne : '+((rqOpt(rqKey())||[])[1]||''));paint(); break;
+  case 'rq-go': {var qk=b.dataset.v||'wake';if(qk.indexOf('rt:')===0){RTFROM=isRoot(TAB)?TAB:RTFROM;RTV=qk.slice(3);go('rt')}else{THK=qk;THFROM=isRoot(TAB)?TAB:THFROM;go('th')}break}
   case 'plan-log': {var fl=FORMATS[CFG.fmt];if(!fl)break;var pl2=buildPlan();
     openSheet(cardioForm({modalite:CFG.modalite,duree:pl2.reduce(function(a,p){return a+p.s},0),note:CFG.nom||fl.nom,plan:pl2,cat:CFG.cat||fl.cat,est:'durée prévue, ajuste si besoin',lib:CFG.lib||null})); break}
   case 'annx': {var cb=$('#cann');cb.checked=!cb.checked;b.querySelector('.sw').setAttribute('aria-checked',cb.checked);hap('tap'); break}
@@ -6007,6 +6097,7 @@ document.addEventListener('click',function(ev){
   case 'ed-save': {edCollect();
     if(!EDS.sets.length){toast('Aucune série');break}
     EDS.order=EDS.order.filter(function(o){return EDS.sets.some(function(x){return x.exoId===o})});
+    if(EDS.nw){delete EDS.nw;if(EDS.date>today())EDS.date=today();recalcPR(EDS);sesIns(EDS);var nid=EDS.id;EDS=null;save();closeSheet();toast('Séance enregistrée');go('histo');stvAfter(nid);break}
     recalcPR(EDS);
     for(var q=0;q<S.seances.length;q++)if(S.seances[q].id===EDS.id)S.seances[q]=EDS;
     EDS=null;save();closeSheet();toast('Séance modifiée');paint(); break}
