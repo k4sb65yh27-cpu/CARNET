@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-jfL01qvOxUpxr1UkEdfPB2i63XqHactVBw2CVohKFlA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-wH/vRqRUYqWo8KFlAdm7YKP8aZRUEhgls9yWmBTUHog='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark light">
@@ -1115,6 +1115,36 @@ input:focus,select:focus,textarea:focus{box-shadow:inset 0 0 0 1.5px var(--ac),0
 .sw:after{transition:transform var(--m-base) var(--ez-spring)}
 @media (prefers-reduced-motion:reduce){.zbil:active{transform:none}}
 :root:not([data-theme="light"]) .seg button[aria-pressed="true"]{background:color-mix(in srgb,var(--ac) 22%,rgba(255,255,255,.08))}
+/* ================= COULEURS · RÈGLE DU NOMBRE D'OR (v1.27.0) =================
+   Une teinte principale H par palette. main (H, S, 70 %) ; accent (H - 137,5°, 80 %, 95 %) ; light (H, S x 0,388, 81 %) ; dark (H, S, 70 % x 0,382).
+   Catégories tirées des 4 couleurs ; zones d'effort fixes (sens physiologique) ; contrastes ajustés : texte 4,5:1, graphiques 3:1. */
+:root[data-pal="sarcelle"]{--bg:#0A0F0F;--el1:#141C1B;--el2:#1D2625;--el3:#293332;--ac:#8FCFC9;--ac2:#B8E6E2;--acs:color-mix(in srgb,#24B2A7 26%,transparent);--act:#081A18;--acf:#24B2A7;--acft:#081A18;--pr:#F2AA30;--glass:color-mix(in srgb,#0F1414 78%,transparent);--c-mus:#24B2A7;--c-run:#F2AA30;--c-erg:#8FCFC9;--c-hyb:#EBC78D;--c-z2:#66CC80;--rec:#88C2EB;--z2:#66CC80;--seuil:#F5CC45;--work:#FF7357;--g-main:#24B2A7;--g-accent:#F2AA30;--g-light:#8FCFC9;--g-dark:#0E4540}
+:root[data-pal="sarcelle"][data-theme="light"]{--bg:#E6F5F4;--el1:#FFFFFF;--el2:#DDF0EE;--el3:#CCE3E1;--ac:#156B64;--ac2:#0E4540;--acs:color-mix(in srgb,#24B2A7 14%,transparent);--act:#FFFFFF;--acf:#24B2A7;--acft:#081A18;--pr:#9C6A17;--glass:rgba(255,255,255,.82);--c-mus:#1F9C91;--c-run:#BD811C;--c-erg:#5A9691;--c-hyb:#AB884D;--c-z2:#269943;--rec:#2D7BB2;--z2:#269943;--seuil:#B28212;--work:#CC4125;--g-main:#24B2A7;--g-accent:#F2AA30;--g-light:#8FCFC9;--g-dark:#0E4540}
+:root[data-pal="bleu"]{--bg:#0A0B0F;--el1:#14161C;--el2:#1D1F26;--el3:#292B33;--ac:#8F9BCF;--ac2:#B8C1E6;--acs:color-mix(in srgb,#2440B2 26%,transparent);--act:#080B1A;--acf:#2440B2;--acft:#FFFFFF;--pr:#90F230;--glass:color-mix(in srgb,#0F1014 78%,transparent);--c-mus:#3056F0;--c-run:#90F230;--c-erg:#8F9BCF;--c-hyb:#BBEB8D;--c-z2:#66CC80;--rec:#88C2EB;--z2:#66CC80;--seuil:#F5CC45;--work:#FF7357;--g-main:#2440B2;--g-accent:#90F230;--g-light:#8F9BCF;--g-dark:#0E1945}
+:root[data-pal="bleu"][data-theme="light"]{--bg:#E6E9F5;--el1:#FFFFFF;--el2:#DDE0F0;--el3:#CCD1E3;--ac:#15276B;--ac2:#0E1945;--acs:color-mix(in srgb,#2440B2 14%,transparent);--act:#FFFFFF;--acf:#2440B2;--acft:#FFFFFF;--pr:#4B8514;--glass:rgba(255,255,255,.82);--c-mus:#2440B2;--c-run:#5A9E18;--c-erg:#5F6C9E;--c-hyb:#709C46;--c-z2:#269943;--rec:#2D7BB2;--z2:#269943;--seuil:#B28212;--work:#CC4125;--g-main:#2440B2;--g-accent:#90F230;--g-light:#8F9BCF;--g-dark:#0E1945}
+:root[data-pal="orange"]{--bg:#0F0C0A;--el1:#1C1714;--el2:#26201D;--el3:#332C29;--ac:#CFA48F;--ac2:#E6C7B8;--acs:color-mix(in srgb,#B25324 26%,transparent);--act:#1A0E08;--acf:#B25324;--acft:#FFFFFF;--pr:#7973FF;--glass:color-mix(in srgb,#14110F 78%,transparent);--c-mus:#B25324;--c-run:#7973FF;--c-erg:#CFA48F;--c-hyb:#918DEB;--c-z2:#66CC80;--rec:#88C2EB;--z2:#66CC80;--seuil:#F5CC45;--work:#FF7357;--g-main:#B25324;--g-accent:#3930F2;--g-light:#CFA48F;--g-dark:#45200E}
+:root[data-pal="orange"][data-theme="light"]{--bg:#F5EBE6;--el1:#FFFFFF;--el2:#F0E3DD;--el3:#E3D4CC;--ac:#6B3215;--ac2:#45200E;--acs:color-mix(in srgb,#B25324 14%,transparent);--act:#FFFFFF;--acf:#B25324;--acft:#FFFFFF;--pr:#211BB2;--glass:rgba(255,255,255,.82);--c-mus:#B25324;--c-run:#261FCC;--c-erg:#9E745F;--c-hyb:#5450B2;--c-z2:#269943;--rec:#2D7BB2;--z2:#269943;--seuil:#B28212;--work:#CC4125;--g-main:#B25324;--g-accent:#3930F2;--g-light:#CFA48F;--g-dark:#45200E}
+:root[data-pal="violet"]{--bg:#0C0A0F;--el1:#17141C;--el2:#201D26;--el3:#2D2933;--ac:#AB97CF;--ac2:#CBBCE6;--acs:color-mix(in srgb,#6336B2 26%,transparent);--act:#0E081A;--acf:#6336B2;--acft:#FFFFFF;--pr:#30F23F;--glass:color-mix(in srgb,#110F14 78%,transparent);--c-mus:#7D43E0;--c-run:#30F23F;--c-erg:#AB97CF;--c-hyb:#8DEB94;--c-z2:#66CC80;--rec:#88C2EB;--z2:#66CC80;--seuil:#F5CC45;--work:#FF7357;--g-main:#6336B2;--g-accent:#30F23F;--g-light:#AB97CF;--g-dark:#261545}
+:root[data-pal="violet"][data-theme="light"]{--bg:#EBE6F5;--el1:#FFFFFF;--el2:#E4DDF0;--el3:#D5CCE3;--ac:#3C206B;--ac2:#261545;--acs:color-mix(in srgb,#6336B2 14%,transparent);--act:#FFFFFF;--acf:#6336B2;--acft:#FFFFFF;--pr:#14851C;--glass:rgba(255,255,255,.82);--c-mus:#6336B2;--c-run:#19A623;--c-erg:#7B679E;--c-hyb:#469C4C;--c-z2:#269943;--rec:#2D7BB2;--z2:#269943;--seuil:#B28212;--work:#CC4125;--g-main:#6336B2;--g-accent:#30F23F;--g-light:#AB97CF;--g-dark:#261545}
+:root[data-pal="ardoise"]{--bg:#0A0E0F;--el1:#151A1C;--el2:#1E2426;--el3:#2A3033;--ac:#B2C5CF;--ac2:#D1DFE6;--acs:color-mix(in srgb,#749EB2 26%,transparent);--act:#08141A;--acf:#749EB2;--acft:#08141A;--pr:#EAF230;--glass:color-mix(in srgb,#0F1314 78%,transparent);--c-mus:#749EB2;--c-run:#EAF230;--c-erg:#B2C5CF;--c-hyb:#E7EB8D;--c-z2:#66CC80;--rec:#88C2EB;--z2:#66CC80;--seuil:#F5CC45;--work:#FF7357;--g-main:#749EB2;--g-accent:#EAF230;--g-light:#B2C5CF;--g-dark:#2D3D45}
+:root[data-pal="ardoise"][data-theme="light"]{--bg:#E8F1F5;--el1:#FFFFFF;--el2:#DFEAF0;--el3:#CFDCE3;--ac:#465F6B;--ac2:#2D3D45;--acs:color-mix(in srgb,#749EB2 14%,transparent);--act:#FFFFFF;--acf:#749EB2;--acft:#08141A;--pr:#717512;--glass:rgba(255,255,255,.82);--c-mus:#6A90A3;--c-run:#8A8F15;--c-erg:#7B8D96;--c-hyb:#919443;--c-z2:#269943;--rec:#2D7BB2;--z2:#269943;--seuil:#B28212;--work:#CC4125;--g-main:#749EB2;--g-accent:#EAF230;--g-light:#B2C5CF;--g-dark:#2D3D45}
+/* restes de charte codés en dur ramenés aux jetons */
+.lt .dt,.zpill{background:var(--acf);color:var(--acft)}
+:root[data-theme="light"] .lt .dt{background:var(--acf);color:var(--acft)}
+.zhero .zpill,.zhero.ph .zpill{background:#fff;color:var(--g-dark)}
+.zhero.ph button.b.zgo{background:var(--acf);color:var(--acft)}
+.zrw .on{background:var(--acf);color:var(--acft)}
+.nbar .n3,.nleg .n3,.rpbar i.rp-taper,.rpbar i.rp-race,.nleg i.rp-taper{background:var(--pr)}
+.nmac .q1 em{background:var(--pr)}.nmac .q2 em{background:var(--g-light)}
+.badge{background:var(--pr);color:var(--hit,#1A1200)}
+.onb .zpill{background:var(--acf);color:var(--acft)}
+/* texte posé sur la couleur principale : clair ou sombre selon le contraste calculé (--acft) */
+.zbil,.zhero,.zcode,.zch .on,.rpec .seg button[aria-pressed="true"]{color:var(--acft)}
+.zbil .zw,.zhero .zw{color:inherit}
+.zbil .zd i,.zhero .zd i{background:color-mix(in srgb,currentColor 28%,transparent)}
+.zbil .zd i.on,.zhero .zd i.on{background:currentColor}
+.zhero.ph{color:#fff}.zhero.ph .zw{color:#fff}
+
 </style>
 </head>
 <body>
@@ -1176,7 +1206,7 @@ function seedExos(){return SEED.map(function(e){return {id:uid(),nom:e[0],groupe
 var MODAL=['Course extérieur','Course tapis','Echo bike','Rameur','Ski erg','Vélo','Mini elliptique','Salle / plateau','Marche','Escalier','Conditioning KB','Autre'];
 
 function fresh(){return{schema:SCHEMA,exos:seedExos(),seances:[],blocs:[],modeles:[],cur:null,timer:null,
-  prefs:{theme:'auto',pal:'bleu',verre:'auto',rest:120,fcmax:0,w4:0,rpm4:0,vma:0,poids:0,z2goal:180,lock:1,row500:0,ski500:0,age:0,taille:0,mg:0,zpro:1,zet:0,th:thDef()},wod:null,goals:{},prog:null,fig:{},lib:[],rplan:null,halt:hDef(),cotes:cDef(),routines:[]}}
+  prefs:{theme:'auto',pal:'sarcelle',verre:'auto',rest:120,fcmax:0,w4:0,rpm4:0,vma:0,poids:0,z2goal:180,lock:1,row500:0,ski500:0,age:0,taille:0,mg:0,zpro:1,zet:0,th:thDef()},wod:null,goals:{},prog:null,fig:{},lib:[],rplan:null,halt:hDef(),cotes:cDef(),routines:[]}}
 function thDef(){return {cmin:20,cver:'rx',cgoal:0,ltop:10,lver:'rx',hset:3,hpu:12,hlr:10,hpp:25,hrest:4,hsq:100,hver:'rx',wset:4,wsw:25,wpp:15,wrest:60,wkg:16,wver:'rx'}}
 /* v1.17.1 (schéma 17) : aucune donnée importée ou stockée ne peut porter de balisage. Les caractères < > " de toute chaîne
    (sauf images data: validées) deviennent ‹ › ”, à l'import d'un programme ou d'une sauvegarde et à chaque chargement.
@@ -1188,13 +1218,14 @@ function clean(o,dp){dp=dp||0;if(typeof o==='string')return cleanS(o);if(!o||typ
     if(k==='reo'&&typeof v==='string'){try{v=JSON.stringify(clean(JSON.parse(v),dp+1))}catch(e){return}}else v=clean(v,dp+1);
     o[cleanS(k)]=v});
   return o}
-var PALS=[['bleu','Bleu','#2F54EB'],['orange','Orange','#CF4510'],['violet','Violet','#6E3CF5'],['gris','Gris','#4C7886']];
+var PALS=[['sarcelle','Sarcelle','#24B2A7'],['bleu','Bleu','#2440B2'],['orange','Orange','#B25324'],['violet','Violet','#6336B2'],['ardoise','Ardoise','#749EB2']];
 function migrate(s){
   clean(s);
   if(!s.prefs)s.prefs={};
   var dp={theme:'auto',rest:120,fcmax:0,w4:0,rpm4:0,vma:0,poids:0,z2goal:180,lock:1,row500:0,ski500:0,age:0,taille:0,mg:0,zpro:1,zet:0,stv:1,rq:'',verre:'auto'};
   for(var k in dp) if(s.prefs[k]===undefined) s.prefs[k]=dp[k];
-  if(PALS.map(function(x){return x[0]}).indexOf(s.prefs.pal)<0)s.prefs.pal='bleu';
+  if((s.schema||0)>0&&(s.schema||0)<27)s.prefs.pal='sarcelle';
+  if(PALS.map(function(x){return x[0]}).indexOf(s.prefs.pal)<0)s.prefs.pal='sarcelle';
   if(s.prefs.verre!=='auto'&&s.prefs.verre!=='off')s.prefs.verre='auto';
   if(typeof s.prefs.rq!=='string'||!/^(|none|wake|home|cindy|ladder|rt:[A-Za-z0-9_-]{1,40})$/.test(s.prefs.rq))s.prefs.rq='';
   if(!Array.isArray(s.exos)||!s.exos.length)s.exos=seedExos();
@@ -2187,6 +2218,7 @@ var KONB='carnet-onb', KVER='carnet-ver', KNVU='carnet-notes-vu', MAJDE='';
 /* Registre des nouveautés : une entrée par version, la plus récente en tête. [pictogramme, titre, texte] */
 var NEWS=[{v:'1.27.0',l:[
   ['trophy','Nouvelle apparence','Barre d\'onglets, barre du haut, feuilles et commandes en verre translucide avec liseré de lumière ; la pastille de l\'onglet actif glisse d\'un onglet à l\'autre. Cartes et chiffres restent opaques pour la lisibilité.'],
+  ['trophy','Nouvelles couleurs','Palettes recalculées par la règle du nombre d\'or : une teinte principale, son accent à 137,5° sur le cercle chromatique, une teinte claire et une teinte sombre. Sarcelle par défaut ; Bleu, Orange, Violet et Ardoise dans Profil > Affichage.'],
   ['stopwatch','Transparence réduite','Profil > Affichage > Transparence : « Réduite » remplace le verre par des aplats. Les réglages iOS Réduire la transparence et Réduire les animations sont respectés.']]},
   {v:'1.26.0',l:[
   ['stopwatch','Saisir une séance déjà faite','En tête de l\'accueil et dans Progrès > Journal : musculation (séries, reps, charges, séance du programme ou modèle pré-remplis), cardio, routines et entraînements kettlebell, côtes. Date au choix.'],
@@ -5984,7 +6016,7 @@ var NAVS=[['bilan','Aujourd\'hui','M4 10.5 12 4l8 6.5V20h-5.5v-6h-5v6H4z'],
 var MQ=window.matchMedia?window.matchMedia('(prefers-color-scheme: light)'):null;
 function applyTheme(){
   var t=S.prefs.theme==='light'||(S.prefs.theme==='auto'&&MQ&&MQ.matches)?'light':'dark';
-  document.documentElement.setAttribute('data-theme',t);document.documentElement.setAttribute('data-pal',S.prefs.pal||'bleu');document.documentElement.setAttribute('data-verre',S.prefs.verre==='off'?'off':'auto');
+  document.documentElement.setAttribute('data-theme',t);document.documentElement.setAttribute('data-pal',S.prefs.pal||'sarcelle');document.documentElement.setAttribute('data-verre',S.prefs.verre==='off'?'off':'auto');
   var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',t==='light'?'#F1F4F5':'#000000');
 }
 if(MQ&&MQ.addEventListener)MQ.addEventListener('change',function(){if(S.prefs.theme==='auto')applyTheme()});

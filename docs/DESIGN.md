@@ -173,7 +173,22 @@ Décidé par Thomas le 2026-12-10 (lot 2 avant mise en ligne). CSS seul, aucun c
 | Champs | Rayon 12 px, halo de focus de 4 px teinté |
 | Segment actif (sombre) | Teinté par la palette |
 
-## 10. Décisions ouvertes
+## 10. Couleurs : règle du nombre d'or
+
+Source : reel Instagram de niki.aroca, « Golden color ratio » (lu sur images fixes extraites des enregistrements d'écran fournis par Thomas). Remplace les palettes de la v1.24 jugées incohérentes (audit : audit-couleurs.md).
+
+| Couleur | Règle (TSL : teinte, saturation, luminosité HSB) | Sarcelle (défaut) |
+|---|---|---|
+| Main | H, 80 %, 70 % | #24B2A7 |
+| Accent | H - 137,5° (angle d'or), 80 %, 95 % | #F2AA30 |
+| Light | H, 31 % (80 % - 61,8 %), 81 % | #8FCFC9 |
+| Dark | H, 80 %, 70 % x 0,382 | #0E4540 |
+
+Rôles : main = boutons, onglet actif, carte héros ; light = accent de texte et d'icône en sombre ; dark = accent de texte en clair ; accent = records et mises en avant, une seule teinte chaude. Neutres de fond tirés de H à faible saturation, une seule famille par palette. Catégories : musculation main, course accent, ergomètres light, hybride accent désaturé. Zones d'effort fixes pour toutes les palettes (récupération bleu, Z2 vert, seuil jaune, effort rouge orangé), désaturées. Texte posé sur main : clair ou sombre selon le contraste calculé. Contrastes : texte 4,5:1, graphiques 3:1, ajustés automatiquement par luminosité (générateur palcss.py).
+
+Palettes : Sarcelle 175°, Bleu 228°, Orange 20°, Violet 262°, Ardoise 200° (saturation 35 %). Migration du schéma 27 : toutes les installations repassent sur Sarcelle, Gris devient Ardoise.
+
+## 11. Décisions ouvertes
 
 1. Intensité du liseré : valeurs du tableau 3.1 ou valeurs de la source (plus marquées).
 2. Feuilles en verre (proposé) ou en matière opaque (plus sobre, plus lisible).
