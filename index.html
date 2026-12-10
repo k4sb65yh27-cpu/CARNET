@@ -1051,6 +1051,70 @@ body.navmin .nav button[aria-current="true"]{background:color-mix(in srgb,var(--
   button.b:active,.seg button:active,.chips button:active{transform:none}
   .sheet>div,.alert>div,.abar,.cta{animation-duration:120ms}
 }
+
+/* ================= DESIGN v2 · LOT 2 · MATIÈRE =================
+   Cartes avec léger relief, chiffres héros en OSO, tuiles d'icônes en dégradé, listes plus aérées, champs à halo de focus. */
+:root{--mat-hi:color-mix(in srgb,var(--el1),#fff 4%);--num-h:var(--disp)}
+:root[data-theme="light"]{--mat-hi:var(--el1)}
+/* cartes, listes, tuiles */
+.card,.list,.tile{background:linear-gradient(180deg,var(--mat-hi),var(--el1) 140px)}
+:root:not([data-theme="light"]) .tile{box-shadow:inset 0 0 0 .5px rgba(255,255,255,.06)}
+:root[data-theme="light"] .tile{box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(42,55,91,.06)}
+.sheet .list,.sheet .card,.sheet .tile{background:var(--el2)}
+:root[data-theme="light"] .sheet .list,:root[data-theme="light"] .sheet .card,:root[data-theme="light"] .sheet .tile{background:var(--el1)}
+.grid{gap:12px}
+/* carte héros (séance suivante) et plan de course */
+.zbil{border-radius:22px;padding:14px 16px;
+  background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,#fff 22%,var(--acf)),transparent 55%),linear-gradient(160deg,var(--acf),color-mix(in srgb,var(--acf),#000 28%));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(0,0,0,.2),0 12px 30px color-mix(in srgb,var(--acf) 34%,transparent);
+  transition:transform var(--m-base) var(--ez-jelly)}
+.zbil:active{transform:scale(.98);transition:transform 60ms}
+.zbil b{font-size:26px}
+.rph{background:radial-gradient(90% 70% at 100% 0%,color-mix(in srgb,var(--ac) 16%,transparent),transparent 70%),linear-gradient(180deg,var(--mat-hi),var(--el1) 140px)}
+/* chiffres héros */
+.tile .v{font-family:var(--num-h);font-weight:800;font-size:30px;letter-spacing:-.01em}
+.tile .v.lg{font-size:22px;letter-spacing:-.02em}
+.ring .v b{font-size:32px}
+.cinfo .big{font-family:var(--num-h);font-weight:800;font-size:30px;letter-spacing:-.01em}
+.pk3>div{background:color-mix(in srgb,var(--tx) 5%,transparent);box-shadow:inset 0 0 0 .5px var(--sep2)}
+.pk3 b{font-family:var(--num-h);font-weight:800;font-size:26px;letter-spacing:-.01em}
+.li .dr b{font-family:var(--num-h);font-weight:800;font-size:19px;color:var(--tx);letter-spacing:-.01em}
+.tgt .m{font-family:var(--num-h);font-weight:800;font-size:32px;letter-spacing:-.01em}
+.laps .c{font-family:var(--num-h);font-weight:800}
+/* tuiles d'icônes */
+.it{border-radius:13px;background:linear-gradient(180deg,color-mix(in srgb,var(--c,var(--ac)) 26%,transparent),color-mix(in srgb,var(--c,var(--ac)) 11%,transparent));
+  box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 14%,transparent),inset 0 0 0 .5px color-mix(in srgb,var(--c,var(--ac)) 30%,transparent)}
+.it.sm{border-radius:10px}.it.lg{border-radius:18px}.it.xl{border-radius:24px}
+.istrip .it{border-radius:9px}
+/* listes */
+.li{min-height:56px;padding-top:12px;padding-bottom:12px}
+.li .t.sb{font-weight:620}
+.chev{opacity:.4}
+.li:not(.nc):active,:root[data-theme="light"] .li:not(.nc):active{background:color-mix(in srgb,var(--ac) 10%,var(--el1))}
+.sheet .li:not(.nc):active{background:color-mix(in srgb,var(--ac) 12%,var(--el2))}
+/* étiquettes */
+.tag{box-shadow:inset 0 0 0 .5px var(--sep2)}
+.tag.ac{box-shadow:inset 0 0 0 .5px color-mix(in srgb,var(--ac) 40%,transparent)}
+/* semaine et calendrier */
+.wdy i{width:34px;height:34px;transition:transform var(--m-base) var(--ez-jelly)}
+.wdy.on i{background:linear-gradient(180deg,color-mix(in srgb,#fff 18%,var(--ac)),var(--ac));box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 12px color-mix(in srgb,var(--ac) 40%,transparent)}
+.wdy.td:not(.on) i{box-shadow:inset 0 0 0 2px var(--ac),0 0 0 4px color-mix(in srgb,var(--ac) 16%,transparent)}
+.pd.td{box-shadow:inset 0 0 0 .5px color-mix(in srgb,var(--ac) 50%,transparent)}
+/* barres */
+.bar{height:10px;border-radius:6px;box-shadow:inset 0 1px 2px rgba(0,0,0,.25)}
+.bar b{border-radius:6px;background:linear-gradient(90deg,color-mix(in srgb,var(--c-z2),#fff 0%),color-mix(in srgb,var(--c-z2),#fff 22%))}
+.prog{height:6px;border-radius:3px}
+.prog b{border-radius:3px;background:linear-gradient(90deg,var(--acf),var(--ac))}
+.tl{height:10px;border-radius:5px}
+/* champs */
+input,select,textarea{border-radius:12px;transition:box-shadow var(--m-fast)}
+input:focus,select:focus,textarea:focus{box-shadow:inset 0 0 0 1.5px var(--ac),0 0 0 4px color-mix(in srgb,var(--ac) 18%,transparent)}
+.li input:focus{box-shadow:none}
+/* interrupteur */
+.sw{box-shadow:inset 0 1px 2px rgba(0,0,0,.2)}
+.sw:after{transition:transform var(--m-base) var(--ez-spring)}
+@media (prefers-reduced-motion:reduce){.zbil:active{transform:none}}
+:root:not([data-theme="light"]) .seg button[aria-pressed="true"]{background:color-mix(in srgb,var(--ac) 22%,rgba(255,255,255,.08))}
 </style>
 </head>
 <body>

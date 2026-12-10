@@ -156,7 +156,24 @@ Règles :
 - Porte de pré-visuel : captures de 10 écrans (Aujourd'hui, Plan, Explorer, Progrès, Profil, séance en cours, feuille de saisie, chronomètre tapis, alerte, barre repliée) en sombre et clair, palette bleue, plus 2 captures orange et violet. Validation de Thomas avant toute intégration sur main.
 - QA : `node --check` sur le script et sw.js, matrice Playwright 3 langues × 2 thèmes, zéro console.error et pageerror, régression des scripts QA existants.
 
-## 9. Décisions ouvertes
+## 9. Lot 2 : matière
+
+Décidé par Thomas le 2026-12-10 (lot 2 avant mise en ligne). CSS seul, aucun changement de script ni de schéma.
+
+| Élément | Après |
+|---|---|
+| Cartes, listes, tuiles | Léger relief : dégradé vertical de `--el1` éclairci de 4 % vers `--el1` sur 140 px (sombre), ombre double en clair |
+| Carte héros « à suivre » | Dégradé de la palette, reflet radial en haut à droite, liseré, halo coloré, appui gelée |
+| Carte plan de course | Lueur radiale de la palette en haut à droite |
+| Chiffres héros (tuiles, totaux, calendrier, date du journal, cible du chrono) | OSO 800, 26 à 32 px, chiffres tabulaires |
+| Tuiles d'icônes | Dégradé de la couleur de catégorie (26 % vers 11 %), liseré clair, rayons 10 à 24 px |
+| Lignes de liste | 56 px minimum, appui teinté par la palette |
+| Jours de la semaine | 34 px, jour fait en dégradé avec halo, jour courant avec anneau |
+| Barres de progression | 10 px, dégradé, ombre interne |
+| Champs | Rayon 12 px, halo de focus de 4 px teinté |
+| Segment actif (sombre) | Teinté par la palette |
+
+## 10. Décisions ouvertes
 
 1. Intensité du liseré : valeurs du tableau 3.1 ou valeurs de la source (plus marquées).
 2. Feuilles en verre (proposé) ou en matière opaque (plus sobre, plus lisible).
