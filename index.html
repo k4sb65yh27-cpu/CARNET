@@ -2,11 +2,22 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-XDXJXptFGEZK/8A5WAIKo1U7jTlt+tUUcV3yvoHtf8A='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Fo/RiPt+ZdqbfAaqkAzUtCNeLeTdchvFYZIdhS8/99U='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark light">
 <title>Carnet</title>
+<meta name="description" content="Carnet d'entraînement : musculation, poids du corps, course, cardio, haltérophilie et nutrition. Hors ligne, sans compte.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Carnet">
+<meta property="og:title" content="Carnet · journal d'entraînement">
+<meta property="og:description" content="Musculation, poids du corps, course, cardio, haltérophilie et nutrition. Hors ligne, sans compte.">
+<meta property="og:url" content="https://k4sb65yh27-cpu.github.io/CARNET/">
+<meta property="og:image" content="https://k4sb65yh27-cpu.github.io/CARNET/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Écran d'accueil de Carnet">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1.16.1">
 <link rel="icon" type="image/png" href="icon-192.png?v=1.16.1">
@@ -1152,6 +1163,58 @@ input:focus,select:focus,textarea:focus{box-shadow:inset 0 0 0 1.5px var(--ac),0
 .zbil .zd i.on,.zhero .zd i.on{background:currentColor}
 .zhero.ph{color:#fff}.zhero.ph .zw{color:#fff}
 
+
+/* ================= POLISH v1.30.0 (17 points de finition, skill /polish) ================= */
+/* 4. nuances de la teinte de la palette : neutres et voiles teintés */
+:root{--scrim:color-mix(in srgb,color-mix(in srgb,var(--acf) 14%,#000) 42%,transparent)}
+:root[data-theme="light"] .seg{background:color-mix(in srgb,var(--acf) 9%,rgba(118,118,128,.1))}
+.sw{background:color-mix(in srgb,var(--acf) 14%,rgba(120,120,128,.28))}
+.lgch button{border-color:color-mix(in srgb,var(--acf) 12%,var(--sep2))}
+.sheet,.alert,.kp{background:var(--scrim)}
+.zban::before{background:linear-gradient(0deg,color-mix(in srgb,#000 88%,transparent) 0.0%,color-mix(in srgb,#000 64.94%,transparent) 13.3%,color-mix(in srgb,#000 47.61%,transparent) 23.8%,color-mix(in srgb,#000 33.62%,transparent) 32.9%,color-mix(in srgb,#000 24.46%,transparent) 39.5%,color-mix(in srgb,#000 17.07%,transparent) 45.5%,color-mix(in srgb,#000 11.09%,transparent) 51.1%,color-mix(in srgb,#000 6.6%,transparent) 56.1%,color-mix(in srgb,#000 3.7%,transparent) 60.3%,color-mix(in srgb,#000 1.85%,transparent) 63.7%,color-mix(in srgb,#000 0.7%,transparent) 66.6%,color-mix(in srgb,#000 0.18%,transparent) 68.7%,transparent 70.0%)}
+/* 5. libellés de boutons sur une ligne */
+button.b,.seg button,.chips button,.pgt button,.nsub button,.lgch button,.alert .ak button,.palseg button,.kpc button,.hss button{white-space:nowrap}
+/* le bouton principal d'une rangée garde son libellé entier (overflow:hidden du reflet annule la largeur minimale) */
+.btns>button.b.pri{min-width:max-content}
+/* libellés dynamiques (noms de programmes) : un segment rétrécit avec points de suspension au lieu de déborder */
+.seg button{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.btns{flex-wrap:wrap}
+/* 12. sélecteur de couleur : passe sur deux rangées au lieu de déborder à 320 px */
+.seg.palseg{flex-wrap:wrap;border-radius:var(--r3)}.seg.palseg button{flex:1 0 auto}
+/* 6. dégradés adoucis */
+body::before{background:radial-gradient(110% 55% at 0% -5%,color-mix(in srgb,var(--acf) 26%,transparent) 0.0%,color-mix(in srgb,var(--acf) 19.19%,transparent) 11.8%,color-mix(in srgb,var(--acf) 14.07%,transparent) 21.1%,color-mix(in srgb,var(--acf) 9.93%,transparent) 29.1%,color-mix(in srgb,var(--acf) 7.23%,transparent) 35.0%,color-mix(in srgb,var(--acf) 5.04%,transparent) 40.3%,color-mix(in srgb,var(--acf) 3.28%,transparent) 45.3%,color-mix(in srgb,var(--acf) 1.95%,transparent) 49.7%,color-mix(in srgb,var(--acf) 1.09%,transparent) 53.4%,color-mix(in srgb,var(--acf) 0.55%,transparent) 56.4%,color-mix(in srgb,var(--acf) 0.21%,transparent) 59.0%,color-mix(in srgb,var(--acf) 0.05%,transparent) 60.9%,transparent 62.0%),radial-gradient(80% 45% at 105% 105%,color-mix(in srgb,var(--acf) 16%,transparent) 0.0%,color-mix(in srgb,var(--acf) 11.81%,transparent) 12.3%,color-mix(in srgb,var(--acf) 8.66%,transparent) 22.1%,color-mix(in srgb,var(--acf) 6.11%,transparent) 30.6%,color-mix(in srgb,var(--acf) 4.45%,transparent) 36.7%,color-mix(in srgb,var(--acf) 3.1%,transparent) 42.2%,color-mix(in srgb,var(--acf) 2.02%,transparent) 47.5%,color-mix(in srgb,var(--acf) 1.2%,transparent) 52.1%,color-mix(in srgb,var(--acf) 0.67%,transparent) 56.0%,color-mix(in srgb,var(--acf) 0.34%,transparent) 59.1%,color-mix(in srgb,var(--acf) 0.13%,transparent) 61.9%,color-mix(in srgb,var(--acf) 0.03%,transparent) 63.8%,transparent 65.0%)}
+:root[data-theme="light"] body::before{background:radial-gradient(110% 55% at 0% -5%,color-mix(in srgb,var(--acf) 14%,transparent) 0.0%,color-mix(in srgb,var(--acf) 10.33%,transparent) 11.8%,color-mix(in srgb,var(--acf) 7.57%,transparent) 21.1%,color-mix(in srgb,var(--acf) 5.35%,transparent) 29.1%,color-mix(in srgb,var(--acf) 3.89%,transparent) 35.0%,color-mix(in srgb,var(--acf) 2.72%,transparent) 40.3%,color-mix(in srgb,var(--acf) 1.76%,transparent) 45.3%,color-mix(in srgb,var(--acf) 1.05%,transparent) 49.7%,color-mix(in srgb,var(--acf) 0.59%,transparent) 53.4%,color-mix(in srgb,var(--acf) 0.29%,transparent) 56.4%,color-mix(in srgb,var(--acf) 0.11%,transparent) 59.0%,color-mix(in srgb,var(--acf) 0.03%,transparent) 60.9%,transparent 62.0%),radial-gradient(80% 45% at 105% 105%,color-mix(in srgb,var(--acf) 9%,transparent) 0.0%,color-mix(in srgb,var(--acf) 6.64%,transparent) 12.3%,color-mix(in srgb,var(--acf) 4.87%,transparent) 22.1%,color-mix(in srgb,var(--acf) 3.44%,transparent) 30.6%,color-mix(in srgb,var(--acf) 2.5%,transparent) 36.7%,color-mix(in srgb,var(--acf) 1.75%,transparent) 42.2%,color-mix(in srgb,var(--acf) 1.13%,transparent) 47.5%,color-mix(in srgb,var(--acf) 0.67%,transparent) 52.1%,color-mix(in srgb,var(--acf) 0.38%,transparent) 56.0%,color-mix(in srgb,var(--acf) 0.19%,transparent) 59.1%,color-mix(in srgb,var(--acf) 0.07%,transparent) 61.9%,color-mix(in srgb,var(--acf) 0.02%,transparent) 63.8%,transparent 65.0%)}
+.card,.list,.tile{background:linear-gradient(180deg,var(--mat-hi),color-mix(in srgb,var(--mat-hi) 62%,var(--el1)) 40px,color-mix(in srgb,var(--mat-hi) 30%,var(--el1)) 80px,color-mix(in srgb,var(--mat-hi) 10%,var(--el1)) 115px,var(--el1) 150px)}
+.rph{background:radial-gradient(90% 70% at 100% 0%,color-mix(in srgb,var(--ac) 16%,transparent) 0.0%,color-mix(in srgb,var(--ac) 11.81%,transparent) 13.3%,color-mix(in srgb,var(--ac) 8.66%,transparent) 23.8%,color-mix(in srgb,var(--ac) 6.11%,transparent) 32.9%,color-mix(in srgb,var(--ac) 4.45%,transparent) 39.5%,color-mix(in srgb,var(--ac) 3.1%,transparent) 45.5%,color-mix(in srgb,var(--ac) 2.02%,transparent) 51.1%,color-mix(in srgb,var(--ac) 1.2%,transparent) 56.1%,color-mix(in srgb,var(--ac) 0.67%,transparent) 60.3%,color-mix(in srgb,var(--ac) 0.34%,transparent) 63.7%,color-mix(in srgb,var(--ac) 0.13%,transparent) 66.6%,color-mix(in srgb,var(--ac) 0.03%,transparent) 68.7%,transparent 70.0%),linear-gradient(180deg,var(--mat-hi),color-mix(in srgb,var(--mat-hi) 62%,var(--el1)) 40px,color-mix(in srgb,var(--mat-hi) 30%,var(--el1)) 80px,color-mix(in srgb,var(--mat-hi) 10%,var(--el1)) 115px,var(--el1) 150px)}
+.cta{background:linear-gradient(to top,var(--bg) calc(100% - 34px),color-mix(in srgb,var(--bg) 74%,transparent) calc(100% - 25px),color-mix(in srgb,var(--bg) 38%,transparent) calc(100% - 15px),color-mix(in srgb,var(--bg) 13%,transparent) calc(100% - 7px),transparent)}
+/* 7. zéros barrés pour tout texte en chasse fixe */
+code,kbd,samp,pre,.mono{font-family:var(--mono);font-feature-settings:"zero" 1,"tnum" 1}
+/* 8. fondu d'un seul tenant : le voile fond, la boîte ne fait que grandir */
+@keyframes apopg{from{transform:scale(1.15)}to{transform:none}}
+.alert>div{animation-name:apopg}
+/* 1 et 8. barre de titre : sur écran étroit, le sous-titre de droite chevauchait le titre centré pendant et après le fondu */
+.top .sub{max-width:calc(50% - 72px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 9. états sélectionnés plus nets */
+.cgrid .on{background:color-mix(in srgb,var(--c-run) 28%,var(--el1))}
+.pmb.on{background:color-mix(in srgb,var(--c-hyb) 26%,var(--el1))}
+/* 11. anneau de focus sur tout élément actionnable */
+[data-act]:not(button):focus-visible,[role="button"]:not(button):focus-visible{outline:2.5px solid var(--ac);outline-offset:-2.5px}
+/* 13. pas de texte petit et fin : 12 px minimum, graisse 500 au moins sous 14 px */
+.nav button{font-size:12px}
+.zrw span.hp small{font-size:12px}.hin small{font-size:12px;font-weight:550}
+.zth span,.cgrid small,.pil .nx,.rnew{font-size:12px}
+.pk3 small,.pdw,.heatm{font-size:12px;font-weight:550}.wtap .l .tag{font-size:12px}
+.chart .ax,.chart .goalt{font-size:12px;font-weight:550}
+/* 14. retard en toutes lettres */
+.glog .glbh{color:var(--red);font-weight:650;margin-left:4px}
+/* 15. hauteurs plein écran en svh (le correctif 100lvh de html/body reste : barre du bas iOS 26, v1.24.2) */
+.wtap.hf{min-height:46svh}
+/* 16. ombres teintées par la couleur qui les porte */
+.cta .b:not(.pri){box-shadow:0 6px 20px color-mix(in srgb,var(--acf) 16%,transparent)}
+button.b.pri{box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 color-mix(in srgb,var(--acf) 30%,transparent),0 6px 18px color-mix(in srgb,var(--acf) 30%,transparent)}
+.cta .b.dgr{box-shadow:0 6px 20px color-mix(in srgb,var(--red) 18%,transparent)}
+/* 17. guillemets en retrait (Safari ; sans effet ailleurs) */
+blockquote,.quote{hanging-punctuation:first}
 </style>
 </head>
 <body>
@@ -1179,7 +1242,7 @@ function hlong(s){s=Math.round(s/60);var h=Math.floor(s/60),m=s%60;
 function nfmt(v){return (Math.round(v*10)/10).toString().replace('.',',')}
 
 /* ================= STATE ================= */
-var KEY='carnet-v1', SCHEMA=29, VERSION='1.29.1';
+var KEY='carnet-v1', SCHEMA=29, VERSION='1.30.0';
 /* ================= HALTÉROPHILIE (schéma 18) =================
    RM1 par mouvement (S.halt.rm[k]={v,d}), matériel (barre, colliers, disques cochés), constructeur de séance par blocs en % du RM1,
    programmes « methode:'pct' » (chaque exercice : hm = RM de référence, pct[] par série), partage en % par fichier ou lien (#p=).
@@ -2255,7 +2318,9 @@ function stvAfter(id){if(!S.prefs.stv)return;var s=seanceById(id);if(!s)return;
 /* ================= ONBOARDING ================= */
 var KONB='carnet-onb', KVER='carnet-ver', KNVU='carnet-notes-vu', MAJDE='';
 /* Registre des nouveautés : une entrée par version, la plus récente en tête. [pictogramme, titre, texte] */
-var NEWS=[{v:'1.29.0',l:[
+var NEWS=[{v:'1.30.0',l:[
+  ['spark','Finition de l\'interface','Petits textes agrandis, libellés de boutons sur une ligne, dégradés adoucis, ombres teintées par la couleur, états sélectionnés plus nets, retards signalés en toutes lettres et lignes de liste accessibles au clavier.']]},
+  {v:'1.29.0',l:[
   ['kb','Complexes kettlebell dans le volume','Le tonnage des complexes, AMRAP, EMOM et routines chargés (reps × charge, poids du corps exclu) entre dans le volume de la semaine, affiché à part de la musculation. Une séance de complexe allume aussi le pilier Musculation, avec la mention « +N KB » sous le nombre de séances de musculation.'],
   ['stopwatch','Zone 2 filtrée par l\'intensité','Une séance sous le plancher de FC (60 % de la FC max par défaut), à RPE 2 ou moins, ou sur un appareil léger comme le mini elliptique compte en activité légère, hors objectif Zone 2. Réglages dans Profil, forçage dans le détail de chaque séance.']]},
   {v:'1.28.0',l:[
@@ -3019,7 +3084,7 @@ function tile(k,v,u,s,c){var lg=String(v).replace(/<[^>]+>/g,'').length>7;return
 function it(k,c,sz){return '<span class="it'+(sz?' '+sz:'')+' '+(c||'c-ac')+'">'+ico(k)+'</span>'}
 function itA(k,c,sz){return '<span class="it'+(sz?' '+sz:'')+' '+(c||'c-ac')+'">'+icoA(k)+'</span>'}
 function li(o){
-  return '<div class="li'+(o.ic?' hasic':'')+(o.icsm?' smic':'')+(o.cls?' '+o.cls:'')+(o.act?'':' nc')+'"'+(o.act?' data-act="'+esc(o.act)+'"':'')+(o.id?' data-id="'+esc(o.id)+'"':'')+(o.extra||'')+'>'+
+  return '<div class="li'+(o.ic?' hasic':'')+(o.icsm?' smic':'')+(o.cls?' '+o.cls:'')+(o.act?'':' nc')+'"'+(o.act?' data-act="'+esc(o.act)+'" tabindex="0"'+(/<(button|input|select|textarea|a)\b/.test(String(o.t)+(o.m||'')+(o.after||'')+(o.r||''))?'':' role="button"'):'')+(o.id?' data-id="'+esc(o.id)+'"':'')+(o.extra||'')+'>'+
     (o.ic||'')+'<span class="grow"><div class="t'+(o.sb?' sb':'')+(o.ell?' ell':'')+'">'+o.t+'</div>'+(o.m?'<div class="m">'+o.m+'</div>':'')+(o.after||'')+'</span>'+
     (o.r!==undefined?'<span class="r">'+o.r+'</span>':'')+(o.chev?CH:'')+'</div>';
 }
@@ -4635,7 +4700,7 @@ function vObj(){
       '<div class="prog" style="margin:4px 0 12px"><b style="width:'+pct+'%"></b></div>'+
       '<div class="gk3"><div>Départ<b>'+gFmt(k,g.start)+'</b><small>'+dMed(g.from)+'</small></div><div>Objectif<b class="acc">'+gFmt(k,g.target)+'</b><small>'+dMed(g.end)+'</small></div>'+
       '<div>Ajustement<b>'+((+g.adj||0)===0?'0':((+g.adj>0?'+':'−')+(k==='vma'?nfmt(Math.abs(g.adj)):Math.round(Math.abs(g.adj)))))+'</b><small>'+(k==='vma'?'km/h':k==='w4'?'W':'s')+'</small></div></div>';
-    if(g.log&&g.log.length)h+='<div class="glog">'+g.log.slice(-6).map(function(x){return '<i class="'+x.r+'" title="'+x.d+'"></i>'}).join('')+'<span class="s12 dim">'+g.log.length+' séance'+(g.log.length>1?'s':'')+' évaluée'+(g.log.length>1?'s':'')+'</span></div>';
+    if(g.log&&g.log.length)h+='<div class="glog">'+g.log.slice(-6).map(function(x){return '<i class="'+x.r+'" title="'+x.d+'"></i>'}).join('')+'<span class="s12 dim">'+g.log.length+' séance'+(g.log.length>1?'s':'')+' évaluée'+(g.log.length>1?'s':'')+'</span>'+(function(){var nb=g.log.slice(-6).filter(function(x){return x.r==='behind'}).length;return nb?'<span class="s12 glbh">'+nb+' des '+Math.min(6,g.log.length)+' dernières en retard</span>':''})()+'</div>';
     if(rv)h+='<div class="capq" style="margin:12px 0 0"><span class="grow">'+rv.m+'</span>'+(rv.v?'<button class="b xs tint" data-act="grev" data-k="'+k+'" data-v="'+rv.v+'">Appliquer</button>':'')+'</div>';
     h+='<div class="list" style="margin:12px 0 0"><div class="li nc"><span class="grow"><div class="t">Modifier l\'objectif</div><div class="m">'+(k==='ski500'||k==='row500'?'format 1,58 pour 1:58':'')+'</div></span>'+
       '<input type="number" inputmode="none" readonly data-kp="1" data-kd="1" id="gt_'+k+'" value="'+(k==='ski500'||k==='row500'?Math.floor(g.target/60)+'.'+pad(Math.round(g.target%60)):g.target)+'"><span class="u">'+G.u+'</span></div></div>'+
@@ -6108,7 +6173,7 @@ function paint(){
   $('#tsub').textContent=PG.back?'':(PG.sub||'');
   var navT=navOf(TAB);
   $('#nav').innerHTML=NAVS.map(function(n){return '<button data-act="tab" data-t="'+n[0]+'" aria-current="'+(navT===n[0])+'" aria-label="'+n[1]+'"><svg viewBox="0 0 24 24"><path d="'+n[2]+'"/></svg><span class="lb">'+n[1]+'</span>'+
-    (n[0]==='bilan'&&S.cur&&TAB!=='renfo'?'<span class="dotlive"></span>':'')+'</button>'}).join('');
+    (n[0]==='bilan'&&S.cur&&TAB!=='renfo'?'<span class="dotlive" role="img" aria-label="séance en cours"></span>':'')+'</button>'}).join('');
   navPos();
   if(TAB==='th'){
     var c0=document.createElement('div');c0.className='cta';c0.id='cta';
@@ -6144,6 +6209,9 @@ window.addEventListener('scroll',function(){var y=window.scrollY,d=y-_sy;documen
 function sheetRefresh(html){var sh=$('#sheet');if(!sh)return;var p=sh.firstChild,y=p.scrollTop;p.innerHTML='<div class="grab"></div>'+html;p.scrollTop=y}
 
 /* ================= ÉVÉNEMENTS ================= */
+/* clavier : Entrée ou Espace active un élément [data-act] qui n'est pas un bouton natif */
+document.addEventListener('keydown',function(ev){if(ev.key!=='Enter'&&ev.key!==' '||ev.repeat||ev.ctrlKey||ev.metaKey||ev.altKey)return;var t=ev.target;
+  if(!t||!t.matches||!t.matches('[data-act]')||/^(BUTTON|INPUT|SELECT|TEXTAREA|A)$/.test(t.tagName))return;ev.preventDefault();t.click()});
 document.addEventListener('click',function(ev){
   var kpi=ev.target.closest('input[data-kp]');if(kpi){ev.preventDefault();openKp(kpi);return}
   var b=ev.target.closest('[data-act]');if(!b||b.disabled)return;
