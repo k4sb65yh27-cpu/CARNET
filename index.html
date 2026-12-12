@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-BgBQxqKDx1CHs2b70xK2ccA/fmNeCvHnKWUJV0ski0g='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-9tKwK5W2zS+fWhmvQ6QqW9A3s+zvsn/el20QXnzBYA0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark light">
@@ -782,6 +782,10 @@ body.ab .toast,body.cta-on .toast{bottom:calc(var(--tb) + var(--sb) + 96px)}
 .rpec .seg button[aria-pressed="true"]{background:var(--acf);color:#fff}
 .rpec .seg button{font-family:var(--disp);font-weight:800;font-size:16px;min-height:44px}
 .rpem{font-size:13px;color:var(--tx2);margin-top:8px;min-height:18px}
+.legl{display:flex;align-items:center;gap:6px;margin-top:8px}.legl i{width:8px;height:8px;border-radius:50%;background:var(--tx3);flex:none}
+.pil.mix{outline:1.5px dashed color-mix(in srgb,var(--c-hyb) 70%,transparent);outline-offset:-1.5px}
+.lgch{display:flex;flex-wrap:wrap;gap:6px}.lgch button{font:inherit;font-size:13px;font-weight:600;min-height:34px;padding:0 12px;border-radius:12px;border:1px solid var(--line,rgba(127,127,127,.25));background:var(--el2);color:var(--tx2);cursor:pointer}
+.lgch button[aria-pressed="true"]{background:color-mix(in srgb,var(--ac) 22%,var(--el2));color:var(--tx);border-color:var(--ac)}
 .rpec.rir .seg{grid-template-columns:repeat(6,1fr)}
 .rpeh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.rpeh .lbl{margin:0}
 .rpec .seg.esc{display:inline-grid;grid-template-columns:repeat(2,auto);width:auto}.rpec .seg.esc button{font-family:var(--sans);font-weight:650;font-size:13px;min-height:30px;padding:0 12px}
@@ -1175,7 +1179,7 @@ function hlong(s){s=Math.round(s/60);var h=Math.floor(s/60),m=s%60;
 function nfmt(v){return (Math.round(v*10)/10).toString().replace('.',',')}
 
 /* ================= STATE ================= */
-var KEY='carnet-v1', SCHEMA=28, VERSION='1.28.0';
+var KEY='carnet-v1', SCHEMA=29, VERSION='1.29.0';
 /* ================= HALTÉROPHILIE (schéma 18) =================
    RM1 par mouvement (S.halt.rm[k]={v,d}), matériel (barre, colliers, disques cochés), constructeur de séance par blocs en % du RM1,
    programmes « methode:'pct' » (chaque exercice : hm = RM de référence, pct[] par série), partage en % par fichier ou lien (#p=).
@@ -1225,12 +1229,15 @@ var PALS=[['sarcelle','Sarcelle','#24B2A7'],['bleu','Bleu','#2440B2'],['orange',
 function migrate(s){
   clean(s);
   if(!s.prefs)s.prefs={};
-  var dp={theme:'auto',rest:120,fcmax:0,w4:0,rpm4:0,vma:0,poids:0,z2goal:180,lock:1,row500:0,ski500:0,age:0,taille:0,mg:0,zpro:1,zet:0,stv:1,rq:'',verre:'auto',eff:'rpe'};
+  var dp={theme:'auto',rest:120,fcmax:0,w4:0,rpm4:0,vma:0,poids:0,z2goal:180,lock:1,row500:0,ski500:0,age:0,taille:0,mg:0,zpro:1,zet:0,stv:1,rq:'',verre:'auto',eff:'rpe',z2pl:60,leger:['Mini elliptique']};
   for(var k in dp) if(s.prefs[k]===undefined) s.prefs[k]=dp[k];
   if((s.schema||0)>0&&(s.schema||0)<27)s.prefs.pal='sarcelle';
   if(PALS.map(function(x){return x[0]}).indexOf(s.prefs.pal)<0)s.prefs.pal='sarcelle';
   if(s.prefs.verre!=='auto'&&s.prefs.verre!=='off')s.prefs.verre='auto';
   if(s.prefs.eff!=='rpe'&&s.prefs.eff!=='rir')s.prefs.eff='rpe';
+  s.prefs.z2pl=Math.round(+s.prefs.z2pl)||60;if(s.prefs.z2pl<40||s.prefs.z2pl>80)s.prefs.z2pl=60;
+  if(!Array.isArray(s.prefs.leger))s.prefs.leger=['Mini elliptique'];s.prefs.leger=s.prefs.leger.filter(function(m,i,a){return MODAL.indexOf(m)>=0&&a.indexOf(m)===i});
+  if(Array.isArray(s.seances))s.seances.forEach(function(x){if(x&&x.z2f!==undefined&&x.z2f!==1&&x.z2f!==-1)delete x.z2f});
   if(typeof s.prefs.rq!=='string'||!/^(|none|wake|home|cindy|ladder|rt:[A-Za-z0-9_-]{1,40})$/.test(s.prefs.rq))s.prefs.rq='';
   if(!Array.isArray(s.exos)||!s.exos.length)s.exos=seedExos();
   var old=s.schema||0;
@@ -1992,15 +1999,43 @@ function catOf(s){
   if(s.cat)return s.cat;
   return catDefault(s.modalite);
 }
+/* v1.29.0. Zone 2 : minutes classées par l'intensité réelle. FC moyenne sous le plancher (z2pl % de la FC max du profil) -> activité légère ;
+   sans FC, RPE <= 2 -> légère ; sans FC ni RPE, appareil marqué léger -> légère. Repère ACSM (2018) : < 57 % FCmax = très léger.
+   Forçage par séance : z2f 1 = Zone 2, -1 = légère. Échauffements, retours au calme et musculation : inchangés. Calcul à l'affichage, rien n'est réécrit. */
+function z2Why(s){var p=S.prefs;
+  if(s.type!=='cardio'||s.ann||!(+s.z2>0))return '';
+  if(s.z2f===1)return 'force';if(s.z2f===-1)return 'forceleg';
+  var fc=+s.fc||0,fm=+p.fcmax||0,pl=+p.z2pl||60;
+  if(fc&&fm)return fc<fm*pl/100?'fc':'';
+  if(s.rpe&&+s.rpe<=2)return 'rpe';
+  if(!fc&&!s.rpe&&(p.leger||[]).indexOf(s.modalite)>=0)return 'app';
+  return ''}
+function z2Leg(s){var y=z2Why(s);return y==='fc'||y==='rpe'||y==='app'||y==='forceleg'}
+function z2WhyTx(s){var y=z2Why(s),p=S.prefs,pl=+p.z2pl||60;
+  return y==='fc'?'Classée activité légère : FC moyenne sous '+pl+' % de ta FC max ('+Math.round((+p.fcmax||0)*pl/100)+' bpm).':
+    y==='rpe'?'Classée activité légère : RPE 2 ou moins, sans FC saisie.':y==='app'?'Classée activité légère : appareil marqué léger dans Profil, sans FC ni RPE.':
+    y==='forceleg'?'Forcée en activité légère.':y==='force'?'Forcée en Zone 2.':'Comptée en Zone 2.'}
+/* Tonnage kettlebell (et charge libre) des complexes, AMRAP, EMOM et routines : reps x charge des mouvements chargés.
+   Poids du corps exclu (pompes, gainage, burpees, tractions, fentes, sauts). Hulsey et al. 2012, Lake et Lauder 2012 : stimulus de force réel. */
+var KBBW=/push.?up|pompe|plank|planche|gainage|burpee|pull.?up|traction|dips?\b|sit.?up|crunch|relev|jump|saut|lunge|fente|mountain|squat jump|air ?squat/i,KBBWI=['pushup','plank','burpee','pullup','dip','situp','crunch','legraise','lunge','airsquat','jump'];
+function kbTon(s){var w=s&&s.wod;if(!w)return 0;
+  if(w.k==='wake'){var c=String(w.cfg||'').split('-').map(Number),tot=c[0]*(c[1]+c[2]);if(!(c[3]>0)||!(tot>0))return 0;
+    var f=Math.min(1,(+w.reps||0)/tot);return Math.round(c[0]*c[1]*f)*c[3]}
+  if(w.k!=='rt'||!(+w.kg>0)||!Array.isArray(w.mv))return 0;
+  var r=(S.routines||[]).filter(function(x){return x.id===w.rid})[0],ic={};
+  if(r&&Array.isArray(r.items))r.items.forEach(function(x){if(x&&x.n)ic[x.n]=x.ic||''});
+  return Math.round(w.mv.reduce(function(a,m){if(!Array.isArray(m)||m[2]!=='r')return a;var n=String(m[0]||'');
+    if(KBBWI.indexOf(ic[n])>=0||KBBW.test(n))return a;return a+(+m[1]||0)*(+w.kg)},0))}
 function weekOf(dateISO){
   var m=monday(dateISO||today()), d=new Date(m); d.setDate(d.getDate()+6);
   var fin=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
   var ss=S.seances.filter(function(s){return s.date>=m&&s.date<=fin});
   var main=ss.filter(function(s){return !s.ann});
-  var z2=ss.reduce(function(a,s){return a+(+s.z2||0)},0);
+  var z2=ss.reduce(function(a,s){return a+(z2Leg(s)?0:(+s.z2||0))},0),leg=ss.reduce(function(a,s){return a+(z2Leg(s)?(+s.z2||0):0)},0);
+  var kb=ss.reduce(function(a,s){return a+kbTon(s)},0);
   var vol=ss.filter(function(s){return s.type==='renfo'}).reduce(function(a,s){return a+volume(s)},0);
   var dur=ss.reduce(function(a,s){return a+(+s.duree||0)},0);
-  return {debut:m,fin:fin,seances:ss,main:main,ann:ss.length-main.length,z2:z2,vol:vol,duree:dur};
+  return {debut:m,fin:fin,seances:ss,main:main,ann:ss.length-main.length,z2:z2,leg:leg,vol:vol,kb:kb,duree:dur};
 }
 
 
@@ -2220,7 +2255,10 @@ function stvAfter(id){if(!S.prefs.stv)return;var s=seanceById(id);if(!s)return;
 /* ================= ONBOARDING ================= */
 var KONB='carnet-onb', KVER='carnet-ver', KNVU='carnet-notes-vu', MAJDE='';
 /* Registre des nouveautés : une entrée par version, la plus récente en tête. [pictogramme, titre, texte] */
-var NEWS=[{v:'1.28.0',l:[
+var NEWS=[{v:'1.29.0',l:[
+  ['kb','Complexes kettlebell dans le volume','Le tonnage des complexes, AMRAP, EMOM et routines chargés (reps × charge, poids du corps exclu) entre dans le volume de la semaine, affiché à part de la musculation. Une séance de complexe coche aussi le pilier Musculation.'],
+  ['stopwatch','Zone 2 filtrée par l\'intensité','Une séance sous le plancher de FC (60 % de la FC max par défaut), à RPE 2 ou moins, ou sur un appareil léger comme le mini elliptique compte en activité légère, hors objectif Zone 2. Réglages dans Profil, forçage dans le détail de chaque séance.']]},
+  {v:'1.28.0',l:[
   ['trophy','RIR en musculation','En fin de séance de musculation, note l\'effort en reps en réserve (RIR, de 0 = échec à 5+) au lieu du RPE : bascule RPE / RIR sur la carte, ou Profil > Réglages > Entraînement. Correspondance RPE ≈ 10 − RIR ; le cardio reste en RPE.']]},
   {v:'1.27.0',l:[
   ['trophy','Nouvelle apparence','Barre d\'onglets, barre du haut, feuilles et commandes en verre translucide avec liseré de lumière ; la pastille de l\'onglet actif glisse d\'un onglet à l\'autre. Cartes et chiffres restent opaques pour la lisibilité.'],
@@ -2992,10 +3030,11 @@ function sesRow(s){
 }
 
 /* ---------- BILAN ---------- */
+function tonTx(v){return v>=10000?nfmt(v/1000)+' t':fmtN(v)+' kg'}
 function vBilan(){
   var ref=addDays(today(),7*WOFF),w=weekOf(ref),p=S.prefs;
   var pil=['Course','Musculation','Ergomètres','Hybride'];
-  var cnt={};w.main.forEach(function(s){var c=catOf(s);cnt[c]=(cnt[c]||0)+1});
+  var cnt={},mix=0;w.main.forEach(function(s){var c=catOf(s);cnt[c]=(cnt[c]||0)+1;if(c!=='Musculation'&&kbTon(s)>0){cnt.Musculation=(cnt.Musculation||0)+1;mix++}});
   var done=pil.filter(function(c){return cnt[c]}).length,pct=done/pil.length;
   var lab=WOFF===0?'Cette semaine':WOFF===-1?'Semaine dernière':'Semaine du '+dMed(w.debut);
   PG={t:'Accueil',sub:cap(dLong(today()))};
@@ -3008,11 +3047,12 @@ function vBilan(){
     '<span class="s13 muted" style="font-family:var(--sans);font-weight:520;letter-spacing:-.01em"> séance'+(w.main.length>1?'s':'')+'</span></div>'+
     '<div class="s12 dim" style="margin-top:4px">'+(w.ann?w.ann+' échauffement'+(w.ann>1?'s':'')+' ou retour'+(w.ann>1?'s':'')+' au calme':(!w.main.length&&WOFF===0&&lastAny()?'dernière séance '+dRel(lastAny().date):'aucune séance annexe'))+'</div>'+
     '<div class="row" style="margin-top:12px;gap:8px"><span class="s12 muted grow">Zone 2</span><span class="num s12">'+w.z2+' / '+p.z2goal+' min</span></div>'+
-    '<div class="bar" style="margin-top:6px"><b style="width:'+Math.round(pz*100)+'%"></b></div></div></div>'+
-    '<div class="pillars">'+pil.map(function(c){return '<div class="pil'+(cnt[c]?' on':'')+'">'+it(CATICO[c],catCls(c))+c+'<span class="n">'+(cnt[c]||0)+'</span></div>'}).join('')+'</div></div>';
+    '<div class="bar" style="margin-top:6px"><b style="width:'+Math.round(pz*100)+'%"></b></div>'+
+    (w.leg?'<div class="s12 dim legl"><i></i>Activité légère '+w.leg+' min · hors Zone 2</div>':'')+'</div></div>'+
+    '<div class="pillars">'+pil.map(function(c){return '<div class="pil'+(cnt[c]?' on':'')+(c==='Musculation'&&mix?' mix':'')+'"'+(c==='Musculation'&&mix?' title="dont '+mix+' complexe'+(mix>1?'s':'')+' chargé'+(mix>1?'s':'')+'"':'')+'>'+it(CATICO[c],catCls(c))+c+'<span class="n">'+(cnt[c]||0)+'</span></div>'}).join('')+'</div></div>';
   var prw=0;w.seances.forEach(function(s){if(s.wod&&s.wod.pr)prw++;if(s.type==='renfo')prw+=(s.sets||[]).filter(function(x){return x.pr}).length});
   h+='<div class="grid">'+tile('Temps',hlong(w.duree).replace(' min','<span class="u">min</span>').replace(' h','<span class="u">h</span>'),'')+
-    tile('Volume',w.vol>=10000?nfmt(w.vol/1000):fmtN(w.vol),w.vol>=10000?'t':'kg','','c-mus')+
+    (function(){var vt=w.vol+w.kb;return tile('Volume',vt>=10000?nfmt(vt/1000):fmtN(vt),vt>=10000?'t':'kg',w.kb?'muscu '+tonTx(w.vol)+' · KB '+tonTx(w.kb):'','c-mus')})()+
     tile('Distance',nfmt(w.seances.reduce(function(a,s){return a+(+s.distance||0)},0)),'km','','c-run')+
     tile('Records',prw,'',prw?'nouveaux PR':'aucun cette semaine')+'</div>';
   var bl=blocActif();
@@ -3044,13 +3084,17 @@ function vBilan(){
     h+=barChart('ch-act',cols,{every:3,yf:function(v){return v?Math.round(v)+'h':'0'},aria:'Minutes d\'entraînement par semaine',
       legend:legendHTML(CATS.filter(function(c){return used[c]}))});
   }else if(TREND==='vol'){
-    h+=barChart('ch-vol',ws.map(function(x){return {lab:dshort(x.debut),segs:[{v:x.vol,c:'--c-mus'}],
-      tip:{big:fmtN(x.vol),u:'kg',sm:'sem. du '+dMed(x.debut)+'<br>'+x.seances.filter(function(s){return s.type==='renfo'}).length+' séance(s) renfo'}}}),
-      {every:3,yf:function(v){return v>=1000?nfmt(v/1000)+'t':fmtN(v)},aria:'Volume de musculation par semaine'});
+    var kbu=ws.some(function(x){return x.kb>0});
+    h+=barChart('ch-vol',ws.map(function(x){return {lab:dshort(x.debut),segs:[{v:x.vol,c:'--c-mus'},{v:x.kb,c:'--c-hyb'}],
+      tip:{big:fmtN(x.vol+x.kb),u:'kg',sm:'sem. du '+dMed(x.debut)+'<br>'+(x.kb?'muscu '+tonTx(x.vol)+' · KB '+tonTx(x.kb):x.seances.filter(function(s){return s.type==='renfo'}).length+' séance(s) renfo')}}}),
+      {every:3,yf:function(v){return v>=1000?nfmt(v/1000)+'t':fmtN(v)},aria:'Volume de musculation et de complexes par semaine',
+       legend:kbu?'<div class="legend"><span><i style="--c:var(--c-mus)"></i>Musculation</span><span><i style="--c:var(--c-hyb)"></i>Complexes KB</span></div>':''});
   }else{
-    h+=barChart('ch-z2',ws.map(function(x){return {lab:dshort(x.debut),segs:[{v:x.z2,c:'--c-z2'}],
-      tip:{big:x.z2,u:'min',sm:'sem. du '+dMed(x.debut)+'<br>objectif '+p.z2goal+' min'}}}),
-      {every:3,goal:p.z2goal,aria:'Minutes de Zone 2 par semaine'});
+    var lgu=ws.some(function(x){return x.leg>0});
+    h+=barChart('ch-z2',ws.map(function(x){return {lab:dshort(x.debut),segs:[{v:x.z2,c:'--c-z2'},{v:x.leg,c:'--tx3'}],
+      tip:{big:x.z2,u:'min',sm:'sem. du '+dMed(x.debut)+'<br>objectif '+p.z2goal+' min'+(x.leg?'<br>activité légère '+x.leg+' min':'')}}}),
+      {every:3,goal:p.z2goal,aria:'Minutes de Zone 2 par semaine',
+       legend:lgu?'<div class="legend"><span><i style="--c:var(--c-z2)"></i>Zone 2</span><span><i style="--c:var(--tx3)"></i>Activité légère</span></div>':''});
   }
   h+='</div>';
   h+='<div class="sec">Régularité · 17 semaines</div><div class="card">'+heatmap(17)+'</div>';
@@ -4484,15 +4528,18 @@ function seanceSheet(id){
     h+='</div>';
     var ex=[];if(s.wu)ex.push(['Échauffement',s.wu+' min']);if(s.cd)ex.push(['Retour au calme',s.cd+' min']);if(s.rpe)ex.push(effOf(s));
     if(ex.length)h+='<div class="list">'+ex.map(function(x){return li({t:x[0],r:x[1]})}).join('')+'</div>';
-  }else if(s.wod){h+=wodDetail(s);
+  }else if(s.wod){h+=wodDetail(s);var kt=kbTon(s);if(kt)h+='<div class="list">'+li({t:'Tonnage kettlebell',m:'reps × charge des mouvements chargés, compté dans le volume de la semaine',r:'<span class="num">'+fmtN(kt)+' kg</span>'})+'</div>';
   }else if(s.cote){h+=coDetail(s);
   }else{
     var t2=[];
     t2.push(tile('Durée',s.duree?hlong(s.duree):'—',''));
     t2.push(s.distance?tile('Distance',nfmt(s.distance),'km'):tile('Watts moy',s.watts||'—',s.watts?'W':''));
     t2.push(tile('FC moy',s.fc||'—',s.fc?'bpm':''));
-    t2.push(tile('Zone 2',s.z2||0,'min'));
+    t2.push(z2Leg(s)?tile('Activité légère',s.z2||0,'min'):tile('Zone 2',s.z2||0,'min'));
     h+='<div class="grid">'+t2.join('')+'</div>';
+    if(s.type==='cardio'&&!s.ann&&+s.z2>0){var zf=s.z2f===1?'1':s.z2f===-1?'-1':'0';
+      h+='<div class="card" style="padding:12px 16px"><span class="lbl">Compter en Zone 2</span><div class="seg" style="margin:0">'+[['0','Auto'],['1','Oui'],['-1','Non']].map(function(x){return '<button data-act="z2f" data-id="'+esc(s.id)+'" data-v="'+x[0]+'" aria-pressed="'+(zf===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>'+
+        '<div class="s12 dim" style="margin-top:8px" id="z2why">'+z2WhyTx(s)+'</div></div>'}
     var r=[];
     if(s.distance&&s.duree&&isRun(s.modalite))r.push(['Allure',paceStr(s.distance/(s.duree/3600))+' /km']);
     else if(s.distance&&s.duree)r.push(['Vitesse moyenne',nfmt(s.distance/(s.duree/3600))+' km/h']);
@@ -4609,9 +4656,12 @@ function vReg(){
   var ng=Object.keys(S.goals||{}).length;
   h+='<div class="list">'+li({act:'tab',extra:' data-t="xtool"',ic:it('stopwatch','c-ac','sm'),icsm:1,t:'Faire un test',m:'VMA, W4, 2000 m, RM1 : le repère se met à jour à la fin du test',chev:1})+li({act:'tab',extra:' data-t="obj"',ic:it('trophy','c-hyb','sm'),icsm:1,t:'Objectifs datés',m:ng?ng+' objectif'+(ng>1?'s':'')+' en cours':'propose une progression datée sur tes repères',chev:1})+'</div>';
   h+='<div class="sec">Entraînement</div><div class="list">'+prow('rest','Repos par défaut','s',p.rest)+prow('z2goal','Objectif Zone 2','min',p.z2goal,'par semaine')+
+    prow('z2pl','Plancher Zone 2','%',p.z2pl,'de la FC max'+(p.fcmax?' : '+Math.round(p.fcmax*(p.z2pl||60)/100)+' bpm':', à renseigner')+'. En dessous : activité légère')+
     (custom?li({act:'rest-reset',cls:'acc',t:'Supprimer les repos personnalisés',r:custom}):'')+'</div>'+
     '<div class="card" style="padding:12px 16px"><span class="lbl">Effort en musculation</span><div class="seg" style="margin:0">'+[['rpe','RPE (1 à 10)'],['rir','RIR (reps en réserve)']].map(function(x){return '<button data-act="eff-pref" data-v="'+x[0]+'" aria-pressed="'+((p.eff||'rpe')===x[0])+'">'+x[1]+'</button>'}).join('')+'</div></div>'+
-    '<p class="foot">RIR : nombre de reps encore possibles en fin de série. Converti en RPE (RPE ≈ 10 − RIR) pour le suivi ; le cardio reste en RPE.</p>';
+    '<p class="foot">RIR : nombre de reps encore possibles en fin de série. Converti en RPE (RPE ≈ 10 − RIR) pour le suivi ; le cardio reste en RPE.</p>'+
+    '<div class="card" style="padding:12px 16px"><span class="lbl">Appareils légers</span><div class="lgch">'+['Mini elliptique','Marche','Vélo','Escalier','Autre'].map(function(m){return '<button data-act="leger" data-v="'+m+'" aria-pressed="'+((p.leger||[]).indexOf(m)>=0)+'">'+m+'</button>'}).join('')+'</div></div>'+
+    '<p class="foot">Une séance sur un appareil léger, sans FC ni RPE saisis, compte en activité légère et non en Zone 2. Avec une FC moyenne, c\'est le plancher qui décide ; avec un RPE de 2 ou moins, activité légère. Chaque séance peut être forcée depuis son détail.</p>';
   if(p.vma){h+='<div class="sec">Allures course</div><div class="list">'+['recup','z2','z3','seuil','vo2','vmax'].map(function(k){var t=blockTarget('Course extérieur',k);
       return li({ic:'<span class="dot" style="background:var(--'+INT[k].k+');width:10px;height:10px"></span>',t:INT[k].l,m:t.fc||'',r:'<span class="num">'+esc(t.main.replace(' /km',''))+'</span>'})}).join('').replace(/hasic/g,'')+'</div>'}
   if(p.w4){h+='<div class="sec">Echo bike</div><div class="list">'+['recup','z2','seuil','vo2','vmax'].map(function(k){var t=blockTarget('Echo bike',k);
@@ -6452,6 +6502,8 @@ document.addEventListener('click',function(ev){
   case 'eff-sc': {S.prefs.eff=b.dataset.v==='rir'?'rir':'rpe';save();var ef=document.getElementById(b.dataset.f),ec=document.getElementById(b.dataset.f+'_c');
     if(ef&&ec)ec.outerHTML=rpeSel(b.dataset.f,ef.value,1);hap('tap');break}
   case 'eff-pref': S.prefs.eff=b.dataset.v==='rir'?'rir':'rpe';save();hap('tap');paint(); break;
+  case 'z2f': {var zs=seanceById(b.dataset.id);if(!zs)break;var zv=+b.dataset.v;if(zv===1||zv===-1)zs.z2f=zv;else delete zs.z2f;save();hap('tap');openSheet(seanceSheet(zs.id));paint();break}
+  case 'leger': {var lm=b.dataset.v,la=S.prefs.leger||(S.prefs.leger=[]),lx=la.indexOf(lm);if(MODAL.indexOf(lm)<0)break;if(lx>=0)la.splice(lx,1);else la.push(lm);save();hap('tap');paint();break}
   case 'reset': ask({t:'Effacer toutes les données ?',m:'Séances, exercices, modèles et repères. Exporte d\'abord si tu veux les garder.',ok:'Continuer',danger:1}).then(function(ok){if(!ok)return;
       return ask({t:'Confirmation',m:'Action irréversible.',ok:'Tout effacer',danger:1})}).then(function(ok){if(!ok)return;
       localStorage.removeItem(KEY);S=fresh();save();toast('Données effacées');go('bilan')}); break;
