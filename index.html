@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-9tKwK5W2zS+fWhmvQ6QqW9A3s+zvsn/el20QXnzBYA0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-XDXJXptFGEZK/8A5WAIKo1U7jTlt+tUUcV3yvoHtf8A='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark light">
@@ -783,7 +783,7 @@ body.ab .toast,body.cta-on .toast{bottom:calc(var(--tb) + var(--sb) + 96px)}
 .rpec .seg button{font-family:var(--disp);font-weight:800;font-size:16px;min-height:44px}
 .rpem{font-size:13px;color:var(--tx2);margin-top:8px;min-height:18px}
 .legl{display:flex;align-items:center;gap:6px;margin-top:8px}.legl i{width:8px;height:8px;border-radius:50%;background:var(--tx3);flex:none}
-.pil.mix{outline:1.5px dashed color-mix(in srgb,var(--c-hyb) 70%,transparent);outline-offset:-1.5px}
+.pil .nx{display:block;font-family:var(--num);font-size:11px;font-weight:600;color:var(--c-hyb);margin-top:1px}
 .lgch{display:flex;flex-wrap:wrap;gap:6px}.lgch button{font:inherit;font-size:13px;font-weight:600;min-height:34px;padding:0 12px;border-radius:12px;border:1px solid var(--line,rgba(127,127,127,.25));background:var(--el2);color:var(--tx2);cursor:pointer}
 .lgch button[aria-pressed="true"]{background:color-mix(in srgb,var(--ac) 22%,var(--el2));color:var(--tx);border-color:var(--ac)}
 .rpec.rir .seg{grid-template-columns:repeat(6,1fr)}
@@ -1179,7 +1179,7 @@ function hlong(s){s=Math.round(s/60);var h=Math.floor(s/60),m=s%60;
 function nfmt(v){return (Math.round(v*10)/10).toString().replace('.',',')}
 
 /* ================= STATE ================= */
-var KEY='carnet-v1', SCHEMA=29, VERSION='1.29.0';
+var KEY='carnet-v1', SCHEMA=29, VERSION='1.29.1';
 /* ================= HALTÉROPHILIE (schéma 18) =================
    RM1 par mouvement (S.halt.rm[k]={v,d}), matériel (barre, colliers, disques cochés), constructeur de séance par blocs en % du RM1,
    programmes « methode:'pct' » (chaque exercice : hm = RM de référence, pct[] par série), partage en % par fichier ou lien (#p=).
@@ -2256,7 +2256,7 @@ function stvAfter(id){if(!S.prefs.stv)return;var s=seanceById(id);if(!s)return;
 var KONB='carnet-onb', KVER='carnet-ver', KNVU='carnet-notes-vu', MAJDE='';
 /* Registre des nouveautés : une entrée par version, la plus récente en tête. [pictogramme, titre, texte] */
 var NEWS=[{v:'1.29.0',l:[
-  ['kb','Complexes kettlebell dans le volume','Le tonnage des complexes, AMRAP, EMOM et routines chargés (reps × charge, poids du corps exclu) entre dans le volume de la semaine, affiché à part de la musculation. Une séance de complexe coche aussi le pilier Musculation.'],
+  ['kb','Complexes kettlebell dans le volume','Le tonnage des complexes, AMRAP, EMOM et routines chargés (reps × charge, poids du corps exclu) entre dans le volume de la semaine, affiché à part de la musculation. Une séance de complexe allume aussi le pilier Musculation, avec la mention « +N KB » sous le nombre de séances de musculation.'],
   ['stopwatch','Zone 2 filtrée par l\'intensité','Une séance sous le plancher de FC (60 % de la FC max par défaut), à RPE 2 ou moins, ou sur un appareil léger comme le mini elliptique compte en activité légère, hors objectif Zone 2. Réglages dans Profil, forçage dans le détail de chaque séance.']]},
   {v:'1.28.0',l:[
   ['trophy','RIR en musculation','En fin de séance de musculation, note l\'effort en reps en réserve (RIR, de 0 = échec à 5+) au lieu du RPE : bascule RPE / RIR sur la carte, ou Profil > Réglages > Entraînement. Correspondance RPE ≈ 10 − RIR ; le cardio reste en RPE.']]},
@@ -3049,7 +3049,7 @@ function vBilan(){
     '<div class="row" style="margin-top:12px;gap:8px"><span class="s12 muted grow">Zone 2</span><span class="num s12">'+w.z2+' / '+p.z2goal+' min</span></div>'+
     '<div class="bar" style="margin-top:6px"><b style="width:'+Math.round(pz*100)+'%"></b></div>'+
     (w.leg?'<div class="s12 dim legl"><i></i>Activité légère '+w.leg+' min · hors Zone 2</div>':'')+'</div></div>'+
-    '<div class="pillars">'+pil.map(function(c){return '<div class="pil'+(cnt[c]?' on':'')+(c==='Musculation'&&mix?' mix':'')+'"'+(c==='Musculation'&&mix?' title="dont '+mix+' complexe'+(mix>1?'s':'')+' chargé'+(mix>1?'s':'')+'"':'')+'>'+it(CATICO[c],catCls(c))+c+'<span class="n">'+(cnt[c]||0)+'</span></div>'}).join('')+'</div></div>';
+    '<div class="pillars">'+pil.map(function(c){return '<div class="pil'+(cnt[c]?' on':'')+'"'+(c==='Musculation'&&mix?' aria-label="Musculation : '+((cnt[c]||0)-mix)+' séance'+((cnt[c]||0)-mix>1?'s':'')+', plus '+mix+' complexe'+(mix>1?'s':'')+' kettlebell"':'')+'>'+it(CATICO[c],catCls(c))+c+'<span class="n">'+((cnt[c]||0)-(c==='Musculation'?mix:0))+'</span>'+(c==='Musculation'&&mix?'<span class="nx">+'+mix+' KB</span>':'')+'</div>'}).join('')+'</div></div>';
   var prw=0;w.seances.forEach(function(s){if(s.wod&&s.wod.pr)prw++;if(s.type==='renfo')prw+=(s.sets||[]).filter(function(x){return x.pr}).length});
   h+='<div class="grid">'+tile('Temps',hlong(w.duree).replace(' min','<span class="u">min</span>').replace(' h','<span class="u">h</span>'),'')+
     (function(){var vt=w.vol+w.kb;return tile('Volume',vt>=10000?nfmt(vt/1000):fmtN(vt),vt>=10000?'t':'kg',w.kb?'muscu '+tonTx(w.vol)+' · KB '+tonTx(w.kb):'','c-mus')})()+
