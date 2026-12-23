@@ -15,7 +15,10 @@ Tu choisis ce qui compte (muscle, poids du corps, course, condition physique, fo
 
 **Musculation**
 - Programmes à suivre : séance du jour, progression d'une séance à l'autre, variantes 3 ou 4 jours.
-- Séance guidée : charge conseillée selon la dernière séance, séries dégressives, chrono de repos, records personnels détectés.
+- Séance guidée : dernière séance affichée série par série, charge conseillée, paliers d'échauffement, disques à charger, supersets, effort série par série, chrono de repos, records personnels détectés.
+- Remplacement d'un exercice par un équivalent faisable avec ton matériel, pour la séance ou pour la suite du programme.
+- Séance sur mesure composée selon ton temps, ton matériel, ton niveau et les muscles reposés.
+- Carte musculaire : séries par muscle sur 7 ou 30 jours, récupération estimée.
 - Modèles de séance, blocs de surcharge, séance libre, bibliothèque d'exercices avec pictogrammes animés.
 
 **Poids du corps**
@@ -23,8 +26,12 @@ Progressions par niveaux pour chaque mouvement (tirage, poussée, dips, jambes, 
 
 **Course et cardio**
 - Plans de course 5 km, 10 km, semi et marathon : plan daté, allures calculées depuis la VMA ou le temps visé, semaines allégées, affûtage.
+- Temps estimés sur 5 km, 10 km, semi et marathon, records et kilométrage.
 - Chrono guidé par étapes, catalogue de séances (VO2 max, seuil, ergomètres, workouts au chrono, routine réveil).
 - Montre et tapis : export d'une séance en fichier .FIT pour montre Garmin, fiche d'étapes à recopier sur Apple Watch, mode tapis avec vitesses au dixième de km/h et pente conseillée.
+
+**Forme et corps**
+Forme du jour en une question, charge des 7 derniers jours comparée à l'habitude, allègement proposé quand la forme est basse. Poids avec tendance, mensurations, objectif.
 
 **Haltérophilie**
 RM1 par mouvement, séances par blocs en pourcentage, programmes intégrés, partage de séances du club par fichier ou lien.
@@ -59,7 +66,7 @@ L'application fonctionne ensuite hors ligne. Les notes de chaque version sont co
 
 ## Données
 
-Tout est stocké localement sur l'appareil (localStorage). Aucun compte, aucun serveur, aucun envoi de données. Exporte régulièrement une sauvegarde depuis Réglages : supprimer l'application efface ses données.
+Tout est stocké localement sur l'appareil (localStorage, et IndexedDB pour les sauvegardes automatiques). Import des historiques Hevy et Strong en CSV, export CSV et sauvegarde complète, image de séance à partager. Aucun compte, aucun serveur, aucun envoi de données. Exporte régulièrement une sauvegarde depuis Réglages : supprimer l'application efface ses données.
 
 ## Technique
 
