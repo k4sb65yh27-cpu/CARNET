@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-VJhjlVxocz6bHJ4BQ0HhIGUcXyqudzP9f4GYyo9BB2A='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-UO5L7jjHFZlNDE96PLP4G3RAQ7C6FMjqlAnkULsL1/g='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#0c1522">
 <meta name="color-scheme" content="dark light">
@@ -19,10 +19,10 @@
 <meta property="og:image:alt" content="Écran d'accueil de Carnet">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.2.0">
-<link rel="icon" type="image/png" href="icon-192.png?v=3.2.0">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.2.1">
+<link rel="icon" type="image/png" href="icon-192.png?v=3.2.1">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Carnet">
 <meta name="format-detection" content="telephone=no">
 <style>
@@ -1280,7 +1280,7 @@ blockquote,.quote{hanging-punctuation:first}
 @media(max-width:359px){.wdyc>.row{flex-wrap:wrap}.wdyc>.row .s12{order:3;width:100%}.wdy i{width:30px;height:30px}}
 :root:root:not([data-theme="light"]) .zrw .on{box-shadow:0 0 0 2px var(--bg)}.delta{white-space:nowrap}@media(max-width:359px){.dpm button{padding:10px 8px;gap:8px;font-size:16px}}
 .abar{flex-wrap:wrap;row-gap:4px}.abar .nx{order:-1;flex:1 0 100%;display:flex;gap:6px;padding:0 4px}.abar .nx b{flex:1;min-width:0;margin:0;font-weight:500}.abar .t{flex:1}
-.toast,body.ab .toast,body.cta-on .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 10px);transform:translateX(-50%) translateY(-14px);z-index:240}.toast.on{transform:translateX(-50%) translateY(0)}
+.toast,body.ab .toast,body.cta-on .toast{bottom:auto;top:calc(var(--st) + 10px);transform:translateX(-50%) translateY(-14px);z-index:240}.toast.on{transform:translateX(-50%) translateY(0)}
 .li.ses .m{white-space:normal}:root[data-theme="light"] .tag.prt{color:var(--tx)}
 @media(max-width:359px){.li.ses .t.ell{white-space:normal}}
 
@@ -1641,6 +1641,10 @@ body.ab:not(.ses) .abar{bottom:calc(58px + var(--sb));padding-bottom:12px}
 @media(max-width:350px){.bst input[data-kp][data-l="5"]{font-size:68px}.bst input[data-kp][data-l="6"]{font-size:56px}}
 @media(max-height:680px){.rnr .tb{width:min(100%,34vh)}.rnr .tgt .m{font-size:30px}.rnr .tgt .m2,.rnr .tgt .fc,.rnr .next,.rnr .rd{font-size:16px;margin-top:4px}.rnr summary{min-height:44px}#app .tb{max-width:38vh}}
 
+/* ---------- 3.2.1 : flou système d'iOS 26 sous la barre d'état ----------
+   Icône installée avec l'ancien réglage (black-translucent, lu à l'installation) : la page passe sous la barre d'état et iOS floute environ 40 px dessous.
+   La marge haute vaut alors plus de 0 : tout le contenu fixe descend de 28 px. Nouvelle installation : marge à 0, rien ne bouge. */
+@media (display-mode:standalone){:root{--st:calc(env(safe-area-inset-top,0px) + min(28px,env(safe-area-inset-top,0px)))}}
 /* ---------- 3.2.0 : champ date ---------- */
 .dtf{position:relative;flex:none;min-width:150px;min-height:48px;display:flex;align-items:center;justify-content:flex-end;border-bottom:2px solid var(--ink)}.dtf b{font-weight:500;font-size:18px;color:var(--ink)}
 .dtf input[type=date],.li .dtf input[type=date]{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;opacity:.01;cursor:pointer}.dtf input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
@@ -1687,7 +1691,7 @@ function hlong(s){s=Math.round(s/60);var h=Math.floor(s/60),m=s%60;
 function nfmt(v){return (Math.round(v*10)/10).toString().replace('.',',')}
 
 /* ================= STATE ================= */
-var KEY='carnet-v1', SCHEMA=34, VERSION='3.2.0';
+var KEY='carnet-v1', SCHEMA=34, VERSION='3.2.1';
 /* ================= HALTÉROPHILIE (schéma 18) =================
    RM1 par mouvement (S.halt.rm[k]={v,d}), matériel (barre, colliers, disques cochés), constructeur de séance par blocs en % du RM1,
    programmes « methode:'pct' » (chaque exercice : hm = RM de référence, pct[] par série), partage en % par fichier ou lien (#p=).
@@ -2797,7 +2801,9 @@ function stvAfter(id){if(!S.prefs.stv)return;var s=seanceById(id);if(!s)return;
 /* ================= ONBOARDING ================= */
 var KONB='carnet-onb', KVER='carnet-ver', KNVU='carnet-notes-vu', MAJDE='';
 /* Registre des nouveautés : une entrée par version, la plus récente en tête. [pictogramme, titre, texte] */
-var NEWS=[{v:'3.2.0',l:[
+var NEWS=[{v:'3.2.1',l:[
+  ['check','Haut de l\'écran net','Le bouton retour et les titres ne passent plus dans la zone floutée par iOS sous l\'heure.']]},
+  {v:'3.2.0',l:[
   ['dumbbell','Séances kettlebell au choix','Trio hybride : trois séances équivalentes, ou une de tes routines. Carnet indique le geste qui lui manque.'],
   ['flag','Course prévue','La date de course se choisit au départ du programme et se modifie ensuite dans ses réglages.'],
   ['check','Deux kettlebells','Une deuxième charge pour les gestes lourds. Le tonnage en tient compte.']]},
@@ -2960,7 +2966,7 @@ var STEPS={
 };
 function vOnb(){
   var h='<div class="onb" id="onb">';
-  h+='<img class="ic" src="icon-192.png?v=3.2.0" alt="">';
+  h+='<img class="ic" src="icon-192.png?v=3.2.1" alt="">';
   if(ONB==='maj'||ONB==='news'){
     var old='';if(ONB==='maj'){try{old=localStorage.getItem(KVER)||''}catch(e){}}
     var nw=NEWS[0];
