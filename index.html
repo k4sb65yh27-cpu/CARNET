@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-UO5L7jjHFZlNDE96PLP4G3RAQ7C6FMjqlAnkULsL1/g='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7HvUP3X5MqgQyJfAWitym/2K/1vK458F1PsrjouuwJg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#0c1522">
 <meta name="color-scheme" content="dark light">
@@ -19,8 +19,8 @@
 <meta property="og:image:alt" content="Écran d'accueil de Carnet">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.2.1">
-<link rel="icon" type="image/png" href="icon-192.png?v=3.2.1">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.3.0">
+<link rel="icon" type="image/png" href="icon-192.png?v=3.3.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Carnet">
@@ -1641,6 +1641,10 @@ body.ab:not(.ses) .abar{bottom:calc(58px + var(--sb));padding-bottom:12px}
 @media(max-width:350px){.bst input[data-kp][data-l="5"]{font-size:68px}.bst input[data-kp][data-l="6"]{font-size:56px}}
 @media(max-height:680px){.rnr .tb{width:min(100%,34vh)}.rnr .tgt .m{font-size:30px}.rnr .tgt .m2,.rnr .tgt .fc,.rnr .next,.rnr .rd{font-size:16px;margin-top:4px}.rnr summary{min-height:44px}#app .tb{max-width:38vh}}
 
+/* ---------- 3.3.0 : mouvement ---------- */
+.fade{animation:vgo .2s var(--ez-out)}@keyframes vgo{from{opacity:0;transform:translateX(var(--vx,0px))}to{opacity:1;transform:none}}
+.mvl{position:absolute;height:2px;background:var(--ink);transform-origin:0 50%;pointer-events:none}
+.mvr{-webkit-mask-image:conic-gradient(#000 var(--sw),transparent calc(var(--sw) + 1deg));mask-image:conic-gradient(#000 var(--sw),transparent calc(var(--sw) + 1deg))}
 /* ---------- 3.2.1 : flou système d'iOS 26 sous la barre d'état ----------
    Icône installée avec l'ancien réglage (black-translucent, lu à l'installation) : la page passe sous la barre d'état et iOS floute environ 40 px dessous.
    La marge haute vaut alors plus de 0 : tout le contenu fixe descend de 28 px. Nouvelle installation : marge à 0, rien ne bouge. */
@@ -1691,7 +1695,7 @@ function hlong(s){s=Math.round(s/60);var h=Math.floor(s/60),m=s%60;
 function nfmt(v){return (Math.round(v*10)/10).toString().replace('.',',')}
 
 /* ================= STATE ================= */
-var KEY='carnet-v1', SCHEMA=34, VERSION='3.2.1';
+var KEY='carnet-v1', SCHEMA=34, VERSION='3.3.0';
 /* ================= HALTÉROPHILIE (schéma 18) =================
    RM1 par mouvement (S.halt.rm[k]={v,d}), matériel (barre, colliers, disques cochés), constructeur de séance par blocs en % du RM1,
    programmes « methode:'pct' » (chaque exercice : hm = RM de référence, pct[] par série), partage en % par fichier ou lien (#p=).
@@ -2801,7 +2805,9 @@ function stvAfter(id){if(!S.prefs.stv)return;var s=seanceById(id);if(!s)return;
 /* ================= ONBOARDING ================= */
 var KONB='carnet-onb', KVER='carnet-ver', KNVU='carnet-notes-vu', MAJDE='';
 /* Registre des nouveautés : une entrée par version, la plus récente en tête. [pictogramme, titre, texte] */
-var NEWS=[{v:'3.2.1',l:[
+var NEWS=[{v:'3.3.0',l:[
+  ['check','Des mouvements utiles','Les écrans entrent par la droite et repartent par la gauche, le trait glisse vers l\'option choisie, la séance du jour se déploie, la coche se trace.']]},
+  {v:'3.2.1',l:[
   ['check','Haut de l\'écran net','Le bouton retour et les titres ne passent plus dans la zone floutée par iOS sous l\'heure.']]},
   {v:'3.2.0',l:[
   ['dumbbell','Séances kettlebell au choix','Trio hybride : trois séances équivalentes, ou une de tes routines. Carnet indique le geste qui lui manque.'],
@@ -2966,7 +2972,7 @@ var STEPS={
 };
 function vOnb(){
   var h='<div class="onb" id="onb">';
-  h+='<img class="ic" src="icon-192.png?v=3.2.1" alt="">';
+  h+='<img class="ic" src="icon-192.png?v=3.3.0" alt="">';
   if(ONB==='maj'||ONB==='news'){
     var old='';if(ONB==='maj'){try{old=localStorage.getItem(KVER)||''}catch(e){}}
     var nw=NEWS[0];
@@ -10099,7 +10105,7 @@ function trPlan(D,L){if(!trInW())return;var w=trCw();trCodes(w).forEach(function
 function trInW(){var k=S.trio&&!S.rplan?trWk():-1;return k>=0&&k<12}
 /* ----- suivi ----- */
 function trRow(w,c){var o=trItem(w,c),d=trDay(w,c),dn=o.done,cd=!dn&&w<=trCw()?trCand(w,c):[],nx=trNext(),au=nx&&nx.w===w&&nx.c===c,past=w<trCw()&&!dn;
-  return '<button class="wj'+(dn||past?' pa':'')+(au?' au':'')+'" data-act="tr-one" data-w="'+w+'" data-c="'+c+'"><span class="trk'+(dn?' on':'')+'">'+(dn?SVGI.check||'✓':cap(JC[pDate(d).getDay()]))+'</span><span><span class="n">'+esc(o.n)+'</span><span class="trs">'+esc(dn?'Faite '+dRel(dn.date):cd.length?'Séance du '+dMed(cd[0].date)+' trouvée, à rattacher':o.s)+'</span></span><span class="d">'+(dn?'':past?'Non faite':o.opt?'En plus':o.min+' min')+'</span></button>'}
+  return '<button class="wj'+(dn||past?' pa':'')+(au?' au':'')+'" data-act="tr-one" data-w="'+w+'" data-c="'+c+'"><span class="trk'+(dn?' on':'')+'">'+(dn?SVGI.ok:cap(JC[pDate(d).getDay()]))+'</span><span><span class="n">'+esc(o.n)+'</span><span class="trs">'+esc(dn?'Faite '+dRel(dn.date):cd.length?'Séance du '+dMed(cd[0].date)+' trouvée, à rattacher':o.s)+'</span></span><span class="d">'+(dn?'':past?'Non faite':o.opt?'En plus':o.min+' min')+'</span></button>'}
 function trGrid(w){var cw=trCw();return '<div class="trg" role="group" aria-label="Semaines du programme">'+TRF.map(function(_,j){var L=trCodes(j).filter(function(c){return !trOpt(j,c)||trSes(j,c)}),k=trWn(j);
     return '<button data-act="tr-w" data-v="'+j+'" class="'+(j===w?'on':'')+(j===cw?' cw':'')+'" aria-pressed="'+(j===w)+'" aria-label="Semaine '+(j+1)+', '+k[0]+' sur '+k[1]+' faites">'+L.map(function(c){return '<i class="'+(trSes(j,c)?'ok':'')+'"></i>'}).join('')+'<span>'+(j+1)+'</span></button>'}).join('')+'</div>'}
 function trMs(n,v,u,s,q,at){return '<button class="ms trm" '+at+'><span>'+esc(n)+(s.length>1?'<svg viewBox="0 0 130 30" width="130" height="30" aria-hidden="true" style="margin-top:6px"><path d="'+v3Path(v3Pts(s,130,30))+'"/></svg>':'')+'</span><b>'+v+'<small>'+u+'</small></b><span class="trq">'+esc(q)+'</span></button>'}
@@ -10145,7 +10151,7 @@ function trRaceSh(){var R=TRR,f=S.trio.from;return '<div class="shh"><div class=
   (+R.r?'<div class="list"><div class="li nc"><span class="grow"><div class="t">Date</div></span>'+dtF('data-trr="date"',R.date,today(),addDays(f,83))+'</div><div class="li nc"><span class="grow"><div class="t">Temps visé</div><div class="m">facultatif</div></span><input type="text" inputmode="numeric" data-trr="cible" aria-label="Temps visé" value="'+esc(R.cible)+'" placeholder="'+rp0(+R.r)+'" style="width:110px"></div></div><p class="foot">Entre le '+dMed(f<today()?today():f)+' et le '+dMed(addDays(f,83))+'. La semaine de la course devient légère et la course remplace la sortie facile.</p>':'')+
   '<button class="b pri full" style="margin-top:12px" data-act="trr-ok">Enregistrer</button>'}
 ACT['tr-race']=function(){var r=S.trio.race;TRR={r:r?r.d:10,date:r?r.date:'',cible:r&&r.cible?hms(r.cible):''};openSheet(trRaceSh())};
-ACT.trr=function(b){TRR.r=+b.dataset.v;hap('sel');openSheet(trRaceSh())};
+ACT.trr=function(b){TRR.r=+b.dataset.v;hap('sel');sheetRefresh(trRaceSh())};
 ACT['trr-ok']=function(){var R=TRR,o=S.trio.race;if(!+R.r)S.trio.race=null;else{if(trRaceBad(R,S.trio.from)){toast('Choisis une date pendant les 12 semaines du programme');return}var c=rpParse(R.cible);S.trio.race={d:+R.r,date:R.date,cible:c>0?c:0}}
   TRR=null;save();closeSheet();hap('ok');paint();undoToast(S.trio.race?'Course enregistrée':'Aucune course prévue',function(){S.trio.race=o;save();paint()})};
 ACT.trn=function(b){var f=b.dataset.f,v=b.dataset.v;TRN[f]=f==='lift'||f==='from'?v:+v;hap('sel');var y=window.scrollY;paint();window.scrollTo(0,y)};
@@ -10177,8 +10183,8 @@ function trK2Sh(){var t=S.trio,ks=[0,12,16,20,24,28,32,36,40,48].filter(function
   return '<div class="shh"><div class="grow"><h2>Deuxième kettlebell</h2></div></div><div class="seg" style="flex-wrap:wrap">'+ks.map(function(k){return '<button data-act="tr-k2v" data-v="'+k+'" aria-pressed="'+(trKg2()===k)+'">'+(k?k+' kg':'Aucune')+'</button>'}).join('')+'</div>'+
     (o?'<div class="sec">Charge de chaque geste</div><div class="list">'+o+'</div><p class="foot">Touche un geste pour changer de kettlebell. Garde la plus légère au-dessus de la tête.</p>':'<p class="foot">Une kettlebell plus lourde pour les gestes où les jambes et les hanches travaillent.</p>')}
 ACT['tr-k2']=function(){openSheet(trK2Sh())};
-ACT['tr-k2v']=function(b){S.trio.kg2=+b.dataset.v;if(!S.wod)trRt(trCw());save();hap('sel');paint();openSheet(trK2Sh())};
-ACT['tr-hv']=function(b){var a=S.trio.hv,i=a.indexOf(b.dataset.v);if(i<0)a.push(b.dataset.v);else a.splice(i,1);if(!S.wod)trRt(trCw());save();hap('sel');paint();openSheet(trK2Sh())};
+ACT['tr-k2v']=function(b){S.trio.kg2=+b.dataset.v;if(!S.wod)trRt(trCw());save();hap('sel');paint();sheetRefresh(trK2Sh())};
+ACT['tr-hv']=function(b){var a=S.trio.hv,i=a.indexOf(b.dataset.v);if(i<0)a.push(b.dataset.v);else a.splice(i,1);if(!S.wod)trRt(trCw());save();hap('sel');paint();sheetRefresh(trK2Sh())};
 ACT['tr-n']=function(){trPick('Séances par semaine','n',[[3,'3','force, course rapide, kettlebell'],[4,'4','avec la sortie facile']])};
 ACT['tr-set']=function(b){var f=b.dataset.f;S.trio[f]=f==='lift'?b.dataset.v:+b.dataset.v;if(f==='kg')trRt(trCw());save();closeSheet();hap('ok');paint()};
 ACT['tr-kg']=function(b){var o=S.trio.kg;S.trio.kg=+b.dataset.v;trRt(trCw());save();hap('ok');paint();undoToast('Kettlebell : '+S.trio.kg+' kg',function(){S.trio.kg=o;trRt(trCw());save();paint()})};
@@ -10482,6 +10488,46 @@ document.addEventListener('change',function(e){var i=e.target,k=i&&i.dataset&&i.
   if(k==='r'){y=v&&drParse(v,vm).items[0];x.rec=y&&!y.kids?Object.assign(y,{rec:1,i:'recup',lab:'Récup'}):v?x.rec:null}
   else{var l=k==='q'?v+(crCs(x)?' @'+crCs(x):''):drQ(x)+(v?' @'+v:'');y=v||k==='t'?drParse(l,vm).items[0]:null;if(y&&!y.kids){var lab=x.lab,rec=x.rec,ii=x.i,sm=!v&&k==='t';Object.assign(x,{kmh:0,w:0,s:0,dm:0},y,{lab:lab||'',rec:rec});if(sm)x.i=ii}}
   crPush()});
+
+/* ================= MOUVEMENT (3.3.0) =================
+   Quatre animations, chacune dit quelque chose : d'où vient l'écran, quelle option vient d'être prise, comment la séance est faite, ce qui vient d'être accompli.
+   Une seule fois, 160 à 600 ms, jamais pendant un effort, jamais en boucle. Rien ne change dans les données ni dans la mise en page.
+   Écrites pour Carnet, sans bibliothèque. Mouvement réduit : aucune. */
+var MV={bk:0,ring:'',curve:'',done:null,seg:null,on:false};
+function mvOk(){return !!Element.prototype.animate&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)&&!T&&!S.wod&&!CO().cur}
+try{CSS.registerProperty({name:'--sw',syntax:'<angle>',inherits:false,initialValue:'360deg'});MV.on=true}catch(e){}
+/* 1. sens de la navigation : vers la droite en entrant, vers la gauche en revenant */
+go=(function(f){return function(t){var a=$('#app'),x=0,i,j;if(t&&t!==TAB&&a){i=isRoot(TAB);j=isRoot(t);
+    x=MV.bk||(!i&&j)?-1:i&&!j?1:i&&j?(NAVS.findIndex(function(n){return n[0]===t})<NAVS.findIndex(function(n){return n[0]===navOf(TAB)})?-1:1):1}
+  MV.bk=0;if(a)a.style.setProperty('--vx',x*16+'px');return f(t)}})(go);
+/* 2. le trait glisse vers l'option choisie, sur la même ligne seulement */
+document.addEventListener('click',function(ev){var t=ev.target,b=t.closest&&t.closest('.seg button[data-act],.jt button[data-act]');MV.bk=t.closest&&t.closest('#tbk')?1:0;MV.seg=null;if(!b||!mvOk())return;
+  var g=b.parentNode,o=g.querySelector('[aria-pressed="true"]');if(!o||o===b)return;
+  MV.seg={k:mvKey(b),l:o.offsetLeft,t:o.offsetTop+o.offsetHeight,w:o.offsetWidth,sh:!!b.closest('#sheet')};requestAnimationFrame(mvSeg)},true);
+function mvKey(b){return ['act','f','v'].map(function(k){return b.dataset[k]===undefined?'':'[data-'+k+'="'+CSS.escape(b.dataset[k])+'"]'}).join('')}
+function mvSeg(){var m=MV.seg;MV.seg=null;if(!m||!mvOk())return;var b=(m.sh?$('#sheet'):$('#app')||document);b=b&&b.querySelector('.seg button[aria-pressed="true"]'+m.k+',.jt button[aria-pressed="true"]'+m.k);if(!b)return;
+  var c=getComputedStyle(b);if(!(parseFloat(c.borderBottomWidth)>=1)||!b.offsetWidth||Math.abs(m.t-b.offsetTop-b.offsetHeight)>2)return;var g=b.parentNode,i=document.createElement('i');i.className='mvl';i.setAttribute('aria-hidden','true');
+  if(getComputedStyle(g).position==='static')g.style.position='relative';
+  i.style.cssText='left:'+b.offsetLeft+'px;top:'+(b.offsetTop+b.offsetHeight-2)+'px;width:'+b.offsetWidth+'px';g.appendChild(i);
+  b.animate([{borderBottomColor:'transparent'},{borderBottomColor:'transparent'}],{duration:240});
+  var z=i.animate([{transform:'translate('+(m.l-b.offsetLeft)+'px,'+(m.t-b.offsetTop-b.offsetHeight)+'px) scaleX('+(m.w/b.offsetWidth)+')'},{transform:'none'}],{duration:240,easing:'cubic-bezier(.16,1,.3,1)'});
+  z.onfinish=z.oncancel=function(){i.remove()}}
+/* 3. la séance se déploie : turbine du jour, courbe d'une mesure */
+function mvRing(){var b=TAB==='bilan'&&$('.jv .tb,button.tb'),s=b&&b.querySelector('svg'),k=s?(V3.i+'|'+(s.innerHTML.length)):'';if(!s){if(TAB!=='bilan')MV.ring='';return}
+  if(k===MV.ring)return;MV.ring=k;if(!MV.on||!mvOk()||onbOn())return;s.classList.add('mvr');var z=s.animate([{'--sw':'0deg'},{'--sw':'360deg'}],{duration:600,easing:'cubic-bezier(.3,.6,.2,1)'});z.onfinish=z.oncancel=function(){s.classList.remove('mvr')}}
+function onbOn(){return typeof ONB!=='undefined'&&!!ONB}
+function mvCurve(){if(TAB!=='mes1'){MV.curve='';return}var p=$('.mg .a'),c=$('.mg .c'),k=String(V3.m);if(!p||k===MV.curve)return;MV.curve=k;if(!mvOk())return;var L=p.getTotalLength();if(!(L>0))return;
+  p.animate([{strokeDasharray:L+' '+L,strokeDashoffset:L},{strokeDasharray:L+' '+L,strokeDashoffset:0}],{duration:600,easing:'cubic-bezier(.3,.6,.2,1)'});
+  if(c)c.animate([{opacity:0},{opacity:0,offset:.7},{opacity:1}],{duration:600})}
+/* 4. la coche se trace pour une séance du trio qui vient d'être faite */
+function mvDone(){if(!S.trio){MV.done=null;return}var d={},id=S.trio.id;S.seances.forEach(function(s){var k=String(s.tr||s.lib||'').replace(/^tr:/,'');if(k.indexOf(id+':')===0)d[k]=1});
+  if(!MV.done||MV.done.id!==id){MV.done={id:id,d:d};return}
+  if(TAB!=='trio'){Object.keys(MV.done.d).forEach(function(k){if(!d[k])delete MV.done.d[k]});return}
+  var o=MV.done.d;MV.done.d=d;if(!mvOk())return;Object.keys(d).forEach(function(k){if(o[k])return;var a=k.split(':'),w=+a[a.length-2],c=a[a.length-1],r=document.querySelector('.wj[data-w="'+w+'"][data-c="'+c+'"] .trk svg');
+    if(r)[].forEach.call(r.querySelectorAll('path,polyline'),function(p){var L=p.getTotalLength();p.animate([{strokeDasharray:L+' '+L,strokeDashoffset:L},{strokeDasharray:L+' '+L,strokeDashoffset:0}],{duration:360,delay:160,fill:'backwards',easing:'cubic-bezier(.16,1,.3,1)'})});
+    var q=trCodes(w).filter(function(x){return !trOpt(w,x)||trSes(w,x)}).indexOf(c),i=document.querySelector('.trg [data-v="'+w+'"]');i=i&&i.querySelectorAll('i')[q];
+    if(i)i.animate([{transform:'scale(.3)',opacity:0},{transform:'none',opacity:1}],{duration:300,delay:360,fill:'backwards',easing:'cubic-bezier(.16,1,.3,1)'})})}
+paint=(function(f){return function(){f();try{mvRing();mvCurve();mvDone()}catch(e){}}})(paint);
 
 if('serviceWorker' in navigator){
   var _rl=false;
