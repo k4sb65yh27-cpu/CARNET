@@ -5,7 +5,7 @@ Carnet d'entraînement complet sur téléphone : musculation, poids du corps, co
 <p>
 <img src="docs/accueil.png" width="200" alt="Accueil">
 <img src="docs/seance.png" width="200" alt="Séance guidée">
-<img src="docs/nutrition.png" width="200" alt="Nutrition">
+<img src="docs/exercice.png" width="200" alt="Exercice en 3D">
 </p>
 
 ## Fonctions
@@ -19,7 +19,8 @@ Tu choisis ce qui compte (muscle, poids du corps, course, condition physique, fo
 - Remplacement d'un exercice par un équivalent faisable avec ton matériel, pour la séance ou pour la suite du programme.
 - Séance sur mesure composée selon ton temps, ton matériel, ton niveau et les muscles reposés.
 - Carte musculaire : séries par muscle sur 7 ou 30 jours, récupération estimée.
-- Modèles de séance, blocs de surcharge, séance libre, bibliothèque d'exercices avec pictogrammes animés.
+- Modèles de séance, blocs de surcharge, séance libre, bibliothèque d'exercices.
+- Mouvements en 3D dans la fiche des exercices : lecture, ralenti, vue de dos, muscles sollicités en couleur, erreurs à éviter. Un pictogramme remplace la 3D quand le mouvement n'est pas disponible.
 
 **Poids du corps**
 Progressions par niveaux pour chaque mouvement (tirage, poussée, dips, jambes, gainage), phases avec critères de passage, circuits lancés seuls avec chrono de maintien.
@@ -27,6 +28,7 @@ Progressions par niveaux pour chaque mouvement (tirage, poussée, dips, jambes, 
 **Course et cardio**
 - Plans de course 5 km, 10 km, semi et marathon : plan daté, allures calculées depuis la VMA ou le temps visé, semaines allégées, affûtage.
 - Temps estimés sur 5 km, 10 km, semi et marathon, records et kilométrage.
+- Course saisie en une ligne (`20' @6'30 + 8x400m @4'15 r 1' + 10'`), découpée en blocs modifiables.
 - Chrono guidé par étapes, catalogue de séances (VO2 max, seuil, ergomètres, workouts au chrono, routine réveil).
 - Montre et tapis : export d'une séance en fichier .FIT pour montre Garmin, fiche d'étapes à recopier sur Apple Watch, mode tapis avec vitesses au dixième de km/h et pente conseillée.
 
@@ -46,8 +48,8 @@ Séances, volume, distance, tendances sur 12 semaines, régularité, records.
 
 <p>
 <img src="docs/plan-course.png" width="200" alt="Plan de course">
-<img src="docs/montre-tapis.png" width="200" alt="Montre et tapis">
-<img src="docs/courses.png" width="200" alt="Liste de courses">
+<img src="docs/effort.png" width="200" alt="Phase d'effort">
+<img src="docs/nutrition.png" width="200" alt="Nutrition">
 </p>
 
 ## Programmes
@@ -62,7 +64,7 @@ Ouvre le site de l'application sur ton téléphone :
 - **iPhone** : Safari, bouton Partager, « Sur l'écran d'accueil ».
 - **Android** : Chrome, menu, « Installer l'application ».
 
-L'application fonctionne ensuite hors ligne. Les notes de chaque version sont consultables dans Réglages > Notes de version.
+L'application fonctionne ensuite hors ligne. Les notes de chaque version sont consultables dans Catalogue > Réglages > Notes de version. Les mouvements 3D consultés restent disponibles hors ligne ; un bouton de Réglages les télécharge tous.
 
 ## Données
 
@@ -71,9 +73,10 @@ Tout est stocké localement sur l'appareil (localStorage, et IndexedDB pour les 
 ## Technique
 
 - Application en un seul fichier `index.html` (HTML, CSS et JavaScript sans dépendance), service worker `sw.js` pour le hors ligne, `manifest.webmanifest`.
+- Mouvements 3D dans `ex/` : fichiers binaires et vignettes chargés à la demande, affichés par un moteur WebGL2 écrit pour l'application.
 - Politique de sécurité du contenu (CSP) stricte : script autorisé par son empreinte, aucune ressource externe.
 - Hébergement statique (GitHub Pages).
 
 ## Droits
 
-Tous droits réservés. Le code est consultable mais aucune licence d'utilisation, de copie ou de redistribution n'est accordée.
+Tous droits réservés. Le code est consultable mais aucune licence d'utilisation, de copie ou de redistribution n'est accordée. Exceptions : les fichiers de `ex/` et la police Jost, sous leurs licences d'origine (voir `LICENCES.txt`).
