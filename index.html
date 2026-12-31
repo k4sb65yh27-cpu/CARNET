@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-jVWAVM8sL+JSMCiLvt07quZws8j7IzBxhEZsfQAENus='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-fFzfIpCK+AmSOPJaYzH8/BavYT0fmUNFoTI7lFEpXk0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#0c1522">
 <meta name="color-scheme" content="dark light">
@@ -19,8 +19,8 @@
 <meta property="og:image:alt" content="Écran d'accueil de Carnet">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.0.0">
-<link rel="icon" type="image/png" href="icon-192.png?v=3.0.0">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.0.1">
+<link rel="icon" type="image/png" href="icon-192.png?v=3.0.1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Carnet">
@@ -1641,6 +1641,15 @@ body.ab:not(.ses) .abar{bottom:calc(58px + var(--sb));padding-bottom:12px}
 @media(max-width:350px){.bst input[data-kp][data-l="5"]{font-size:68px}.bst input[data-kp][data-l="6"]{font-size:56px}}
 @media(max-height:680px){.rnr .tb{width:min(100%,34vh)}.rnr .tgt .m{font-size:30px}.rnr .tgt .m2,.rnr .tgt .fc,.rnr .next,.rnr .rd{font-size:16px;margin-top:4px}.rnr summary{min-height:44px}#app .tb{max-width:38vh}}
 
+/* ---------- 3.0.1 : fermeture des feuilles ---------- */
+html:has(>body.lock){overflow:hidden}
+.shx{position:sticky;top:0;float:right;z-index:5;width:48px;height:48px;margin:-14px -12px 0 8px;padding:0;border:0;border-radius:4px;background:var(--bg);color:var(--ink);display:flex;align-items:center;justify-content:center}
+.shx svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+/* ---------- 3.0.1 : en-tête opaque, sans titre qui transparaît ni zoom pendant le défilement ---------- */
+.top,.top:before{background:var(--bg)}.top:before{opacity:1;transition:none}
+.lt,body.sc .lt{opacity:1;transform:none;transition:none;will-change:auto}
+.top h1{transform:none}
+
 </style>
 </head>
 <body>
@@ -1668,7 +1677,7 @@ function hlong(s){s=Math.round(s/60);var h=Math.floor(s/60),m=s%60;
 function nfmt(v){return (Math.round(v*10)/10).toString().replace('.',',')}
 
 /* ================= STATE ================= */
-var KEY='carnet-v1', SCHEMA=32, VERSION='3.0.0';
+var KEY='carnet-v1', SCHEMA=32, VERSION='3.0.1';
 /* ================= HALTÉROPHILIE (schéma 18) =================
    RM1 par mouvement (S.halt.rm[k]={v,d}), matériel (barre, colliers, disques cochés), constructeur de séance par blocs en % du RM1,
    programmes « methode:'pct' » (chaque exercice : hm = RM de référence, pct[] par série), partage en % par fichier ou lien (#p=).
@@ -2556,10 +2565,11 @@ function weekOf(dateISO){
 
 
 /* ================= SHEETS ================= */
+var SHTOP='<div class="grab"></div><button class="shx" data-act="close" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>';
 function openSheet(h){
   closeSheet(1);
   var d=document.createElement('div');d.className='sheet';d.id='sheet';
-  d.innerHTML='<div><div class="grab"></div>'+h+'</div>';
+  d.innerHTML='<div>'+SHTOP+h+'</div>';
   d.addEventListener('click',function(e){if(e.target===d)closeSheet()});
   document.body.appendChild(d); document.body.classList.add('lock'); hap('sel');
   /* glisser vers le bas pour fermer : suivi 1:1, voile lié, fermeture sur distance ou vitesse, retour amorti */
@@ -2771,7 +2781,10 @@ function stvAfter(id){if(!S.prefs.stv)return;var s=seanceById(id);if(!s)return;
 /* ================= ONBOARDING ================= */
 var KONB='carnet-onb', KVER='carnet-ver', KNVU='carnet-notes-vu', MAJDE='';
 /* Registre des nouveautés : une entrée par version, la plus récente en tête. [pictogramme, titre, texte] */
-var NEWS=[{v:'3.0.0',l:[
+var NEWS=[{v:'3.0.1',l:[
+  ['check','Fermer une fiche','Une croix ferme chaque fiche. Tirer une fiche vers le bas ne fait plus défiler la page en dessous.'],
+  ['check','Titres nets en haut','Le bandeau du haut est opaque : un titre qui défile ne se superpose plus au bouton retour.']]},
+  {v:'3.0.0',l:[
   ['spark','Nouvelle interface','Une séance, une mesure, une action par écran. Quatre onglets : Jour, Plan, Mesures, Catalogue. Les réglages sont en bas du Catalogue.'],
   ['dumbbell','Exercices en 3D','Le mouvement s\'anime dans la fiche de la plupart des exercices, muscles sollicités en couleur, avec ralenti et vue de dos. Dans Réglages, un bouton les télécharge pour le hors ligne.'],
   ['run','Course écrite en une ligne','Écris 20\' @6\'30 + 8x400m @4\'15 r 1\' + 10\', les blocs se remplissent. Ils restent modifiables après coup.'],
@@ -2924,7 +2937,7 @@ var STEPS={
 };
 function vOnb(){
   var h='<div class="onb" id="onb">';
-  h+='<img class="ic" src="icon-192.png?v=3.0.0" alt="">';
+  h+='<img class="ic" src="icon-192.png?v=3.0.1" alt="">';
   if(ONB==='maj'||ONB==='news'){
     var old='';if(ONB==='maj'){try{old=localStorage.getItem(KVER)||''}catch(e){}}
     var nw=NEWS[0];
@@ -6651,7 +6664,7 @@ function go(t){var chg=t&&t!==TAB;if(chg&&isRoot(TAB)&&!isRoot(t))XFROM=TAB;PKCB
   document.body.classList.remove('sc','navmin');_sy=0;paint();if(chg){hap('tap');clearTimeout(_hv);_hv=setTimeout(healView,60)}}
 window.addEventListener('scroll',function(){var y=window.scrollY,d=y-_sy;document.body.classList.toggle('sc',y>30);
     if(Math.abs(d)>14)_sy=y},{passive:true});
-function sheetRefresh(html){var sh=$('#sheet');if(!sh)return;var p=sh.firstChild,y=p.scrollTop;p.innerHTML='<div class="grab"></div>'+html;p.scrollTop=y}
+function sheetRefresh(html){var sh=$('#sheet');if(!sh)return;var p=sh.firstChild,y=p.scrollTop;p.innerHTML=SHTOP+html;p.scrollTop=y}
 
 /* ================= ÉVÉNEMENTS ================= */
 /* clavier : Entrée ou Espace active un élément [data-act] qui n'est pas un bouton natif */
@@ -9976,6 +9989,18 @@ function v3Runner(){var cur=T.phases[T.idx];if(!cur)return '';var t=blockTarget(
     '<div class="btns"><button class="b" data-act="t-stop">Arrêter</button>'+(T.running?'<button class="b" data-act="t-pause">Pause</button>':'<button class="b pri" data-act="t-resume">Reprendre</button>')+'<button class="b'+(cur.m==='w'?' pri':'')+'" data-act="t-next">'+(cur.m==='w'?'Terminé':'Passer')+'</button></div></div></div>';
   return h}
 document.addEventListener('toggle',function(e){if(e.target&&e.target.id==='rall'){V3.all=e.target.open?1:0;if(V3.all)scrollRunner()}},true);
+
+/* ----- une feuille ouverte garde le geste pour elle : la page en dessous ne défile pas (le verrou CSS de body n'atteint pas la fenêtre, html ayant son propre overflow) ----- */
+(function(){var L=null;
+  function pan(e,top,dx,dy){for(;e&&e!==document.documentElement;e=e.parentElement){var c=getComputedStyle(e);
+      if(Math.abs(dx)>Math.abs(dy)){if(e.scrollWidth>e.clientWidth+1&&/auto|scroll/.test(c.overflowX))return true}
+      else if(e.scrollHeight>e.clientHeight+1&&/auto|scroll/.test(c.overflowY)&&(dy>0?e.scrollTop>0:e.scrollTop+e.clientHeight<e.scrollHeight-1))return true;
+      if(e===top)break}return false}
+  document.addEventListener('touchstart',function(e){var t=e.target.closest&&e.target.closest('.sheet,.alert,.kp,#rfull');L=t&&e.touches.length===1?{t:t,x:e.touches[0].clientX,y:e.touches[0].clientY,ok:null}:null},{passive:true});
+  document.addEventListener('touchmove',function(e){if(!L||e.touches.length!==1)return;if(e.target.type==='range')return;
+    if(L.ok===null){var dx=e.touches[0].clientX-L.x,dy=e.touches[0].clientY-L.y;if(!dx&&!dy)return;L.ok=pan(e.target,L.t,dx,dy)}
+    if(!L.ok&&e.cancelable)e.preventDefault()},{passive:false});
+  ['touchend','touchcancel'].forEach(function(n){document.addEventListener(n,function(e){if(!e.touches.length)L=null},{passive:true})})})();
 /* Carnet : lecture d'un déroulé de séance écrit en une ligne.
    drParse(texte, {vma}) -> {items, pente, reste}
    bloc  : {s, dm, kmh, w, i, lab, rec}        s en secondes, dm en mètres
