@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-7HvUP3X5MqgQyJfAWitym/2K/1vK458F1PsrjouuwJg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-bJsqWtd0yV33k3fk4evSAuNwhwCvfI9PRuAiHEYziUQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#0c1522">
 <meta name="color-scheme" content="dark light">
@@ -19,8 +19,8 @@
 <meta property="og:image:alt" content="Écran d'accueil de Carnet">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.3.0">
-<link rel="icon" type="image/png" href="icon-192.png?v=3.3.0">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.4.0">
+<link rel="icon" type="image/png" href="icon-192.png?v=3.4.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Carnet">
@@ -1641,10 +1641,26 @@ body.ab:not(.ses) .abar{bottom:calc(58px + var(--sb));padding-bottom:12px}
 @media(max-width:350px){.bst input[data-kp][data-l="5"]{font-size:68px}.bst input[data-kp][data-l="6"]{font-size:56px}}
 @media(max-height:680px){.rnr .tb{width:min(100%,34vh)}.rnr .tgt .m{font-size:30px}.rnr .tgt .m2,.rnr .tgt .fc,.rnr .next,.rnr .rd{font-size:16px;margin-top:4px}.rnr summary{min-height:44px}#app .tb{max-width:38vh}}
 
+/* ---------- 3.4.0 : titre dans la barre du haut, semaine en cercle ---------- */
+.top{padding:var(--st) 24px 0;justify-content:flex-start;gap:16px}.top.hb{padding-left:50px}
+.top h1,body.sc .top h1{flex:1;min-width:0;max-width:none;font-size:30px;font-weight:300;line-height:1.1;opacity:1;transition:none;text-wrap:nowrap}
+.top h1.l2{white-space:normal;text-wrap:wrap;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1}
+body.nl .top h1{opacity:0}body.nl.sc .top h1{opacity:1}
+.top .bk{left:12px;width:44px;padding:0 0 0 8px}
+.tfm{position:relative;flex:none;background:none;border:0;padding:0;min-height:44px;font-size:18px;color:var(--ink);white-space:nowrap}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* bande pleine : une couleur unie reste identique sous le flou d'iOS, seul le titre doit rester dessous */
+body .top,body .top:before{background:var(--pl)}.top:after{display:none}.wrap{padding-top:calc(var(--nb) + var(--st) + 18px)}
+.lt{margin:0 0 18px}.lt .dt,:root[data-theme="light"] .lt .dt{margin:0}
+.toast:not(.on){visibility:hidden}
+.sem svg{position:absolute;inset:0}.sem path{stroke-width:2.5}.sem .sr{stroke:var(--fa)}.sem .sp{stroke:var(--mu)}.sem .st{stroke:var(--ink)}.sem .sd{stroke:var(--to);stroke-width:4}
+.sem text{font-family:var(--sans);font-size:16px;text-anchor:middle;fill:var(--mu)}.sem text.au{fill:var(--ink);font-weight:500}.sem text.ok{fill:var(--to)}
+#app .tb.sem{width:min(342px,100%,max(37vh,250px));margin-top:0}#app .sem .tc b{font-size:15.5cqw;line-height:1.05}#app .sem .tc span{font-size:clamp(13px,5.6cqw,18px);line-height:1.2}
+.jnr{display:flex;align-items:baseline;justify-content:space-between;gap:16px}.jm{flex:none;font-size:20px;color:var(--mu)}.jnr+.jx{margin-bottom:6px}.jl.jd{margin:0 0 8px}
 /* ---------- 3.3.0 : mouvement ---------- */
 .fade{animation:vgo .2s var(--ez-out)}@keyframes vgo{from{opacity:0;transform:translateX(var(--vx,0px))}to{opacity:1;transform:none}}
 .mvl{position:absolute;height:2px;background:var(--ink);transform-origin:0 50%;pointer-events:none}
-.mvr{-webkit-mask-image:conic-gradient(#000 var(--sw),transparent calc(var(--sw) + 1deg));mask-image:conic-gradient(#000 var(--sw),transparent calc(var(--sw) + 1deg))}
+.mvr{-webkit-mask-image:conic-gradient(from -26deg,#000 var(--sw),transparent calc(var(--sw) + 1deg));mask-image:conic-gradient(from -26deg,#000 var(--sw),transparent calc(var(--sw) + 1deg))}
 /* ---------- 3.2.1 : flou système d'iOS 26 sous la barre d'état ----------
    Icône installée avec l'ancien réglage (black-translucent, lu à l'installation) : la page passe sous la barre d'état et iOS floute environ 40 px dessous.
    La marge haute vaut alors plus de 0 : tout le contenu fixe descend de 28 px. Nouvelle installation : marge à 0, rien ne bouge. */
@@ -1671,7 +1687,7 @@ html:has(>body.lock){overflow:hidden}
 </style>
 </head>
 <body>
-<div class="top"><button class="bk" id="tbk" style="display:none"></button><h1 id="ttl">Carnet</h1><span class="sub" id="tsub"></span></div>
+<div class="top"><button class="bk" id="tbk" style="display:none"></button><h1 id="ttl">Carnet</h1><button class="tfm" id="tfm" data-act="tab" data-t="forme" style="display:none"></button></div>
 <main class="wrap" id="app"></main>
 <nav class="nav" id="nav"></nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1695,7 +1711,7 @@ function hlong(s){s=Math.round(s/60);var h=Math.floor(s/60),m=s%60;
 function nfmt(v){return (Math.round(v*10)/10).toString().replace('.',',')}
 
 /* ================= STATE ================= */
-var KEY='carnet-v1', SCHEMA=34, VERSION='3.3.0';
+var KEY='carnet-v1', SCHEMA=34, VERSION='3.4.0';
 /* ================= HALTÉROPHILIE (schéma 18) =================
    RM1 par mouvement (S.halt.rm[k]={v,d}), matériel (barre, colliers, disques cochés), constructeur de séance par blocs en % du RM1,
    programmes « methode:'pct' » (chaque exercice : hm = RM de référence, pct[] par série), partage en % par fichier ou lien (#p=).
@@ -2805,7 +2821,10 @@ function stvAfter(id){if(!S.prefs.stv)return;var s=seanceById(id);if(!s)return;
 /* ================= ONBOARDING ================= */
 var KONB='carnet-onb', KVER='carnet-ver', KNVU='carnet-notes-vu', MAJDE='';
 /* Registre des nouveautés : une entrée par version, la plus récente en tête. [pictogramme, titre, texte] */
-var NEWS=[{v:'3.3.0',l:[
+var NEWS=[{v:'3.4.0',l:[
+  ['check','Moins de vide en haut','Le titre de chaque écran monte dans la barre du haut, à côté du bouton retour. Le contenu commence plus haut.'],
+  ['check','Le cercle montre ta semaine','Sept jours, de lundi à dimanche. Les jours faits se colorent, le centre compte les séances. Un appui ouvre le plan.']]},
+  {v:'3.3.0',l:[
   ['check','Des mouvements utiles','Les écrans entrent par la droite et repartent par la gauche, le trait glisse vers l\'option choisie, la séance du jour se déploie, la coche se trace.']]},
   {v:'3.2.1',l:[
   ['check','Haut de l\'écran net','Le bouton retour et les titres ne passent plus dans la zone floutée par iOS sous l\'heure.']]},
@@ -2972,7 +2991,7 @@ var STEPS={
 };
 function vOnb(){
   var h='<div class="onb" id="onb">';
-  h+='<img class="ic" src="icon-192.png?v=3.3.0" alt="">';
+  h+='<img class="ic" src="icon-192.png?v=3.4.0" alt="">';
   if(ONB==='maj'||ONB==='news'){
     var old='';if(ONB==='maj'){try{old=localStorage.getItem(KVER)||''}catch(e){}}
     var nw=NEWS[0];
@@ -6663,13 +6682,12 @@ function paint(){
   if(CO().cur){var cy=$('.runner.co')?$('.runner.co').scrollTop:0;$('#app').innerHTML=vCoRun();$('#nav').innerHTML='';$('#tbk').style.display='none';coTick();
     var rc=$('.runner.co');if(rc&&CO().cur&&CO().cur.st==='end')rc.scrollTop=cy;return}
   var v=TAB==='bilan'?vToday():TAB==='plan'?vPlanT():TAB==='explore'?vExplore():TAB==='xprog'?vXprog():TAB==='xses'?vXses():TAB==='xtool'?vXtool():TAB==='xnut'?vXnut():TAB==='renfo'?vRenfo():TAB==='cardio'?vCardio():TAB==='histo'?vProgres():TAB==='exos'?vExos():TAB==='th'?vTH():TAB==='obj'?vObj():TAB==='prog'?vProg():TAB==='rplan'?vRplan():TAB==='rpnew'?vRpnew():TAB==='cap'?vCap():TAB==='stats'?vStats():TAB==='pg12'?vPg12():TAB==='halt'?vHalt():TAB==='cotes'?vCotes():TAB==='rt'?vRt():XV[TAB]?XV[TAB]():vReg();
-  $('#app').innerHTML=(PG.nolt?'':'<h1 class="lt"><span>'+esc(PG.t)+'</span>'+(PG.sub?'<span class="dt">'+esc(PG.sub)+'</span>':'')+'</h1>')+v;
+  $('#app').innerHTML=(PG.nolt||!PG.sub?'':'<p class="lt"><span class="dt">'+esc(PG.sub)+'</span></p>')+v;
   if(_vfade){_vfade=0;$('#app').classList.remove('fade');void $('#app').offsetWidth;$('#app').classList.add('fade')}
-  $('#ttl').textContent=PG.t;
+  topT();
   var bk=$('#tbk');
   if(PG.back){bk.style.display='';bk.setAttribute('data-act',PG.back.act);if(PG.back.t)bk.setAttribute('data-t',PG.back.t);else bk.removeAttribute('data-t');
-    bk.innerHTML=SVGI.back+'<span>'+esc(PG.back.label)+'</span>'}else bk.style.display='none';
-  $('#tsub').textContent=PG.back?'':(PG.sub||'');
+    bk.innerHTML=SVGI.back+'<span class="vh">Retour : '+esc(PG.back.label)+'</span>'}else bk.style.display='none';
   var navT=navOf(TAB);
   $('#nav').innerHTML=NAVS.map(function(n){return '<button data-act="tab" data-t="'+n[0]+'" aria-current="'+(navT===n[0])+'"><span class="lb">'+n[1]+'</span>'+
     (n[0]==='bilan'&&S.cur&&TAB!=='renfo'?'<span class="dotlive" role="img" aria-label="séance en cours"></span>':'')+'</button>'}).join('');
@@ -6700,6 +6718,10 @@ function paint(){
 }
 function scrollRunner(){var r=$('#rlist');if(!r)return;var c=r.querySelector('.cur');if(c)r.scrollTop=Math.max(0,c.offsetTop-r.offsetTop-40)}
 var _vfade=1,_sy=0;
+/* barre du haut : le titre de l'écran, réduit seulement s'il ne tient pas */
+function topT(){var t=$('#ttl'),m=$('#tfm'),j=TAB==='bilan',q=j&&fmScore(fmDay()),z=30;document.body.classList.toggle('nl',!!PG.nolt&&!j);
+  t.textContent=j?cap(dLong(today())):PG.t;m.style.display=j?'':'none';m.textContent=q?'Forme '+q.p:'Forme du jour';$('.top').classList.toggle('hb',!!PG.back);
+  t.classList.remove('l2');t.style.fontSize=z+'px';while(z>20&&t.scrollWidth>t.clientWidth){z-=2;t.style.fontSize=z+'px'}if(t.scrollWidth>t.clientWidth)t.classList.add('l2')}
 function navPos(){var n=$('#nav'),c=n&&n.querySelector('[aria-current="true"]');if(c){n.style.setProperty('--cx',(c.offsetLeft+c.offsetWidth/2-30)+'px');n.style.setProperty('--pl',c.offsetLeft+'px');n.style.setProperty('--pw',c.offsetWidth+'px')}}
 function go(t){var chg=t&&t!==TAB;if(chg&&isRoot(TAB)&&!isRoot(t))XFROM=TAB;PKCB=null;if(t)TAB=t;if(chg)_vfade=1;closeSheet(1);document.body.classList.remove('lock');window.scrollTo(0,0);
   document.body.classList.remove('sc','navmin');_sy=0;paint();if(chg){hap('tap');clearTimeout(_hv);_hv=setTimeout(healView,60)}}
@@ -9920,20 +9942,34 @@ function v3Items(){var a=[],p=prgCur(),rp=S.rplan,nx,s,q;
   if(rp&&(nx=rpNext(rp))){s=rpWeek(rp,nx.w).s[nx.i];var ph=rpPh(s),dt=rpDate(rp,nx.w,nx.i,s),km=rpKm(ph);
     a.push({k:'run',nom:s.nom,t:s.nom,min:Math.round(rpTot(ph)/60),lv:v3Lv(ph),x:(dt===today()?'Prévue aujourd\'hui. ':dt<today()?'À rattraper, prévue '+JN[(pDate(dt).getDay()+6)%7]+'. ':'Prévue '+JN[(pDate(dt).getDay()+6)%7]+' '+dMed(dt)+'. ')+s.desc+(km?' Environ '+nfmt(km)+' km.':''),bl:v3Ph(ph),
       go:'data-act="v3-run" data-w="'+nx.w+'" data-i="'+nx.i+'"',btn:'Démarrer',more:['data-act="rp-open" data-w="'+nx.w+'" data-i="'+nx.i+'"','Régler la séance ou l\'envoyer à la montre'],d:dt<=today()?0:2})}
-  if(p&&(nx=prgNext(p))&&nx.s){s=nx.s;q=v3Prg(p,s);a.push({k:'prg',nom:'Séance '+s.code,t:nz(s.nom)===nz('Séance '+s.code)?s.nom:'Séance '+s.code,min:q.min,lv:q.lv,x:(nz(s.nom)===nz('Séance '+s.code)?'':s.nom+'. ')+(q.bl.length?q.bl.length+' exercice'+(q.bl.length>1?'s':'')+', '+q.ns+' séries.':'')+' '+prgWeekN(p)+' cette semaine.',bl:q.bl,go:'data-act="prg-start" data-v="'+esc(s.code)+'"',btn:'Démarrer',more:['data-act="tab" data-t="renfo"','Choisir une autre séance'],d:1})}
+  if(p&&(nx=prgNext(p))&&nx.s){s=nx.s;q=v3Prg(p,s);a.push({k:'prg',nom:'Séance '+s.code,t:nz(s.nom)===nz('Séance '+s.code)?s.nom:'Séance '+s.code,min:q.min,lv:q.lv,x:(nz(s.nom)===nz('Séance '+s.code)?'':s.nom+'. ')+(q.bl.length?q.bl.length+' exercice'+(q.bl.length>1?'s':'')+', '+q.ns+' séries.':''),bl:q.bl,go:'data-act="prg-start" data-v="'+esc(s.code)+'"',btn:'Démarrer',more:['data-act="tab" data-t="renfo"','Choisir une autre séance'],d:1})}
   var b=blocActif();if(b&&!blocFini(b)){var ns=b.exos.map(function(){return +b.series||4});a.push({k:'bloc',nom:b.nom,t:b.nom,min:Math.round(b.exos.length*(+b.series||4)*(40+(S.prefs.rest||120))/300)*5,lv:v3LvR(ns),x:'Semaine '+blocSemaine(b)+' sur '+b.semaines+', '+b.exos.length+' exercices.',bl:b.exos.map(function(x){var e=exo(x.exoId);return e?{a:e.nom,e:e,b:b.series+' × '+(x.reps||b.reps)}:null}).filter(Boolean),go:'data-act="bloc-start" data-id="'+b.id+'"',btn:'Démarrer',d:1})}
   var k=rqKey(),cp=S.prefs.cap||[];if(k!=='none'&&(cp.indexOf('forme')>=0||S.prefs.rq)){var o=rqOpt(k);a.push({k:'rq',nom:o[1],t:o[1],min:0,lv:v3LvR([5,5,5,5]),x:o[2]+'.',bl:[],go:'data-act="rq-go" data-v="'+esc(k)+'"',btn:'Ouvrir la routine',d:1})}
   a.sort(function(x,y){return x.d-y.d});return a}
 function PGn(c){var b=c.blocId?S.blocs.filter(function(x){return x.id===c.blocId})[0]:null;return b?b.nom:c.prog?(c.prog.pid==='halt'||String(c.prog.code).charAt(0)==='@'?String(c.nom||'Circuit').split(' · ').pop():'Séance '+c.prog.code):(c.nom||'Séance libre')}
-function v3Jour(){var a=v3Items(),fs=fmScore(fmDay()),h='<div class="jh"><h1>'+esc(cap(dLong(today())))+'</h1><button data-act="tab" data-t="forme">'+(fs?'Forme '+fs.p:'Forme du jour')+'</button></div>';
-  if(!a.length)return h+'<div class="jv"><div class="tb">'+v3Svg([.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5,.5])+'<span class="tc md"><b>Jour 1</b></span></div>'+
+/* la semaine : sept jours, faits, prévus ou libres */
+function v3Sem(){var m0=monday(today()),D=[0,1,2,3,4,5,6].map(function(){return {ok:0,td:0}}),L={},rp=S.rplan,p=prgCur(),n=0,r=0,g;
+  function put(d,ok){var i=Math.round((pDate(d)-pDate(m0))/864e5);if(ok)n++;else r++;if(i>=0&&i<7)D[i][ok?'ok':'td']++}
+  if(rp&&rpWk(rp)<rpW(rp)){var w=rpWk(rp);rpWeek(rp,w).s.forEach(function(x,j){var id=rpId(rp,w,j);if(!rpDone(rp,w,j))put(rpDate(rp,w,j,x),0)})}
+  if(trInW()){var k=trCw();trCodes(k).forEach(function(c){if(trSes(k,c)||trOpt(k,c))return;var d=trDay(k,c);put(d<today()?today():d,0)})}
+  S.seances.forEach(function(x){if(!x.ann&&x.date>=m0&&x.date<=addDays(m0,6))put(x.date,1)});
+  if(p){g=prgWeekN(p).split(' sur ');r+=Math.max(0,g[1]-g[0])}
+  return {D:D,n:n,t:n+r,i:Math.round((pDate(today())-pDate(m0))/864e5)}}
+function v3SemT(w){return w.t>w.n?w.n+' sur '+w.t:String(w.n)}
+function v3SemS(w){return 'séance'+((w.t>w.n?w.t:w.n)>1?'s':'')}
+function v3SemSvg(w){var P={r:'',p:'',t:'',d:''},tx='',R=Math.PI*2/7;w.D.forEach(function(x,i){var k=x.ok?'d':x.td?(i===w.i?'t':'p'):'r',q=k==='r'?100:k==='d'?122:114,c=i*R-Math.PI/2;
+    for(var j=-3;j<=3;j++){var a=c+j*R/8,b=a+.16*(q-88)/37;P[k]+='M'+(150+88*Math.cos(a)).toFixed(1)+' '+(150+88*Math.sin(a)).toFixed(1)+'L'+(150+q*Math.cos(b)).toFixed(1)+' '+(150+q*Math.sin(b)).toFixed(1)}
+    tx+='<text class="'+(i===w.i?'au':x.ok?'ok':'')+'" x="'+(150+141*Math.cos(c+.09)).toFixed(1)+'" y="'+(155.5+141*Math.sin(c+.09)).toFixed(1)+'">'+'LMMJVSD'[i]+'</text>'});
+  return '<svg class="w0" viewBox="0 0 300 300" aria-hidden="true"><path class="sr" d="'+P.r+'"/><path class="sp" d="'+P.p+'"/><path class="st" d="'+P.t+'"/>'+tx+'</svg><svg class="w1" viewBox="0 0 300 300" aria-hidden="true"><path class="sd" d="'+P.d+'"/></svg>'}
+function v3SemB(){var w=v3Sem(),t=v3SemT(w),s=v3SemS(w);return '<button class="tb sem" data-act="tab" data-t="plan" aria-label="'+t+' '+s+' cette semaine. Voir le plan">'+v3SemSvg(w)+'<span class="tc"><b>'+t+'</b><span>'+s+'<br>cette semaine</span></span></button>'}
+function v3Jour(){var a=v3Items(),h='';
+  if(!a.length)return '<div class="jv">'+v3SemB()+
     '<h2 class="jn">Aucune séance prévue</h2><p class="jx">Un programme ou une course fixe la séance du jour. Une séance libre démarre tout de suite.</p><button class="b pri full" data-act="tab" data-t="'+((S.prefs.cap||[]).length?'xprog':'cap')+'">'+((S.prefs.cap||[]).length?'Choisir un programme':'Choisir mes objectifs')+'</button><button class="jl" data-act="log-pick">Noter une séance déjà faite</button></div>';
-  if(V3.i>=a.length)V3.i=0;var x=a[V3.i];
+  if(V3.i>=a.length)V3.i=0;var x=a[V3.i],T1='<div class="jnr"><h2 class="jn">'+esc(x.t)+'</h2>'+(x.min?'<span class="jm">'+x.min+' min</span>':'')+'</div>';
   if(a.length>1)h+='<div class="jt" role="group" aria-label="Séances du jour">'+a.map(function(y,i){return '<button data-act="v3-i" data-v="'+i+'" aria-pressed="'+(i===V3.i)+'">'+esc(y.nom)+'</button>'}).join('')+'</div>';
-  if(V3.d&&x.bl.length)h+='<div style="margin-top:20px">'+v3Flat(x.lv,342,90)+'</div><h2 class="jn">'+esc(x.t)+'</h2><div class="jb">'+x.bl.map(function(b){return '<div>'+(b.e?vzE(b.e,'sm'):'')+'<span class="g">'+esc(b.a)+'</span><span class="d">'+esc(b.b)+'</span></div>'}).join('')+'</div>'+
+  if(V3.d&&x.bl.length)h+='<div style="margin-top:20px">'+v3Flat(x.lv,342,90)+'</div>'+T1+'<div class="jb">'+x.bl.map(function(b){return '<div>'+(b.e?vzE(b.e,'sm'):'')+'<span class="g">'+esc(b.a)+'</span><span class="d">'+esc(b.b)+'</span></div>'}).join('')+'</div>'+
       (x.more?'<button class="jl l" '+x.more[0]+'>'+x.more[1]+'</button>':'')+'<button class="jl l" data-act="v3-d" style="margin-bottom:12px">Fermer le détail</button>';
-  else h+='<button class="tb" data-act="v3-d" data-sw="1" aria-label="Voir le contenu de la séance '+esc(x.t)+'"'+(x.bl.length?'':' disabled')+'>'+v3Svg(x.lv,x.at===undefined?undefined:x.at*4-.5)+'<span class="tc'+(x.min>99?' md':'')+'">'+(x.min?'<b>'+x.min+'</b><span>minutes</span>':'<span>Routine quotidienne</span>')+'</span></button>'+
-      '<h2 class="jn">'+esc(x.t)+'</h2><p class="jx">'+esc(x.x)+'</p>';
+  else h+=v3SemB()+'<div data-sw="1">'+T1+'<p class="jx">'+esc(x.x)+'</p></div>'+(x.bl.length?'<button class="jl l jd" data-act="v3-d">Voir le contenu de la séance</button>':'');
   if(x.k==='run'&&fmLow()&&fmHard(fmRunDue()))h+=fmRest(fmRunDue());
   return h+'<button class="b pri full" '+x.go+'>'+esc(x.btn)+'</button><button class="jl" data-act="log-pick">Noter une séance déjà faite</button>'}
 ACT['v3-i']=function(b){V3.i=+b.dataset.v;V3.d=0;hap('sel');paint()};
@@ -10086,7 +10122,7 @@ function trNext(){var t=S.trio;if(!t||trWk()>11)return null;for(var w=trCw();w<1
 function trWn(w){var L=trCodes(w).filter(function(c){return !trOpt(w,c)});return [L.filter(function(c){return trSes(w,c)}).length,L.length]}
 /* carte du jour */
 function trJour(){var n=S.trio&&trNext();if(!n)return null;var o=trItem(n.w,n.c),k=trWn(n.w),low=typeof fmLow==='function'&&fmLow();
-  return {k:'trio',nom:'Trio hybride',t:o.n,min:o.min,lv:o.lv,x:(n.bonus?'En plus, si tu es en forme. ':n.later?'Semaine '+(n.w+1)+', à partir du '+dMed(addDays(S.trio.from,n.w*7))+'. ':'Séance '+(k[0]+1)+' sur '+k[1]+' cette semaine. ')+o.x+(low&&!trLight(n.w)?' Forme basse aujourd\'hui : retire une série ou un tour.':''),bl:o.bl,
+  return {k:'trio',nom:'Trio hybride',t:o.n,min:o.min,lv:o.lv,x:(n.bonus?'En plus, si tu es en forme. ':n.later?'Semaine '+(n.w+1)+', à partir du '+dMed(addDays(S.trio.from,n.w*7))+'. ':'')+o.x+(low&&!trLight(n.w)?' Forme basse aujourd\'hui : retire une série ou un tour.':''),bl:o.bl,
     go:'data-act="tr-go" data-w="'+n.w+'" data-c="'+n.c+'"',btn:'Démarrer',more:['data-act="tab" data-t="trio"','Toute la semaine et mon suivi'],d:n.later||n.bonus?2:0}}
 function trGo(w,c,st){var t=S.trio;if(!t)return;
   if(c==='A'){if(S.cur){toast('Termine d\'abord la séance en cours');go('renfo');return}
@@ -10512,9 +10548,9 @@ function mvSeg(){var m=MV.seg;MV.seg=null;if(!m||!mvOk())return;var b=(m.sh?$('#
   b.animate([{borderBottomColor:'transparent'},{borderBottomColor:'transparent'}],{duration:240});
   var z=i.animate([{transform:'translate('+(m.l-b.offsetLeft)+'px,'+(m.t-b.offsetTop-b.offsetHeight)+'px) scaleX('+(m.w/b.offsetWidth)+')'},{transform:'none'}],{duration:240,easing:'cubic-bezier(.16,1,.3,1)'});
   z.onfinish=z.oncancel=function(){i.remove()}}
-/* 3. la séance se déploie : turbine du jour, courbe d'une mesure */
-function mvRing(){var b=TAB==='bilan'&&$('.jv .tb,button.tb'),s=b&&b.querySelector('svg'),k=s?(V3.i+'|'+(s.innerHTML.length)):'';if(!s){if(TAB!=='bilan')MV.ring='';return}
-  if(k===MV.ring)return;MV.ring=k;if(!MV.on||!mvOk()||onbOn())return;s.classList.add('mvr');var z=s.animate([{'--sw':'0deg'},{'--sw':'360deg'}],{duration:600,easing:'cubic-bezier(.3,.6,.2,1)'});z.onfinish=z.oncancel=function(){s.classList.remove('mvr')}}
+/* 3. la semaine se remplit de lundi à aujourd'hui ; la courbe d'une mesure se trace */
+function mvRing(){var s=TAB==='bilan'&&$('.sem .w1'),k=s?today()+s.innerHTML:'';if(!s){if(TAB!=='bilan')MV.ring='';return}
+  if(k===MV.ring)return;MV.ring=k;if(!MV.on||!mvOk()||onbOn()||!s.firstChild.getAttribute('d'))return;s.classList.add('mvr');var z=s.animate([{'--sw':'0deg'},{'--sw':'360deg'}],{duration:700,easing:'cubic-bezier(.3,.6,.2,1)'});z.onfinish=z.oncancel=function(){s.classList.remove('mvr')}}
 function onbOn(){return typeof ONB!=='undefined'&&!!ONB}
 function mvCurve(){if(TAB!=='mes1'){MV.curve='';return}var p=$('.mg .a'),c=$('.mg .c'),k=String(V3.m);if(!p||k===MV.curve)return;MV.curve=k;if(!mvOk())return;var L=p.getTotalLength();if(!(L>0))return;
   p.animate([{strokeDasharray:L+' '+L,strokeDashoffset:L},{strokeDasharray:L+' '+L,strokeDashoffset:0}],{duration:600,easing:'cubic-bezier(.3,.6,.2,1)'});
