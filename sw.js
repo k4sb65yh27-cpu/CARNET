@@ -1,4 +1,4 @@
-const V='carnet-v3.6.0';
+const V='carnet-v3.6.1';
 // visuels d'exercices : fichiers fixes, gardés d'une version à l'autre
 const X='carnet-ex3d-1';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
