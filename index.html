@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-yBDTDm2mbeXD/UhwnuT/lIJiRVCPoHBb0iJeKXziB4w='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-/cVZfJJcmau9ccmDa8Q3JMCBfYbAhY994HyoMDpZocg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#0c1522">
 <meta name="color-scheme" content="dark light">
@@ -19,8 +19,8 @@
 <meta property="og:image:alt" content="Écran d'accueil de Carnet">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.5.0">
-<link rel="icon" type="image/png" href="icon-192.png?v=3.5.0">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.5.1">
+<link rel="icon" type="image/png" href="icon-192.png?v=3.5.1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Carnet">
@@ -1714,6 +1714,17 @@ html:has(>body.lock){overflow:hidden}
 .lt,body.sc .lt{opacity:1;transform:none;transition:none;will-change:auto}
 .top h1{transform:none}
 
+/* ---------- 3.5.1 : premier démarrage. Le fond reste opaque, seul le contenu entre ; la barre du bas ne laisse rien passer ---------- */
+.onb{animation:none}
+.onb.in>:not(.dph):not(.dpb){animation:vgo .24s var(--ez-out) backwards}.onb.in>:nth-child(3){animation-delay:30ms}.onb.in>:nth-child(4){animation-delay:60ms}.onb.in>:nth-child(n+5):not(.dpb){animation-delay:90ms}
+.dep{display:flex;flex-direction:column;padding-top:calc(var(--st) + 10px);padding-bottom:0}.dep>*{flex:none}.dep .dph{margin-bottom:18px}
+.dpb{z-index:1;margin:auto -20px 0;padding:12px 20px calc(var(--sb) + 14px);background:var(--bg);border-top:1px solid var(--li)}
+.dep>:nth-last-child(2){margin-bottom:20px}.dpb .b.gh{color:var(--ink);font-size:18px;min-height:44px;padding:8px}
+.dep .dpb button.b.big{height:60px}.dpb .b{transition:background .2s,color .2s}.dpb .b:disabled{opacity:1;background:var(--pl);color:var(--mu)}
+.capi,.dpm button{transition:background .2s}.capc{position:relative;transition:background .2s,border-color .2s}
+.capc::after{content:"";position:absolute;left:7px;top:3px;width:6px;height:11px;border:solid var(--on);border-width:0 2px 2px 0;opacity:0;transform:rotate(45deg) scale(.3);transition:transform .24s var(--ez-out),opacity .12s}
+.capi[aria-pressed="true"] .capc::after{opacity:1;transform:rotate(45deg)}
+.dpp .nw{position:relative;background:var(--el3)}.dpp .nw::after{content:"";position:absolute;inset:0;border-radius:2px;background:var(--ac);transform-origin:0 50%}.onb.in:not(.rv) .nw::after{animation:dpf .3s var(--ez-out)}@keyframes dpf{from{transform:scaleX(0)}to{transform:none}}
 </style>
 </head>
 <body>
@@ -1741,7 +1752,7 @@ function hlong(s){s=Math.round(s/60);var h=Math.floor(s/60),m=s%60;
 function nfmt(v){return (Math.round(v*10)/10).toString().replace('.',',')}
 
 /* ================= STATE ================= */
-var KEY='carnet-v1', SCHEMA=34, VERSION='3.5.0';
+var KEY='carnet-v1', SCHEMA=34, VERSION='3.5.1';
 /* ================= HALTÉROPHILIE (schéma 18) =================
    RM1 par mouvement (S.halt.rm[k]={v,d}), matériel (barre, colliers, disques cochés), constructeur de séance par blocs en % du RM1,
    programmes « methode:'pct' » (chaque exercice : hm = RM de référence, pct[] par série), partage en % par fichier ou lien (#p=).
@@ -2851,7 +2862,10 @@ function stvAfter(id){if(!S.prefs.stv)return;var s=seanceById(id);if(!s)return;
 /* ================= ONBOARDING ================= */
 var KONB='carnet-onb', KVER='carnet-ver', KNVU='carnet-notes-vu', MAJDE='';
 /* Registre des nouveautés : une entrée par version, la plus récente en tête. [pictogramme, titre, texte] */
-var NEWS=[{v:'3.5.0',l:[
+var NEWS=[{v:'3.5.1',l:[
+  ['check','Premiers réglages plus nets','L\'accueil n\'apparaît plus derrière les questions. Les étapes glissent dans le sens de la marche, la coche confirme chaque choix.'],
+  ['check','Bouton Continuer lisible','La barre du bas est opaque : le contenu passe dessous sans se mélanger au bouton.']]},
+  {v:'3.5.0',l:[
   ['check','La couleur dit où tu en es','Vert : facile ou dans les temps. Ambre : soutenu ou à surveiller. Orange : intense ou à rattraper. Un mot accompagne toujours la couleur.'],
   ['check','Mesures et plan en un coup d\'œil','Le plan et les mesures s\'ouvrent sur un verdict. Un point de couleur situe chaque mesure. Le choix de couleur dans Réglages disparaît.']]},
   {v:'3.4.0',l:[
@@ -3024,7 +3038,7 @@ var STEPS={
 };
 function vOnb(){
   var h='<div class="onb" id="onb">';
-  h+='<img class="ic" src="icon-192.png?v=3.5.0" alt="">';
+  h+='<img class="ic" src="icon-192.png?v=3.5.1" alt="">';
   if(ONB==='maj'||ONB==='news'){
     var old='';if(ONB==='maj'){try{old=localStorage.getItem(KVER)||''}catch(e){}}
     var nw=NEWS[0];
@@ -3051,8 +3065,10 @@ function vOnb(){
 }
 function st(n,t,s){return '<li><span class="n">'+n+'</span><span>'+t+(s?'<div class="m" style="margin-top:3px">'+s+'</div>':'')+'</span></li>'}
 function showOnb(k){ONB=k;ONBOS=detectOS();document.body.classList.add('lock');
-  var d=document.createElement('div');d.innerHTML=vOnb();document.body.appendChild(d.firstChild)}
-function reOnb(){var e=$('#onb');if(e){var d=document.createElement('div');d.innerHTML=vOnb();e.replaceWith(d.firstChild)}}
+  var d=document.createElement('div');d.innerHTML=vOnb();d=d.firstChild;d.classList.add('in');d.style.setProperty('--vx','16px');document.body.appendChild(d)}
+function reOnb(v){var e=$('#onb');if(!e)return;var d=document.createElement('div'),k=a11Key(document.activeElement);d.innerHTML=vOnb();
+  e.classList.toggle('in',!!v);e.classList.toggle('rv',v<0);e.style.setProperty('--vx',(v||0)*16+'px');e.innerHTML=d.firstChild.innerHTML;
+  if(!v&&k){var b=e.querySelector(k);if(b)b.focus({preventScroll:true})}}
 function doExport(){
   var bl=new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),u=URL.createObjectURL(bl),l=document.createElement('a');
   l.href=u;l.download='carnet-'+today()+'.json';l.click();setTimeout(function(){URL.revokeObjectURL(u)},2000);
@@ -9682,11 +9698,10 @@ var DP=null,DPN=5;
 function dpNew(){return !LOADERR&&!S.prefs.dep&&!S.seances.length&&!S.cur&&!S.prog&&!S.rplan&&!S.trio}
 function dpOpen(){DP={i:0,t:0,d:10};var e=$('#onb');if(e)e.remove();showOnb('dep')}
 function dpHead(){return '<div class="dph">'+(DP.i?'<button class="ib" data-act="dp-b" aria-label="Étape précédente">'+SVGI.back+'</button>':'<span class="dpx"></span>')+
-  '<span class="dpp" role="img" aria-label="Étape '+(DP.i+1)+' sur '+DPN+'">'+[0,1,2,3,4].map(function(i){return '<i class="'+(i<=DP.i?'on':'')+'"></i>'}).join('')+'</span><button class="b gh sm" data-act="dp-skip">Passer</button></div>'}
+  '<span class="dpp" role="img" aria-label="Étape '+(DP.i+1)+' sur '+DPN+'">'+[0,1,2,3,4].map(function(i){return '<i class="'+(i<=DP.i?'on':'')+(i===DP.i?' nw':'')+'"></i>'}).join('')+'</span><button class="b gh sm" data-act="dp-skip">Passer</button></div>'}
 function dpHtml(){var p=S.prefs,c=p.cap||[],h='<div class="onb dep" id="onb" role="dialog" aria-modal="true" aria-label="Premiers réglages">'+dpHead(),nx='Continuer',ok=1;
   if(DP.i===0){ok=c.length;h+='<h1>Qu\'est-ce que tu veux travailler ?</h1><p class="tag2">Un ou plusieurs choix. L\'accueil s\'organise autour.</p><div class="list">'+CAPS.map(function(C){var on=c.indexOf(C.k)>=0;
-      return '<button type="button" class="li capi" data-act="dp-c" data-k="'+C.k+'" aria-pressed="'+on+'">'+capIco(C)+'<span class="grow" style="text-align:left"><div class="t sb">'+C.t+'</div><div class="m">'+C.m+'</div></span><span class="capc" aria-hidden="true"></span></button>'}).join('')+'</div>'+
-      '<button class="b full" data-act="dp-imp">Importer Carnet, Hevy ou Strong</button>'}
+      return '<button type="button" class="li capi" data-act="dp-c" data-k="'+C.k+'" aria-pressed="'+on+'">'+capIco(C)+'<span class="grow" style="text-align:left"><div class="t sb">'+C.t+'</div><div class="m">'+C.m+'</div></span><span class="capc" aria-hidden="true"></span></button>'}).join('')+'</div>'}
   if(DP.i===1){ok=p.niv&&p.jours;h+='<h1>Où en es-tu ?</h1><p class="tag2">Sert à choisir le programme et les exercices proposés.</p><div class="list">'+[['1','Je débute ou je reprends','Moins de 6 mois de pratique régulière'],['2','Je m\'entraîne régulièrement','De 6 mois à 2 ans, mouvements de base acquis'],['3','Je suis confirmé','Plus de 2 ans, charges suivies']].map(function(x){
       return '<button type="button" class="li capi" data-act="dp-n" data-v="'+x[0]+'" aria-pressed="'+(p.niv===+x[0])+'"><span class="grow" style="text-align:left"><div class="t sb">'+x[1]+'</div><div class="m">'+x[2]+'</div></span><span class="capc" aria-hidden="true"></span></button>'}).join('')+'</div>'+
       '<span class="lbl">Séances par semaine</span><div class="seg">'+[2,3,4,5,6].map(function(v){return '<button data-act="dp-j" data-v="'+v+'" aria-pressed="'+(p.jours===v)+'">'+v+'</button>'}).join('')+'</div>'}
@@ -9697,7 +9712,7 @@ function dpHtml(){var p=S.prefs,c=p.cap||[],h='<div class="onb dep" id="onb" rol
       nrow('Heures','dph',DP.t?Math.floor(DP.t/3600)||'':'','h')+nrow('Minutes','dpmn',DP.t?Math.floor(DP.t%3600/60):'','min')+nrow('Secondes','dps',DP.t?DP.t%60:'','s')+'<div class="li nc"><span class="grow"><div class="t">Date du chrono</div><div class="m">approximative si besoin</div></span><input type="date" id="dpdt" max="'+today()+'" value="'+esc(DP.dt||today())+'" style="width:auto"></div></div><p class="foot">Donne ta VMA estimée, donc tes allures. Un test la précisera.</p>'}
   if(DP.i===4){var R=dpReco();nx='Voir l\'accueil';h+='<h1>'+(R.length?'Pour commencer':'C\'est prêt')+'</h1><p class="tag2">'+(R.length?'Choisi d\'après tes réponses. Modifiable à tout moment.':'Le Catalogue contient tout le reste.')+'</p>'+R.map(function(r,i){
       return '<div class="card dpr"><span class="lbl" style="margin:0">'+r.k+'</span><h2>'+esc(r.t)+'</h2><p class="s13 muted">'+esc(r.m)+'</p><button class="b full'+(i?'':' pri')+'" data-act="dp-go" data-k="'+r.a+'" data-v="'+(r.v||'')+'">'+r.b+'</button></div>'}).join('')}
-  return h+'<div class="onbb dpb"><button class="b big'+(DP.i<4?' pri':'')+'" data-act="dp-x"'+(ok?'':' disabled')+'>'+nx+'</button></div></div>'}
+  return h+'<div class="onbb dpb">'+(DP.i?'':'<button class="b gh" data-act="dp-imp">Importer Carnet, Hevy ou Strong</button>')+'<button class="b big'+(DP.i<4?' pri':'')+'" data-act="dp-x"'+(ok?'':' disabled')+'>'+nx+'</button></div></div>'}
 /* une recommandation par objectif, matériel et disponibilité d'abord */
 function dpReco(){var p=S.prefs,c=p.cap||[],m=p.mat||[],n=p.niv||1,j=p.jours||3,o=[],has=function(k){return m.indexOf(k)>=0};
   function pg(id,w){var q=PG12.filter(function(x){return x.id===id})[0];return q&&{k:w,t:q.nom,m:q.desc.replace(/ (et un banc|Haltères et banc\.)/,function(z,b){return pgNb()?(b==='et un banc'?'':' Haltères.'):z})+(q.eq==='db'&&pgNb()?' Version sans banc.':''),a:'pg',v:id,b:'Voir et démarrer'}}
@@ -9712,7 +9727,10 @@ function dpReco(){var p=S.prefs,c=p.cap||[],m=p.mat||[],n=p.niv||1,j=p.jours||3,
   if(c.indexOf('forme')>=0)o.push({k:'Au quotidien',t:'Une routine courte chaque jour',m:'Choisis celle qui s\'affiche sur l\'accueil.',a:'rq',b:'Choisir la routine'});
   return o.filter(Boolean).slice(0,3)}
 function dpEnd(){S.prefs.dep=1;save();DP=null;ONB=null;onbSeal();var e=$('#onb');if(e)e.remove();document.body.classList.remove('lock')}
-function dpRe(top){var e=$('#onb'),y=e&&!top?e.scrollTop:0;reOnb();e=$('#onb');if(e){e.scrollTop=y;if(top){var h=e.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}}}
+/* un choix met à jour l'état des boutons sans rien redessiner : ni fondu rejoué, ni saisie ou défilement perdus */
+function dpSync(e){var d=document.createElement('div');d.innerHTML=vOnb();var a=e.querySelectorAll('button'),b=d.querySelectorAll('button');if(a.length!==b.length){reOnb(0);return}
+  [].forEach.call(a,function(x,i){var p=b[i].getAttribute('aria-pressed');if(p!==null)x.setAttribute('aria-pressed',p);x.disabled=b[i].disabled})}
+function dpRe(v){var e=$('#onb');if(!e)return;if(!v){dpSync(e);return}reOnb(v);e.scrollTop=0;var h=e.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
 vOnb=(function(f){return function(){return ONB==='dep'&&DP?dpHtml():f()}})(vOnb);
 /* après l'écran d'installation, ou directement en mode app */
 onbClose=(function(f){return function(){f();if(dpNew())dpOpen()}})(onbClose);
@@ -9733,7 +9751,7 @@ ACT['dp-r']=function(b){dpKeep();DP.d=+b.dataset.v;hap('tap');dpRe()};
 ACT['dp-x']=function(){if(DP.i===3){dpKeep();if(DP.t){var s=DP.t,D=RPD[DP.d],v=s?D.km/(s/3600):0;if(!(v>=5&&v<=23)){toast('Temps à vérifier pour '+D.c);return}
       S.prefs.vma=Math.round(v/D.pct*10)/10;S.perf=(S.perf||[]).filter(function(x){return x.nom!=='Chrono de départ'});S.perf.push({id:uid(),d:DP.dt||today(),km:D.km,t:s,nom:'Chrono de départ',type:'course'});save()}}
   if(DP.i>=4){dpEnd();go('bilan');return}DP.i++;hap('sel');dpRe(1)};
-ACT['dp-b']=function(){if(DP.i===3)dpKeep();DP.i--;hap('tap');dpRe(1)};
+ACT['dp-b']=function(){if(DP.i===3)dpKeep();DP.i--;hap('tap');dpRe(-1)};
 ACT['dp-skip']=function(){dpEnd();hap('tap');go('bilan')};
 ACT['dp-imp']=function(){dpEnd();go('donnees')};
 ACT['dp-open']=function(){dpOpen()};
@@ -10607,9 +10625,9 @@ go=(function(f){return function(t){var a=$('#app'),x=0,i,j;if(t&&t!==TAB&&a){i=i
 /* 2. le trait glisse vers l'option choisie, sur la même ligne seulement */
 document.addEventListener('click',function(ev){var t=ev.target,b=t.closest&&t.closest('.seg button[data-act],.jt button[data-act]');MV.bk=t.closest&&t.closest('#tbk')?1:0;MV.seg=null;if(!b||!mvOk())return;
   var g=b.parentNode,o=g.querySelector('[aria-pressed="true"]');if(!o||o===b)return;
-  MV.seg={k:mvKey(b),l:o.offsetLeft,t:o.offsetTop+o.offsetHeight,w:o.offsetWidth,sh:!!b.closest('#sheet')};requestAnimationFrame(mvSeg)},true);
+  MV.seg={k:mvKey(b),l:o.offsetLeft,t:o.offsetTop+o.offsetHeight,w:o.offsetWidth,sh:!!b.closest('#sheet'),ob:!!b.closest('#onb')};requestAnimationFrame(mvSeg)},true);
 function mvKey(b){return ['act','f','v'].map(function(k){return b.dataset[k]===undefined?'':'[data-'+k+'="'+CSS.escape(b.dataset[k])+'"]'}).join('')}
-function mvSeg(){var m=MV.seg;MV.seg=null;if(!m||!mvOk())return;var b=(m.sh?$('#sheet'):$('#app')||document);b=b&&b.querySelector('.seg button[aria-pressed="true"]'+m.k+',.jt button[aria-pressed="true"]'+m.k);if(!b)return;
+function mvSeg(){var m=MV.seg;MV.seg=null;if(!m||!mvOk())return;var b=(m.ob?$('#onb'):m.sh?$('#sheet'):$('#app')||document);b=b&&b.querySelector('.seg button[aria-pressed="true"]'+m.k+',.jt button[aria-pressed="true"]'+m.k);if(!b)return;
   var c=getComputedStyle(b);if(!(parseFloat(c.borderBottomWidth)>=1)||!b.offsetWidth||Math.abs(m.t-b.offsetTop-b.offsetHeight)>2)return;var g=b.parentNode,i=document.createElement('i');i.className='mvl';i.setAttribute('aria-hidden','true');
   if(getComputedStyle(g).position==='static')g.style.position='relative';
   i.style.cssText='left:'+b.offsetLeft+'px;top:'+(b.offsetTop+b.offsetHeight-2)+'px;width:'+b.offsetWidth+'px';g.appendChild(i);
