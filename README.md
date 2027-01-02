@@ -58,6 +58,10 @@ Deux programmes sont intégrés et écrits pour Carnet : **Muscle · Bases solid
 
 D'autres programmes, d'un coach, d'un auteur ou d'un club, s'importent en fichier JSON (`carnet-programme/1`). Ils restent sur le téléphone, ne sont jamais publiés avec l'application et s'ajoutent aux programmes existants sans les remplacer.
 
+## Langues
+
+Français et anglais, au choix dans Réglages > Affichage ou au premier démarrage. Les données restent les mêmes ; la traduction se fait à l'affichage, depuis un dictionnaire embarqué (`#i18n-en` dans `index.html`). Un programme importé garde la langue de son fichier.
+
 ## Installer
 
 Ouvre le site de l'application sur ton téléphone :
