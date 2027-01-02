@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-tdGIy3CQZJUAgKOwo5hkO/ZTsTYU5mguTlay+a9XV4c='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-1I6id95YBjQU+lHkVmaG7oqCINTx4WwMoAy8DgyweiA='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#0c1522">
 <meta name="color-scheme" content="dark light">
@@ -19,8 +19,8 @@
 <meta property="og:image:alt" content="Écran d'accueil de Carnet">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.5.2">
-<link rel="icon" type="image/png" href="icon-192.png?v=3.5.2">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3.6.0">
+<link rel="icon" type="image/png" href="icon-192.png?v=3.6.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Carnet">
@@ -1730,6 +1730,14 @@ html:has(>body.lock){overflow:hidden}
 #sxq{padding:12px 44px 12px 32px;border-radius:0;background:transparent}
 #sxres>.sec:first-child{margin-top:28px}
 #sxq:focus,#catq:focus,#exq:focus,#pk:focus{outline:2px solid transparent;outline-offset:0;box-shadow:0 2px 0 var(--to)}
+/* ---------- 3.6.0 : poids par main, portés en mètres, finisher ---------- */
+.chx{font-size:15px;color:var(--tx2);margin:0;padding:8px 4px 2px}.chx b{color:var(--tx);font-weight:600;margin-right:4px}
+.chq{flex-wrap:wrap;gap:10px}.chq .grow{flex:1 1 100%}.chq .row{gap:6px;flex:none}
+.fnr{margin:4px 0 12px}.fnh{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.fnh b{font-size:28px;font-weight:400;font-family:var(--num)}.fnh small{font-size:17px;color:var(--tx2)}.fnh span{font-size:15px;color:var(--tx2);text-align:right}
+.fnb{height:6px;border-radius:3px;background:rgba(0,0,0,.16);overflow:hidden;margin:8px 0}.fnb i{display:block;height:100%;background:#14181f}
+.ent .sug b{color:inherit}.toast button[data-act="undo"]{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.fnl{font-size:15px;color:var(--tx2);margin:6px 0 0;line-height:1.5}.fnl b{color:var(--tx)}
+.fnp{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;margin-top:16px}.fnp b{font-size:22px;font-weight:500}.fnp span{font-size:15px;color:var(--tx2)}
 </style>
 </head>
 <body>
@@ -1757,7 +1765,7 @@ function hlong(s){s=Math.round(s/60);var h=Math.floor(s/60),m=s%60;
 function nfmt(v){return (Math.round(v*10)/10).toString().replace('.',',')}
 
 /* ================= STATE ================= */
-var KEY='carnet-v1', SCHEMA=34, VERSION='3.5.2';
+var KEY='carnet-v1', SCHEMA=35, VERSION='3.6.0';
 /* ================= HALTÉROPHILIE (schéma 18) =================
    RM1 par mouvement (S.halt.rm[k]={v,d}), matériel (barre, colliers, disques cochés), constructeur de séance par blocs en % du RM1,
    programmes « methode:'pct' » (chaque exercice : hm = RM de référence, pct[] par série), partage en % par fichier ou lien (#p=).
@@ -1780,8 +1788,8 @@ var SEED=[
  ['Soulevé de terre roumain','Jambes','kg',180,2.5],['Bulgarian split squat','Unilatéral','kg',120,2],
  ['Reverse lunge','Unilatéral','kg',120,2],['Step up','Unilatéral','kg',120,2],['Pistol squat','Unilatéral','bw',120,2.5],
  ['Fentes marchées','Unilatéral','kg',120,2],['Mollets debout','Jambes','kg',90,5],
- ['Sled push','Spécifique','kg',120,5],['Sled pull','Spécifique','kg',120,5],['Farmer carry','Spécifique','kg',90,4],
- ['Wall ball','Spécifique','kg',60,1],['Sandbag lunges','Spécifique','kg',90,5],['Burpee broad jump','Spécifique','bw',60,0],['Burpees to plate','Spécifique','bw',60,0],['Goblet squat','Jambes','kg',120,4],
+ ['Sled push','Spécifique','m',120,5],['Sled pull','Spécifique','m',120,5],['Farmer carry','Spécifique','m',90,4],
+ ['Wall ball','Spécifique','kg',60,1],['Sandbag lunges','Spécifique','m',90,5],['Burpee broad jump','Spécifique','m',60,0],['Burpees to plate','Spécifique','bw',60,0],['Goblet squat','Jambes','kg',120,4],
  ['Planche','Tronc','sec',60,0],['Hollow hold','Tronc','sec',60,0],['Sit-up','Tronc','bw',60,0],['Abdominal machine','Tronc','kg',90,5],
  ['Marche sur les talons','Tibial','sec',45,0],['Dorsiflexion élastique','Tibial','bw',45,0],['Tap orteils unilatéral','Tibial','bw',45,0],
  ['KB swing','Kettlebell','kg',90,4],['KB clean & press','Kettlebell','kg',90,4],['KB goblet squat','Kettlebell','kg',90,4],['KB snatch','Kettlebell','kg',90,4]
@@ -1906,8 +1914,37 @@ function migrate(s){
     /* schéma 34 */ t9.kv=/^(a|b|c|r:.+)$/.test(t9.kv||'')?String(t9.kv).slice(0,60):'a';t9.kg2=Math.min(80,Math.max(0,+t9.kg2||0));t9.hv=Array.isArray(t9.hv)?t9.hv.filter(function(x,i,a){return 'STPQFC'.indexOf(x)>=0&&String(x).length===1&&a.indexOf(x)===i}):['S','Q','C'];
     var r9=t9.race;t9.race=r9&&[5,10,21].indexOf(+r9.d)>=0&&/^\d{4}-\d\d-\d\d$/.test(r9.date||'')?{d:+r9.d,date:r9.date,cible:Math.max(0,+r9.cible||0)}:null}
   s.seances.forEach(function(x){if(x.tr!==undefined&&typeof x.tr!=='string')delete x.tr});
+  mig35(s,old);
   s.schema=SCHEMA; return s;
 }
+/* ================= PORTÉS EN MÈTRES, CHARGES PAR MAIN, FINISHER (schéma 35) =================
+   exo.unite 'm' : set.reps = mètres de la série. exo.ch : 0 une charge, 1 un côté à la fois, 2 deux charges (poids par main) ; absent = déduit du nom.
+   set.d=1 : set.charge est le poids d'UNE main, deux charges portées. Une série sans d garde sa charge telle que saisie, jamais réinterprétée sans réponse.
+   Un volume en mètres n'est pas un tonnage : ldK renvoie 0 pour l'unité 'm'. */
+var MGR=/\b(farmers?|carry|yoke|prowler|sled|traineau|bear crawl)\b|\b(rack|waiter|overhead) walk\b|^sandbag lunges$|^burpee broad jump$/;
+function mG(e){return !!e&&!e.mno&&MGR.test(nz(e.cat||e.nom))}
+function chN(nom,mat){var n=nz(nom);
+  if(/^suitcase|^waiter|^overhead carry|unilateral|une main|unijambe|un bras|concentration|kroc|one arm|single arm|^row kettlebell|get-up|^windmill|^bent press|^arm bar|bottoms-up|^press( au sol)? kettlebell|^floor press kettlebell|^(snatch|clean) haltere$|^kickback haltere|^curl pupitre haltere|^rotation externe haltere|^inclinaison laterale/.test(n))return mat==='k2'||/2 kettlebells|halteres/.test(n)?2:1;
+  if(mat==='k2'||/2 kettlebells|^double (swing|clean|press|push press|jerk|snatch|thruster|front squat|fentes|farmer|rack|overhead|row|souleve|high pull|floor|step up|good)|^see-saw|^gorilla row/.test(n))return 2;
+  if(/farmer/.test(n)&&!/trap bar|machine/.test(n))return 2;
+  if(/\bhalteres\b|^developpe arnold|^elevations laterales penche|^y raise|^cuban press|^curl (marteau|spider|zottman)$|^devil press|^man maker|^y-t-w/.test(n))return 2;
+  return 0}
+function chOf(e){return !e?0:e.ch!==undefined?e.ch:chN(e.cat||e.nom,e.mat)}
+function uS(e){return e&&e.unite==='sec'?' s':e&&e.unite==='m'?' m':' reps'}
+function uQ(e){return e&&e.unite==='sec'?'secondes':e&&e.unite==='m'?'mètres':'reps'}
+function r0(e){return e&&e.unite==='sec'?30:e&&e.unite==='m'?40:0}
+function kT(v,d){return (d?'2 × ':'')+nfmt(v)+' kg'}
+function ldK(x){var e=exo(x.exoId);return e&&e.unite==='m'?0:(+x.charge||0)*(x.d?2:1)}
+/* valeur comparée pour records et meilleure série : 1RM estimé, charge puis distance pour un porté, sinon reps ou durée */
+function vX(e,x){var c=+x.charge||0,r=+x.reps||0;return !e?r:e.unite==='kg'?e1rm(c,r):e.unite==='m'?(r>0?c*1e5+r:0):r}
+function dM(sets){return (sets||[]).reduce(function(a,x){return x.w?a:a+(+x.reps||0)},0)}
+function mig35(s,old){var h={};s.seances.concat(s.cur?[s.cur]:[]).forEach(function(q){((q&&q.sets)||[]).forEach(function(x){if(!x)return;h[x.exoId]=1;if(x.d!==undefined&&x.d!==1)delete x.d})});
+  s.exos.forEach(function(e){if(e.ch!==undefined&&[0,1,2].indexOf(e.ch)<0)delete e.ch;if(e.mno!==undefined&&e.mno!==1)delete e.mno;
+    if(old<35&&e.unite!=='m'&&!h[e.id]&&mG(e)){if(e.unite==='sec'&&!e.inc&&!/crawl|broad/.test(nz(e.nom)))e.inc=4;e.unite='m'}});
+  var f=s.prefs.fin;if(!f||typeof f!=='object')f={};s.prefs.fin={t:Math.min(3000,Math.max(40,Math.round(+f.t)||400)),p:FNP.indexOf(+f.p)>=0?+f.p:40,f:['reg','desc','mont','pyr'].indexOf(f.f)>=0?f.f:'reg',r:FNR.indexOf(+f.r)>=0?+f.r:60};
+  var c=s.cur&&s.cur.fin;if(s.cur&&c!==undefined&&!(c&&typeof c.id==='string'&&Array.isArray(c.l)&&c.l.length&&c.l.length<=FNX+1&&c.l.every(function(x){return +x>0})&&+c.b>=0))delete s.cur.fin}
+
+var FN=null,FNP=[20,30,40,50,60,80,100],FNR=[15,30,45,60,90,120],FNX=60;
 var LOADERR=0;
 function load(){var raw=null;try{raw=localStorage.getItem(KEY);var r=JSON.parse(raw);if(r&&r.schema)return migrate(r)}catch(e){LOADERR=1;
   try{if(raw&&localStorage.getItem(KEY+'-secours')!==raw)localStorage.setItem(KEY+'-secours',raw)}catch(e2){}}return fresh()}
@@ -1926,6 +1963,7 @@ function prOf(exoId,inclCur){
     if(st.exoId!==exoId||st.w||st.tq)return; var kg=+st.charge||0, rp=+st.reps||0;
     if(kg>best.charge)best.charge=kg;
     if(e.unite==='kg'){var v=e1rm(kg,rp); if(v>best.e1){best.e1=v;best.reps=rp;best.date=date}}
+    else if(e.unite==='m'){if(vX(e,st)>(best.v||0)){best.v=vX(e,st);best.reps=rp;best.date=date}}
     else if(rp>best.reps){best.reps=rp;best.date=date}
   })}
   S.seances.forEach(function(s){if(s.type==='renfo')scan(s.sets,s.date)});
@@ -1969,10 +2007,11 @@ function lastSetsFor(exoId,blocId){
 }
 function setLabel(e,s){
   if(!e)return s.reps+' × '+nfmt(s.charge);
-  if(e.unite==='sec')return s.reps+' s'+(s.charge?' + '+nfmt(s.charge)+' kg':'');
-  if(e.unite==='bw')return s.reps+' reps'+(s.charge?' + '+nfmt(s.charge)+' kg':'');
+  if(e.unite==='m')return s.reps+' m'+(s.charge?' · '+kT(s.charge,s.d):'');
+  if(e.unite==='sec')return s.reps+' s'+(s.charge?' + '+kT(s.charge,s.d):'');
+  if(e.unite==='bw')return s.reps+' reps'+(s.charge?' + '+kT(s.charge,s.d):'');
   if(e.unite==='lvl')return s.reps+' reps · niv '+s.charge;
-  return s.reps+' × '+nfmt(s.charge)+' kg';
+  return s.d?s.reps+' reps · '+kT(s.charge,1):s.reps+' × '+nfmt(s.charge)+' kg';
 }
 
 function restFor(e){ var zr=S.cur&&S.cur.prog&&S.cur.prog.rest&&e?+S.cur.prog.rest[e.id]||0:0; if(zr>0)return zr;
@@ -2494,7 +2533,7 @@ function progression(exoId,blocId){
   var mx=+t[0].charge||0,reps=t.map(function(x){return +x.reps||0});
   var minR=Math.min.apply(null,reps),maxR=Math.max.apply(null,reps),n=t.length,inc=+e.inc||0;
   var o={date:l.date,charge:mx,series:n,reps:reps,minR:minR,maxR:maxR,unite:e.unite,next:mx,tgt:maxR,monte:false,rg:null,tq:tq};
-  if(e.unite!=='kg'){o.tgt=maxR+(e.unite==='sec'?5:1);return o}
+  if(e.unite!=='kg'){o.tgt=maxR+(e.unite==='sec'||e.unite==='m'?5:1);return o}
   var rg=rangeOf(e)||{lo:minR,hi:minR+2,auto:1};o.rg=rg;
   var cm=+e.cmax||0;
   if(tq==='tempo'||tq==='rp'||(cm>0&&mx>=cm-.01))return capProg(e,o,t,tq,rg);
@@ -2512,7 +2551,7 @@ function progression(exoId,blocId){
 function progTxt(pg,e){
   if(!pg)return '';
   var d=dshort(pg.date),last=pg.reps.join(', ');
-  if(e.unite!=='kg')return 'Dernière fois <b>'+last+(e.unite==='sec'?' s':' reps')+'</b> le '+d+'. Vise <b>'+pg.tgt+(e.unite==='sec'?' s':' reps')+'</b>.';
+  if(e.unite!=='kg')return 'Dernière fois <b>'+last+uS(e)+'</b> le '+d+'. Vise <b>'+pg.tgt+uS(e)+'</b>.';
   var rg=pg.rg,f=' (fourchette '+rg.lo+' à '+rg.hi+')';
   if(pg.cap){var cm=nfmt(pg.cm||pg.charge),st=pg.stag?' Pas de progrès sur 4 séances : ajoute une série (4 au plus) ou réduis le repos de 30 s.':'';
     if(pg.sw&&pg.tq==='tempo')return 'Palier tempo : reste à <b>'+cm+' kg</b>, descente en 3 s et 1 s de pause en contraction, vise <b>'+pg.tgt+' reps</b>. Palier reps validé le '+d+' : '+last+'.';
@@ -2551,7 +2590,7 @@ function addSet(exoId,reps,charge,forceW){
   var e=exo(exoId),c0=+charge||0,w=warmGuess(e,exoId,c0);
   /* échauffement proposé puis validé : reste un échauffement sauf si la charge a été montée au niveau du travail */
   if(forceW&&!w){var pg0=progression(exoId,S.cur.blocId||null);w=(!pg0||c0<pg0.next*.9)?1:0}
-  var st={id:uid(),exoId:exoId,reps:+reps||0,charge:+charge||0,rpe:null,pr:false,fresh:1};
+  var st={id:uid(),exoId:exoId,reps:+reps||0,charge:+charge||0,rpe:null,pr:false,fresh:1};if(chOf(e)===2&&st.charge>0)st.d=1;
   var tq0=S.cur.tq&&S.cur.tq[exoId]||'';if(tq0&&!w)st.tq=tq0;
   if(forceW&&svQ(exoId)){w=1;delete st.tq}
   if(w)st.w=1;
@@ -2709,13 +2748,13 @@ function recalcPR(s){
       S.seances.forEach(function(o){ if(o.type!=='renfo'||o.id===s.id||o.date>s.date)return;
         (o.sets||[]).forEach(function(x){ if(x.exoId!==st.exoId||x.w||(x.tq||'')!==(st.tq||''))return; best.n++;
           if(e.unite==='kg'){var v=e1rm(+x.charge||0,+x.reps||0); if(v>best.e1)best.e1=v}
-          else if((+x.reps||0)>best.reps)best.reps=+x.reps||0 })});
+          else if(vX(e,x)>best.reps)best.reps=vX(e,x) })});
       prev[key]=best;
     }
     var bb=prev[key];
     if(e.unite==='kg'){var v2=e1rm(+st.charge||0,+st.reps||0);
       st.pr=bb.n>0&&(+st.reps||0)>0&&v2>bb.e1+.01; if(v2>bb.e1)bb.e1=v2;}
-    else {st.pr=bb.n>0&&(+st.reps||0)>bb.reps; if((+st.reps||0)>bb.reps)bb.reps=+st.reps||0;}
+    else {var v3=vX(e,st);st.pr=bb.n>0&&v3>bb.reps; if(v3>bb.reps)bb.reps=v3;}
   });
 }
 var EDS=null;
@@ -2806,12 +2845,12 @@ function promptFallback(t){ openSheet('<h2>Séance</h2><div style="height:10px">
 /* ================= STRAVA : TITRE ET DESCRIPTION =================
    Texte brut à coller dans l'activité Strava (créée par la montre). Rien n'est envoyé : presse-papiers uniquement. */
 function stvSets(e,l){var g=[];
-  l.forEach(function(x){var k=(+x.reps||0)+'|'+(+x.charge||0),p=g[g.length-1];if(p&&p.k===k){p.n++;p.pr=p.pr||x.pr}else g.push({k:k,n:1,r:+x.reps||0,c:+x.charge||0,pr:x.pr})});
+  l.forEach(function(x){var k=(+x.reps||0)+'|'+(+x.charge||0)+'|'+(x.d||0),p=g[g.length-1];if(p&&p.k===k){p.n++;p.pr=p.pr||x.pr}else g.push({k:k,n:1,r:+x.reps||0,c:+x.charge||0,d:x.d,pr:x.pr})});
   return g.map(function(y){var u=e?e.unite:'kg',r;
-    if(u==='sec')r=y.r+' s'+(y.c?' @ '+nfmt(y.c)+' kg':'');
-    else if(u==='bw')r=y.r+' reps'+(y.c?' @ +'+nfmt(y.c)+' kg':'');
+    if(u==='sec'||u==='m')r=y.r+(u==='m'?' m':' s')+(y.c?' @ '+kT(y.c,y.d):'');
+    else if(u==='bw')r=y.r+' reps'+(y.c?' @ +'+kT(y.c,y.d):'');
     else if(u==='lvl')r=y.r+' reps (niv '+y.c+')';
-    else r=y.r+' @ '+nfmt(y.c)+' kg';
+    else r=y.r+' @ '+kT(y.c,y.d);
     return (y.n>1?y.n+' × ':'')+r+(y.pr?' (record)':'')}).join(', ')}
 function stvDur(v){v=Math.round(+v||0);return v<60?v+' s':v%60?mmss(v):(v/60)+' min'}
 function stvPlan(ph,mod){
@@ -2867,7 +2906,11 @@ function stvAfter(id){if(!S.prefs.stv)return;var s=seanceById(id);if(!s)return;
 /* ================= ONBOARDING ================= */
 var KONB='carnet-onb', KVER='carnet-ver', KNVU='carnet-notes-vu', MAJDE='';
 /* Registre des nouveautés : une entrée par version, la plus récente en tête. [pictogramme, titre, texte] */
-var NEWS=[{v:'3.5.2',l:[
+var NEWS=[{v:'3.6.0',l:[
+  ['farmer','Portés en mètres','Farmer carry, suitcase carry, sled et autres portés se notent en mètres par série. Ils ont leur courbe de distance et ne gonflent plus le volume en kg.'],
+  ['kb','Poids par main','Avec deux kettlebells ou deux haltères, saisis le poids d\'une main : la mention × 2 et le total s\'affichent. Tes anciennes séries ne changent qu\'après ta réponse.'],
+  ['stopwatch','Finisher farmer carry','Une distance à atteindre, découpée en séries de 20 à 100 m : régulier, descendant, montant ou pyramide. Seul, en fin de séance, ou noté après coup.']]},
+  {v:'3.5.2',l:[
   ['check','Recherche lisible','La loupe ne recouvre plus le texte saisi. Le champ actif se signale par un trait plus épais, sans cadre.']]},
   {v:'3.5.1',l:[
   ['check','Premiers réglages plus nets','L\'accueil n\'apparaît plus derrière les questions. Les étapes glissent dans le sens de la marche, la coche confirme chaque choix.'],
@@ -3045,7 +3088,7 @@ var STEPS={
 };
 function vOnb(){
   var h='<div class="onb" id="onb">';
-  h+='<img class="ic" src="icon-192.png?v=3.5.2" alt="">';
+  h+='<img class="ic" src="icon-192.png?v=3.6.0" alt="">';
   if(ONB==='maj'||ONB==='news'){
     var old='';if(ONB==='maj'){try{old=localStorage.getItem(KVER)||''}catch(e){}}
     var nw=NEWS[0];
@@ -3513,7 +3556,7 @@ function sesMeta(s){
 }
 function renfoTitle(s){var n=[];(s.order||[]).forEach(function(id){var e=exo(id);if(e&&n.length<2)n.push(e.nom)});
   return n.length?n.join(', ')+((s.order||[]).length>2?' +'+(s.order.length-2):''):'Renforcement'}
-function volume(s){return Math.round((s.sets||[]).reduce(function(a,x){return x.w?a:a+(+x.charge||0)*(+x.reps||0)},0))}
+function volume(s){return Math.round((s.sets||[]).reduce(function(a,x){return x.w?a:a+ldK(x)*(+x.reps||0)},0))}
 function nWork(sets){return (sets||[]).filter(function(x){return !x.w}).length}
 function capAsk(e,pg){
   if(!e||!pg||!pg.monte||pg.cap||e.unite!=='kg'||(+e.cmax||0)>0||Math.abs((+e.cmaxNo||0)-pg.charge)<.01)return false;
@@ -3527,7 +3570,7 @@ function fcZone(fc){var m=+S.prefs.fcmax||0;if(!m||!fc)return null;var p=fc/m;
 function bestSet(exoId){
   var e=exo(exoId),b=null,bv=-1;
   S.seances.forEach(function(s){if(s.type!=='renfo')return;(s.sets||[]).forEach(function(x){
-    if(x.exoId!==exoId||x.w||x.tq)return; var v=e&&e.unite==='kg'?e1rm(+x.charge||0,+x.reps||0):(+x.reps||0)*1000+(+x.charge||0);
+    if(x.exoId!==exoId||x.w||x.tq)return; var v=e&&(e.unite==='kg'||e.unite==='m')?vX(e,x):(+x.reps||0)*1000+(+x.charge||0);
     if(v>bv){bv=v;b={set:x,date:s.date}}})});
   return b;
 }
@@ -3539,7 +3582,7 @@ function exoHistory(exoId){
 }
 function topOf(e,sets){
   var std=sets.some(function(y){return !y.w&&!y.tq});
-  var b=null,bv=-1;sets.forEach(function(x){if(x.w&&sets.some(function(y){return !y.w}))return;if(std&&x.tq)return;var v=e&&e.unite==='kg'?e1rm(+x.charge||0,+x.reps||0):(+x.reps||0);if(v>bv){bv=v;b=x}});
+  var b=null,bv=-1;sets.forEach(function(x){if(x.w&&sets.some(function(y){return !y.w}))return;if(std&&x.tq)return;var v=vX(e,x);if(v>bv){bv=v;b=x}});
   return {set:b,v:bv};
 }
 function prEvents(days){
@@ -3548,7 +3591,7 @@ function prEvents(days){
     if(s.type!=='renfo')return;
     (s.sets||[]).forEach(function(x){
       var e=exo(x.exoId);if(!e||x.w)return;
-      var v=e.unite==='kg'?e1rm(+x.charge||0,+x.reps||0):(+x.reps||0),K=x.exoId+'|'+(x.tq||'');
+      var v=vX(e,x),K=x.exoId+'|'+(x.tq||'');
       if(best[K]===undefined){best[K]=v;first[K]=s.date;return}
       if(v>best[K]+.01){best[K]=v;
         if(first[K]!==s.date&&s.date>=lim){ev=ev.filter(function(q){return !(q.exoId===x.exoId&&q.date===s.date)});ev.push({exoId:x.exoId,set:x,date:s.date,sid:s.id})}}
@@ -3804,7 +3847,7 @@ function vRenfo(){
     li({act:'new-renfo',ic:it('dumbbell','c-mus'),t:'Séance vide',m:'Ajoute les exercices au fil de l\'eau',chev:1})+
     (zp?'':li({act:'tab',extra:' data-t="prog"',ic:it('trophy','c-ac'),t:'Programme',m:'Importe un fichier programme : séances, schémas de séries, repos',chev:1}))+
     li({act:'h-v',extra:' data-v="seance"',ic:it('deadlift','c-mus'),t:'Haltérophilie',m:'Séance par blocs en % du RM1, programmes, programmation du club',chev:1})+
-    li({act:'rt-home',ic:it('kb','c-hyb'),t:'Routines et complexes',m:S.routines.length?S.routines.length+' routine'+(S.routines.length>1?'s':'')+' · coller un texte ou composer':'Colle un texte ou compose : tours, enchaînement, pause active',chev:1})+
+    fnLi()+li({act:'rt-home',ic:it('kb','c-hyb'),t:'Routines et complexes',m:S.routines.length?S.routines.length+' routine'+(S.routines.length>1?'s':'')+' · coller un texte ou composer':'Colle un texte ou compose : tours, enchaînement, pause active',chev:1})+
     li({act:'th-open',extra:' data-k="'+THK+'"',ic:it('pullup','c-hyb'),t:'Poids du corps et kettlebell',m:'Routine réveil, routine maison, Cindy ou échelle 1500 : compteur et records',chev:1})+
     (b?'':li({act:'bloc-new',ic:it('machine','c-mus'),t:'Créer un bloc de 4 semaines',m:'Sélection figée, surcharge progressive pilotée',chev:1}))+'</div>';
   if(last&&S.modeles.length)h+='<div class="list">'+li({act:'mod-from-last',cls:'acc',t:'Créer un modèle depuis le '+dshort(last.date)})+'</div>';
@@ -3815,9 +3858,9 @@ function exoSub(e,sets,pg,item,dt){
   if(sets.length){var nw=nWork(sets),tp=nw?topOf(e,sets).set:null;
     if(!nw)return 'Échauffement fait'+(sets.length>1?' ('+sets.length+')':'');
     return nw+' série'+(nw>1?'s':'')+(sets.length>nw?' + '+(sets.length-nw)+' échauff.':'')+(tp?' · meilleure '+setLabel(e,tp):'')+(dt?' '+dt:'')}
-  if(pg&&e.unite==='kg')return 'Objectif <b>'+nfmt(pg.next)+' kg × '+pg.tgt+'</b> · dernière '+pg.reps.join(', ')+' à '+nfmt(pg.charge);
-  if(pg)return 'Objectif <b>'+pg.tgt+(e.unite==='sec'?' s':' reps')+'</b> · dernière '+pg.reps.join(', ');
-  if(item)return 'Cible '+item.series+' × '+item.reps;
+  if(pg&&e.unite==='kg')return chOf(e)===2?'Objectif <b>'+pg.tgt+' reps · '+kT(pg.next,1)+'</b> · dernière '+pg.reps.join(', '):'Objectif <b>'+nfmt(pg.next)+' kg × '+pg.tgt+'</b> · dernière '+pg.reps.join(', ')+' à '+nfmt(pg.charge);
+  if(pg)return 'Objectif <b>'+pg.tgt+uS(e)+(e.unite==='m'&&pg.next?' · '+kT(pg.next,chOf(e)===2):'')+'</b> · dernière '+pg.reps.join(', ');
+  if(item)return 'Cible '+item.series+' × '+item.reps+(e.unite==='m'?' m':'');
   return 'Première fois';
 }
 function vRenfoRun(){
@@ -3835,7 +3878,7 @@ function vRenfoRun(){
     var pg=progression(eid,c.blocId||null);
     h+='<div class="exo'+(isAct?' act':'')+(sets.length?' done':'')+'"><header data-act="exo-focus" data-id="'+eid+'">'+
       '<span data-act="exo-info" data-id="'+eid+'" style="flex:none;display:flex">'+(isAct?vzE(e):vzE(e))+'</span>'+
-      '<span class="grow"><div class="n">'+esc(e.nom)+(e.cmax>0?'<span class="tqt cap">max '+nfmt(e.cmax)+'</span>':'')+ssTag(c,eid)+'</div><div class="sub">'+exoSub(e,sets,pg,item,nWork(sets)?deltaTag(e,sets.filter(function(x){return !x.w}),prevOf(eid,c.date,c.id)):'')+'</div></span>'+
+      '<span class="grow"><div class="n">'+esc(e.nom)+(e.cmax>0?'<span class="tqt cap">max '+nfmt(e.cmax)+'</span>':'')+(chOf(e)?'<span class="tqt">'+(chOf(e)===2?'× 2':'par côté')+'</span>':'')+ssTag(c,eid)+'</div><div class="sub">'+exoSub(e,sets,pg,item,nWork(sets)?deltaTag(e,sets.filter(function(x){return !x.w}),prevOf(eid,c.date,c.id)):'')+'</div></span>'+
       '<span class="tick'+(nWork(sets)>=svPlan(eid)?' on':'')+(nWork(sets)?' par':'')+'" aria-label="'+nWork(sets)+' séries sur '+svPlan(eid)+'">'+nWork(sets)+'<i>/'+svPlan(eid)+'</i></span></header>';
     if(sets.length||isAct)h+='<div class="body">';
     if(sets.length){h+='<div class="sets">';var k=0;
@@ -3846,7 +3889,7 @@ function vRenfoRun(){
     if(isAct){
       var ws=sets.filter(function(s){return !s.w}),ls=sets[sets.length-1],lw=lastS?workSets(lastS.sets):[];
       var prev=lw.length?lw[Math.min(ws.length,lw.length-1)]:null;
-      var wr=item?item.reps:(pg?pg.tgt:(prev?prev.reps:(e.unite==='sec'?30:8))),wc=pg?pg.next:(prev?prev.charge:0);
+      var wr=item?item.reps:(pg?pg.tgt:(prev?prev.reps:(r0(e)||8))),wc=pg?pg.next:(prev?prev.charge:0);
       /* échauffement le plus récent sur les 3 dernières séances de l'exercice : proposé, jamais imposé */
       var wh=null,h3=exoHistory(eid).slice(-3),nh=h3.filter(function(x){return x.sets.some(function(q){return q.w})}).length;
       if(!sets.length&&e.unite==='kg')h3.slice().reverse().some(function(x){wh=x.sets.filter(function(q){return q.w})[0]||null;return !!wh});
@@ -3861,12 +3904,14 @@ function vRenfoRun(){
       if(zi&&!whS){var zt=prgTarget(zi,e,ws);dr=rgOf(eid)&&(ws.length?zi.reps[Math.min(ws.length,zi.reps.length-1)]===zi.reps[0]:pg)?(ws.length?+ws[ws.length-1].reps||zt.r:pg.tgt):zt.r;if(zt.c)dc=c.lite&&(!ws.length||zi.pct&&zi.pct.length)?Math.round(zt.c*.9/2.5)*2.5:zt.c}
       var q=svQ(eid);if(q){dr=q[0].r;dc=q[0].c;whS=false;wh=null}
       else if(!ws.length&&c.wt&&c.wt[eid]){dr=c.wt[eid].r||dr;dc=c.wt[eid].c;whS=false;wh=null}
-      else if(!dc&&!lastS&&!ls){var q9=svEst(e);if(q9)dc=q9.c}
+      if(!q){var fq=fnSt(c,eid);if(fq){whS=false;wh=null;if(fq.l.length)dr=fq.l[0];dc=fq.c}}
+      if(!q&&!dc&&!lastS&&!ls&&!(c.wt&&c.wt[eid])){var q9=svEst(e);if(q9)dc=q9.c}
       if(!c.tq)c.tq={};if(c.tq[eid]===undefined)c.tq[eid]=pg&&pg.tq?pg.tq:'';
       var tqc=c.tq[eid],showTq=e.unite==='kg'&&(e.cmax>0||!!tqc||(pg&&pg.cap));
       h+='<div class="ent" data-k="'+eid+'|'+sets.length+'|'+(svQ(eid)||[]).length+'|'+(c.lite?1:0)+'">';
+      h+=chAsk(e)+fnRow(c,eid);
       if(e.note)h+='<div class="enote">'+SVGI.note+'<span>'+esc(e.note)+'</span></div>';
-      if(pg&&!ws.length)h+='<div class="sug">'+SVGI.spark+'<span>'+progTxt(pg,e)+'</span></div>';
+      if(pg&&!ws.length&&!fnSt(c,eid))h+='<div class="sug">'+SVGI.spark+'<span>'+progTxt(pg,e)+'</span></div>';
       if(capAsk(e,pg))h+='<div class="capq"><span class="grow"><b>'+nfmt(pg.charge)+' kg</b> est le maximum de la machine ? La montée proposée n\'a pas été suivie deux fois.</span>'+
         '<span class="row" style="gap:6px;flex:none"><button class="b xs" data-act="cap-no" data-id="'+eid+'" data-v="'+pg.charge+'">Non</button><button class="b xs tint" data-act="cap-yes" data-id="'+eid+'" data-v="'+pg.charge+'">Oui</button></span></div>';
       if(wh)h+='<div class="wuh" id="wuh_'+eid+'"><span class="grow">Échauffement habituel <b>'+setLabel(e,wh)+'</b></span>'+
@@ -3878,10 +3923,10 @@ function vRenfoRun(){
       if(zi)h+=prgChips(zi,c.prog.rest?c.prog.rest[eid]:0,ws.length)+fgHint(zi,ws,eid);
       else if(!item&&rgOf2(eid))h+=zRow({mode:'',reps:Array.apply(null,Array(Math.min(8,svPlan(eid)))).map(function(){return S.cur.rg[eid]})},restFor(e),ws.length,0);
       h+=svRse(e,ws)+svPrev(e,lastS,ws.length);
-      h+='<div class="bsts">'+(e.unite==='bw'&&!dc?'':v3Stp('c_'+eid,dc,e.unite==='lvl'?'niveau':(e.unite==='bw'?'kg de lest':'kg'),e.inc||2.5))+v3Stp('r_'+eid,dr,e.unite==='sec'?'secondes':'reps',e.unite==='sec'?5:1)+'</div>'+svBarLi(e,dc);
+      h+='<div class="bsts">'+((e.unite==='bw'||e.unite==='m'&&!e.inc)&&!dc?'':v3Stp('c_'+eid,dc,e.unite==='lvl'?'niveau':(e.unite==='bw'?'kg de lest':chOf(e)===2?'kg × 2':'kg'),e.inc||2.5)+(chOf(e)===2?chLi(e,dc):''))+v3Stp('r_'+eid,dr,uQ(e),r0(e)?5:1)+'</div>'+(chOf(e)===1?chLi(e):'')+svBarLi(e,dc);
       if(!q&&!sets.length&&!wh&&(svRamp(e,+wc||0).length||!lastS&&svIsBar(e)))h+='<button class="b sm tint full" style="margin-top:6px" data-act="sv-ramp" data-id="'+eid+'" data-c="'+wc+'">Préparer l\'échauffement</button>';
       if(e.unite==='sec')h+='<button class="b sm tint full" style="margin-top:6px" data-act="hold" data-id="'+eid+'">Chrono, mise en place 5 s</button>';
-      if(e.unite==='bw'&&!dc)h+='<button class="b sm gh full" style="margin-top:6px" data-act="add-lest" data-id="'+eid+'">Ajouter du lest</button>';
+      if((e.unite==='bw'||e.unite==='m'&&!e.inc)&&!dc)h+='<button class="b sm gh full" style="margin-top:6px" data-act="add-lest" data-id="'+eid+'">Ajouter du lest</button>';
       h+='<div style="margin-top:10px">'+(whS?'<button class="b pri big full" id="sb_'+eid+'" data-act="set-add" data-id="'+eid+'" data-w="1">Valider l\'échauffement</button>':svBtn(e,ws.length,q))+'</div>'+
         '<div class="row" style="margin-top:8px;justify-content:space-between"><button class="b gh sm" data-act="exo-info" data-id="'+eid+'">Progression</button>'+
           (showTq&&!tqOpen?'<button class="b gh sm tqb" data-act="tq-open" data-id="'+eid+'">Technique</button>':'')+
@@ -3891,7 +3936,7 @@ function vRenfoRun(){
     h+='</div>';
   });
   h+=fgRout(c,'etir');
-  h+='<button class="b full tint" data-act="pick-open" style="margin:4px 0 14px">Ajouter un exercice</button>';
+  h+='<button class="b full tint" data-act="pick-open" style="margin:4px 0 '+(c.fin?14:8)+'px">Ajouter un exercice</button>'+(c.fin?'':'<button class="b full gh" data-act="fn-open" style="margin:0 0 14px">Finisher farmer carry</button>');
   h+='<div class="btns"><button class="b dgr" data-act="cur-abort">Abandonner</button><button class="b pri" data-act="renfo-end">Terminer</button></div>';
   return h+'<div style="height:80px"></div>';
 }
@@ -3915,7 +3960,7 @@ function vCardio(){
       '<div class="sec">Catalogue</div>'+SEG(0),pc=wodBest('cindy',thP().cver,thP().cmin),pl=wodBest('ladder',thP().lver,thP().ltop);
     var ph2=wodBest('home',thP().hver,homeCfg(thP())),pw=wodBest('wake',thP().wver,sqCfg('wake',thP()));
     h+='<div class="sec">Poids du corps et kettlebell</div><div class="list">'+
-      li({act:'rt-home',ic:it('kb','c-hyb'),t:'Routines et complexes',m:S.routines.length?S.routines.length+' routine'+(S.routines.length>1?'s':'')+' · tes complexes et circuits':'Colle un texte ou compose : tours, enchaînement, pause active',chev:1})+
+      fnLi()+li({act:'rt-home',ic:it('kb','c-hyb'),t:'Routines et complexes',m:S.routines.length?S.routines.length+' routine'+(S.routines.length>1?'s':'')+' · tes complexes et circuits':'Colle un texte ou compose : tours, enchaînement, pause active',chev:1})+
       li({act:'th-open',extra:' data-k="wake"',ic:it('kbswing','c-hyb'),t:'Routine réveil',m:pw?'Record '+wodTxt(pw.s)+' · '+thP().wkg+' kg':thP().wset+' × ('+thP().wsw+' KB swings, '+thP().wpp+' pompes) · '+thP().wkg+' kg',chev:1})+
       li({act:'th-open',extra:' data-k="home"',ic:it('legraise','c-hyb'),t:'Routine maison',m:ph2?'Record '+wodTxt(ph2.s)+' · barre de traction seule':thP().hset+' × ('+thP().hpu+' tractions, '+thP().hlr+' relevés, '+thP().hpp+' pompes) + '+thP().hsq+' squats',chev:1})+
       li({act:'th-open',extra:' data-k="cindy"',ic:it('pullup','c-hyb'),t:'Cindy · '+thP().cmin+' min',m:pc?'Record '+wodTxt(pc.s)+' · Holland 27 tours':'5 tractions, 10 pompes, 15 squats en boucle',chev:1})+
@@ -4305,7 +4350,7 @@ function rtSane(r){r.nom=cleanS(String(r.nom||'Ma routine')).slice(0,48);r.tours
   return rtSane2(r)}
 function rtOf(r,p){return r.items.filter(function(m){return m.pos===p})}
 function rtNum(m){return m.u==='s'?m.r+' s':m.u==='m'?m.r+' m':m.sl?m.r+' / '+m.sl:m.r+' reps'}
-function rtK(m){return m&&+m.k>0?' à '+nfmt(m.k)+' kg':''}
+function rtK(m){return m&&+m.k>0?' à '+kT(m.k,chN(m.n)===2):''}
 function rtKs(w){var a=[+w.kg||0];(w.seq||[]).forEach(function(x){(x.items||[x]).forEach(function(m){if(+m.k>0&&a.indexOf(+m.k)<0)a.push(+m.k)})});return a.filter(Boolean).map(nfmt).join(' et ')}
 function rtStepTxt(m){if(!m)return '';return (m.u==='s'?m.r+' s':m.u==='m'?m.r+' m':m.r)+' '+m.n+(m.sl&&!m.sd?' par '+m.sl:'')+rtK(m)}
 /* signature : tout ce qui change la difficulté (hors mouvements de pause, en plus) ; les records ne se comparent qu'à signature égale */
@@ -4520,7 +4565,7 @@ function rtClip(){try{navigator.clipboard.readText().then(function(t){var e=$('#
    CATX : exercices intégrés « nom|groupe|unité|pictogramme|incrément|matériel », consultables dans Exercices > Catalogue et dans la recherche
    d'ajout en séance. Ajouter copie l'exercice dans « Mes exercices » (S.exos, champ cat = nom d'origine).
    Marque et modèle (e.mq, e.md) : un exercice par machine, pour un historique et des records propres à chaque machine. */
-var CATX="Développé couché barre|Pecs|kg|bench|2.5|b\nDéveloppé couché prise serrée|Pecs|kg|bench|2.5|b\nDéveloppé couché pause|Pecs|kg|bench|2.5|b\nDéveloppé couché Spoto|Pecs|kg|bench|2.5|b\nDéveloppé couché haltères|Pecs|kg|bench_db|2|h\nDéveloppé couché haltères prise neutre|Pecs|kg|bench_db|2|h\nDéveloppé couché Smith|Pecs|kg|bench|2.5|s\nFloor press barre|Pecs|kg|bench|2.5|b\nFloor press haltères|Pecs|kg|bench_db|2|h\nFloor press kettlebell|Pecs|kg|bench_kb|4|k\nFloor press 2 kettlebells|Pecs|kg|bench_kb2|4|k2\nDéveloppé incliné barre|Pecs|kg|incline|2.5|b\nDéveloppé incliné haltères|Pecs|kg|incline_db|2|h\nDéveloppé incliné Smith|Pecs|kg|incline|2.5|s\nDéveloppé incliné prise neutre haltères|Pecs|kg|incline_db|2|h\nDéveloppé décliné barre|Pecs|kg|bench|2.5|b\nDéveloppé décliné haltères|Pecs|kg|bench_db|2|h\nDéveloppé décliné Smith|Pecs|kg|bench|2.5|s\nChest press machine|Pecs|kg|chestpress|5|m\nChest press convergente|Pecs|kg|chestpress|5|m\nChest press assis prise neutre|Pecs|kg|chestpress|5|m\nChest press incliné machine|Pecs|kg|chestpress|5|m\nChest press décliné machine|Pecs|kg|chestpress|5|m\nIso-lateral bench press|Pecs|kg|chestpress|5|m\nIso-lateral incline press|Pecs|kg|chestpress|5|m\nIso-lateral decline press|Pecs|kg|chestpress|5|m\nIso-lateral wide chest|Pecs|kg|chestpress|5|m\nChest press unilatéral machine|Pecs|kg|chestpress|5|m\nPec deck|Pecs|kg|cablefly|5|m\nÉcarté couché haltères|Pecs|kg|bench_db|2|h\nÉcarté incliné haltères|Pecs|kg|incline_db|2|h\nÉcarté poulie vis-à-vis haut|Pecs|kg|cablefly|2.5|p\nÉcarté poulie vis-à-vis milieu|Pecs|kg|cablefly|2.5|p\nÉcarté poulie bas vers haut|Pecs|kg|cablefly|2.5|p\nÉcarté poulie unilatéral|Pecs|kg|cablefly|2.5|p\nDéveloppé poulie debout|Pecs|kg|cablefly|2.5|p\nSqueeze press haltères|Pecs|kg|bench_db|2|h\nSvend press|Pecs|kg|ohp|5|a\nDips machine assis|Pecs|kg|dips|5|m\nDips lestés|Pecs|bw|dips|2.5|c\nDips|Pecs|bw|dips|0|c\nDips assistés machine|Pecs|kg|dips|5|m\nPullover haltère|Pecs|kg|pullover|2|h\nPullover barre EZ|Pecs|kg|pullover|2.5|b\nLandmine press|Pecs|kg|incline|5|a\nPompes|Pecs|bw|pushup|0|c\nPompes larges|Pecs|bw|pushup|0|c\nPompes diamant|Pecs|bw|pushup|0|c\nPompes déclinées|Pecs|bw|pushup|0|c\nPompes inclinées|Pecs|bw|pushup|0|c\nPompes archer|Pecs|bw|pushup|0|c\nPompes déficit|Pecs|bw|pushup|0|c\nPompes claquées|Pecs|bw|pushup|0|c\nPompes aux anneaux|Pecs|bw|pushup|0|c\nPompes pike|Pecs|bw|pushup|0|c\nPompes sur les genoux|Pecs|bw|pushup|0|c\nPompes lestées|Pecs|bw|pushup|0|c\nPompes à une main|Pecs|bw|pushup|0|c\nPompes tempo|Pecs|bw|pushup|0|c\nPompes spiderman|Pecs|bw|pushup|0|c\nTractions pronation|Dos|bw|pullup|0|c\nTractions supination|Dos|bw|pullup|0|c\nTractions prise neutre|Dos|bw|pullup|0|c\nTractions larges|Dos|bw|pullup|0|c\nTractions lestées|Dos|bw|pullup|2.5|c\nTractions assistées machine|Dos|kg|pullup|5|m\nTractions élastique|Dos|bw|pullup|0|e\nTractions archer|Dos|bw|pullup|0|c\nTractions L-sit|Dos|bw|pullup|0|c\nTractions négatives|Dos|bw|pullup|0|c\nTractions scapulaires|Dos|bw|pullup|0|c\nTirage vertical prise large|Dos|kg|pulldown|2.5|p\nTirage vertical prise serrée|Dos|kg|pulldown|2.5|p\nTirage vertical prise neutre|Dos|kg|pulldown|2.5|p\nTirage vertical supination|Dos|kg|pulldown|2.5|p\nTirage vertical unilatéral|Dos|kg|pulldown|2.5|p\nTirage vertical machine|Dos|kg|pulldown|5|m\nIso-lateral front lat pulldown|Dos|kg|pulldown|5|m\nPulldown bras tendus|Dos|kg|pushdown|2.5|p\nPullover machine|Dos|kg|pullover|5|m\nPullover poulie|Dos|kg|pushdown|2.5|p\nRowing barre pronation|Dos|kg|bbrow|2.5|b\nRowing barre supination|Dos|kg|bbrow|2.5|b\nPendlay row|Dos|kg|bbrow|2.5|b\nRowing Yates|Dos|kg|bbrow|2.5|b\nRowing T-bar|Dos|kg|bbrow|5|a\nRowing T-bar poitrine appuyée|Dos|kg|dbrow|5|m\nRowing Smith|Dos|kg|bbrow|2.5|s\nSeal row|Dos|kg|dbrow|2.5|b\nRow unilatéral haltère|Dos|kg|dbrow|2|h\nRowing haltères buste penché|Dos|kg|bbrow_db|2|h\nRowing haltères banc incliné|Dos|kg|dbrow|2|h\nKroc row|Dos|kg|dbrow|2|h\nMeadows row|Dos|kg|dbrow|5|a\nRowing assis poulie prise serrée|Dos|kg|row|2.5|p\nRowing assis poulie prise large|Dos|kg|row|2.5|p\nRowing assis poulie unilatéral|Dos|kg|row|2.5|p\nRowing machine assis|Dos|kg|row|5|m\nIso-lateral row|Dos|kg|row|5|m\nIso-lateral high row|Dos|kg|row|5|m\nIso-lateral low row|Dos|kg|row|5|m\nRowing DY machine|Dos|kg|row|5|m\nRowing poitrine appuyée machine|Dos|kg|row|5|m\nRowing inversé|Dos|bw|row|0|c\nRowing inversé anneaux|Dos|bw|row|0|c\nRenegade row haltères|Dos|kg|renegade|2|h\nFace pull poulie|Dos|kg|facepull|2.5|p\nRack pull|Dos|kg|deadlift|2.5|b\nShrug barre|Dos|kg|shrug|2.5|b\nShrug haltères|Dos|kg|shrug|2|h\nShrug machine|Dos|kg|shrug|5|m\nShrug trap bar|Dos|kg|shrug|5|a\nExtension lombaire 45°|Dos|bw|backext|0|c\nExtension lombaire lestée|Dos|kg|backext|2.5|c\nExtension lombaire machine|Dos|kg|backext|5|m\nSuperman|Dos|sec|hollow|0|c\nDéveloppé militaire barre|Épaules|kg|ohp|2.5|b\nDéveloppé militaire assis barre|Épaules|kg|ohp|2.5|b\nPush press barre|Épaules|kg|jerk|2.5|b\nDéveloppé haltères assis|Épaules|kg|ohp_db|2|h\nDéveloppé haltères debout|Épaules|kg|ohp_db|2|h\nDéveloppé Arnold|Épaules|kg|ohp_db|2|h\nDéveloppé unilatéral haltère|Épaules|kg|kbpress|2|h\nDéveloppé épaules machine|Épaules|kg|ohp|5|m\nIso-lateral shoulder press|Épaules|kg|ohp|5|m\nDéveloppé épaules Smith|Épaules|kg|ohp|2.5|s\nZ press|Épaules|kg|ohp|2.5|b\nDéveloppé landmine unilatéral|Épaules|kg|kbpress|5|a\nÉlévations latérales haltères|Épaules|kg|lateral|2|h\nÉlévations latérales poulie|Épaules|kg|lateral|2.5|p\nÉlévations latérales machine|Épaules|kg|lateral|5|m\nÉlévations latérales penché|Épaules|kg|lateral|2|h\nÉlévations frontales haltères|Épaules|kg|lateral|2|h\nÉlévations frontales disque|Épaules|kg|lateral|5|a\nÉlévations frontales poulie|Épaules|kg|lateral|2.5|p\nOiseau haltères|Épaules|kg|reversefly|2|h\nOiseau machine (reverse pec deck)|Épaules|kg|reversefly|5|m\nOiseau poulie|Épaules|kg|reversefly|2.5|p\nTirage menton barre|Épaules|kg|uprightrow|2.5|b\nTirage menton haltères|Épaules|kg|uprightrow|2|h\nTirage menton poulie|Épaules|kg|uprightrow|2.5|p\nY raise incliné|Épaules|kg|lateral|2|h\nCuban press|Épaules|kg|uprightrow|2|h\nRotation externe poulie|Épaules|kg|facepull|2.5|p\nRotation externe haltère|Épaules|kg|lateral|2|h\nBand pull-apart|Épaules|bw|reversefly|0|e\nPompes en équilibre (HSPU)|Épaules|bw|handstand|0|c\nPike push-up|Épaules|bw|pushup|0|c\nCurl barre|Bras|kg|curl_bb|2.5|b\nCurl barre EZ|Bras|kg|curl_bb|2.5|b\nCurl haltères alterné|Bras|kg|curl|2|h\nCurl haltères simultané|Bras|kg|curl|2|h\nCurl marteau|Bras|kg|curl|2|h\nCurl marteau corde poulie|Bras|kg|curl|2.5|p\nCurl incliné haltères|Bras|kg|curl|2|h\nCurl pupitre barre EZ|Bras|kg|preacher|2.5|b\nCurl pupitre haltère|Bras|kg|preacher|2|h\nCurl pupitre machine|Bras|kg|preacher|5|m\nCurl concentration|Bras|kg|preacher|2|h\nCurl spider|Bras|kg|preacher|2|h\nCurl poulie basse|Bras|kg|curl|2.5|p\nCurl poulie Bayesian|Bras|kg|curl|2.5|p\nCurl araignée barre|Bras|kg|preacher|2.5|b\nDrag curl|Bras|kg|curl_bb|2.5|b\nCurl inversé barre|Bras|kg|curl_bb|2.5|b\nCurl Zottman|Bras|kg|curl|2|h\nCurl kettlebell|Bras|kg|curl_kb|4|k\nCurl machine|Bras|kg|preacher|5|m\nTriceps poulie barre|Bras|kg|pushdown|2.5|p\nTriceps poulie corde|Bras|kg|pushdown|2.5|p\nTriceps poulie unilatéral|Bras|kg|pushdown|2.5|p\nTriceps poulie prise inversée|Bras|kg|pushdown|2.5|p\nExtension triceps poulie au-dessus de la tête|Bras|kg|ohtri|2.5|p\nExtension nuque haltère|Bras|kg|ohtri|2|h\nExtension nuque kettlebell|Bras|kg|ohtri|4|k\nBarre au front EZ|Bras|kg|bench|2.5|b\nBarre au front haltères|Bras|kg|bench_db|2|h\nJM press|Bras|kg|bench|2.5|b\nKickback haltère|Bras|kg|dbrow|2|h\nKickback poulie|Bras|kg|pushdown|2.5|p\nExtension triceps machine|Bras|kg|dips|5|m\nDips sur banc|Bras|bw|dips|0|c\nCurl poignets barre|Bras|kg|curl_bb|2.5|b\nCurl poignets inversé|Bras|kg|curl_bb|2.5|b\nRouleau de poignet|Bras|kg|curl|5|a\nPince disques|Bras|kg|farmer|5|a\nBack squat barre haute|Jambes|kg|squat|2.5|b\nBack squat barre basse|Jambes|kg|squat|2.5|b\nSquat pause|Jambes|kg|squat|2.5|b\nBox squat|Jambes|kg|squat|2.5|b\nSquat safety bar|Jambes|kg|squat|2.5|b\nSquat Zercher|Jambes|kg|frontsquat|2.5|b\nFront squat barre|Jambes|kg|frontsquat|2.5|b\nFront squat 2 kettlebells|Jambes|kg|frontsquat_kb2|4|k2\nFront squat kettlebell|Jambes|kg|goblet|4|k\nGoblet squat haltère|Jambes|kg|goblet|2|h\nGoblet squat kettlebell|Jambes|kg|goblet|4|k\nSquat haltères|Jambes|kg|squat_db|2|h\nSquat Smith|Jambes|kg|squat|2.5|s\nHack squat machine|Jambes|kg|hack|5|m\nHack squat inversé|Jambes|kg|hack|5|m\nPendulum squat|Jambes|kg|hack|5|m\nV-squat|Jambes|kg|hack|5|m\nBelt squat|Jambes|kg|squat|5|m\nSuper squat machine|Jambes|kg|hack|5|m\nPresse à cuisses 45°|Jambes|kg|legpress|5|m\nPresse à cuisses horizontale|Jambes|kg|legpress|5|m\nPresse à cuisses verticale|Jambes|kg|legpress|5|m\nPresse à cuisses unilatérale|Jambes|kg|legpress|5|m\nLinear leg press|Jambes|kg|legpress|5|m\nLeg extension unilatéral|Jambes|kg|legext|5|m\nLeg extension|Jambes|kg|legext|5|m\nSissy squat|Jambes|bw|squat|0|c\nSquat espagnol élastique|Jambes|bw|squat|0|e\nChaise contre le mur|Jambes|bw|squat|0|c\nAir squat|Jambes|bw|airsquat|0|c\nSquat sauté|Jambes|bw|jumpsquat|0|c\nSquat sauté lesté|Jambes|kg|jumpsquat_db|2|h\nSquat overhead barre|Jambes|kg|thruster|2.5|b\nSquat overhead kettlebell|Jambes|kg|kbsnatch|4|k\nSquat Anderson|Jambes|kg|squat|2.5|b\nSquat Jefferson|Jambes|kg|deadlift|2.5|b\nFentes avant haltères|Unilatéral|kg|lunge_db|2|h\nFentes avant barre|Unilatéral|kg|lunge_bb|2.5|b\nFentes avant kettlebell|Unilatéral|kg|lunge_kb|4|k\nFentes avant 2 kettlebells|Unilatéral|kg|lunge_kb2|4|k2\nFentes arrière haltères|Unilatéral|kg|lunge_db|2|h\nFentes arrière barre|Unilatéral|kg|lunge_bb|2.5|b\nFentes arrière kettlebell|Unilatéral|kg|lunge_kb|4|k\nFentes arrière 2 kettlebells|Unilatéral|kg|lunge_kb2|4|k2\nFentes marchées haltères|Unilatéral|kg|lunge_db|2|h\nFentes marchées barre|Unilatéral|kg|lunge_bb|2.5|b\nFentes marchées kettlebell|Unilatéral|kg|lunge_kb|4|k\nFentes marchées 2 kettlebells|Unilatéral|kg|lunge_kb2|4|k2\nBulgarian split squat haltères|Unilatéral|kg|lunge_db|2|h\nBulgarian split squat barre|Unilatéral|kg|lunge_bb|2.5|b\nBulgarian split squat kettlebell|Unilatéral|kg|lunge_kb|4|k\nBulgarian split squat 2 kettlebells|Unilatéral|kg|lunge_kb2|4|k2\nSplit squat haltères|Unilatéral|kg|lunge_db|2|h\nSplit squat barre|Unilatéral|kg|lunge_bb|2.5|b\nSplit squat kettlebell|Unilatéral|kg|lunge_kb|4|k\nSplit squat 2 kettlebells|Unilatéral|kg|lunge_kb2|4|k2\nFentes latérales haltères|Unilatéral|kg|lunge_db|2|h\nFentes latérales kettlebell|Unilatéral|kg|lunge_kb|4|k\nFentes latérales 2 kettlebells|Unilatéral|kg|lunge_kb2|4|k2\nStep up haltères|Unilatéral|kg|stepup_db|2|h\nStep up barre|Unilatéral|kg|stepup_bb|2.5|b\nStep up kettlebell|Unilatéral|kg|stepup_kb|4|k\nStep up 2 kettlebells|Unilatéral|kg|stepup_kb2|4|k2\nFentes croisées haltères|Unilatéral|kg|lunge_db|2|h\nFentes croisées kettlebell|Unilatéral|kg|lunge_kb|4|k\nFentes croisées 2 kettlebells|Unilatéral|kg|lunge_kb2|4|k2\nBulgarian split squat Smith|Unilatéral|kg|lunge|2.5|s\nFentes Smith|Unilatéral|kg|lunge|2.5|s\nFentes poids du corps|Unilatéral|bw|lunge|0|c\nBulgarian split squat poids du corps|Unilatéral|bw|lunge|0|c\nCossack squat|Unilatéral|bw|lunge|0|c\nCossack squat kettlebell|Unilatéral|kg|lunge_kb|4|k\nPistol squat|Unilatéral|bw|pistol|0|c\nPistol squat kettlebell|Unilatéral|kg|pistol|4|k\nShrimp squat|Unilatéral|bw|pistol|0|c\nSkater squat|Unilatéral|bw|pistol|0|c\nStep up poids du corps|Unilatéral|bw|stepup|0|c\nFentes sautées|Unilatéral|bw|lunge|0|c\nFentes overhead kettlebell|Unilatéral|kg|lunge|4|k\nFentes sac lesté|Unilatéral|kg|lunge|5|a\nSoulevé de terre unijambe haltère|Unilatéral|kg|rdl_db|2|h\nSoulevé de terre unijambe kettlebell|Unilatéral|kg|rdl_kb|4|k\nSoulevé de terre unijambe 2 kettlebells|Unilatéral|kg|rdl_kb2|4|k2\nHip thrust unijambe|Unilatéral|bw|hipthrust|0|c\nLeg curl unilatéral|Unilatéral|kg|legcurl|5|m\nCopenhague planche|Unilatéral|sec|sideplank|0|c\nSoulevé de terre|Fessiers et ischios|kg|deadlift|2.5|b\nSoulevé de terre sumo|Fessiers et ischios|kg|deadlift|2.5|b\nSoulevé de terre trap bar|Fessiers et ischios|kg|deadlift|5|a\nSoulevé de terre déficit|Fessiers et ischios|kg|deadlift|2.5|b\nSoulevé de terre pause|Fessiers et ischios|kg|deadlift|2.5|b\nSoulevé de terre jambes tendues|Fessiers et ischios|kg|rdl|2.5|b\nSoulevé de terre roumain barre|Fessiers et ischios|kg|rdl|2.5|b\nSoulevé de terre roumain haltères|Fessiers et ischios|kg|rdl_db|2|h\nSoulevé de terre roumain kettlebell|Fessiers et ischios|kg|rdl_kb|4|k\nSoulevé de terre roumain 2 kettlebells|Fessiers et ischios|kg|rdl_kb2|4|k2\nSoulevé de terre kettlebell|Fessiers et ischios|kg|deadlift_kb|4|k\nSoulevé de terre sumo kettlebell|Fessiers et ischios|kg|deadlift_kb|4|k\nSoulevé de terre haltères|Fessiers et ischios|kg|deadlift_db|2|h\nSoulevé de terre Smith|Fessiers et ischios|kg|deadlift|2.5|s\nGood morning|Fessiers et ischios|kg|goodmorning|2.5|b\nGood morning Smith|Fessiers et ischios|kg|goodmorning|2.5|s\nHip thrust barre|Fessiers et ischios|kg|hipthrust|2.5|b\nHip thrust machine|Fessiers et ischios|kg|hipthrust|5|m\nHip thrust Smith|Fessiers et ischios|kg|hipthrust|2.5|s\nGlute bridge barre|Fessiers et ischios|kg|hipthrust|2.5|b\nGlute bridge|Fessiers et ischios|bw|hipthrust|0|c\nGlute drive machine|Fessiers et ischios|kg|hipthrust|5|m\nPull-through poulie|Fessiers et ischios|kg|kbswing|2.5|p\nKickback poulie fessiers|Fessiers et ischios|kg|glutekick|2.5|p\nKickback machine fessiers|Fessiers et ischios|kg|glutekick|5|m\nMulti-hip machine|Fessiers et ischios|kg|glutekick|5|m\nAbducteurs machine|Fessiers et ischios|kg|abductor|5|m\nAdducteurs machine|Fessiers et ischios|kg|adductor|5|m\nAbduction poulie|Fessiers et ischios|kg|glutekick|2.5|p\nAbduction élastique|Fessiers et ischios|bw|abductor|0|e\nLeg curl allongé|Fessiers et ischios|kg|legcurl|5|m\nLeg curl assis|Fessiers et ischios|kg|legcurl|5|m\nLeg curl debout|Fessiers et ischios|kg|legcurl|5|m\nLeg curl haltère|Fessiers et ischios|kg|legcurl|2|h\nNordic hamstring curl|Fessiers et ischios|bw|nordic|0|c\nGlute ham raise|Fessiers et ischios|kg|nordic|5|m\nReverse hyper|Fessiers et ischios|kg|backext|5|m\nLeg curl ballon|Fessiers et ischios|kg|hipthrust|5|a\nHip thrust kettlebell|Fessiers et ischios|kg|hipthrust|4|k\nMollets debout machine|Mollets et tibial|kg|calf|5|m\nMollets debout Smith|Mollets et tibial|kg|calf|2.5|s\nMollets debout haltères|Mollets et tibial|kg|calf|2|h\nMollets assis machine|Mollets et tibial|kg|calfseat|5|m\nMollets à la presse|Mollets et tibial|kg|legpress|5|m\nMollets unilatéral haltère|Mollets et tibial|kg|calf|2|h\nDonkey calf raise|Mollets et tibial|kg|calf|5|m\nMollets poids du corps|Mollets et tibial|bw|calf|0|c\nTibialis raise|Mollets et tibial|kg|tibial|5|a\nTibialis raise poids du corps|Mollets et tibial|bw|tibial|0|c\nMarche sur les talons|Mollets et tibial|sec|tibial|0|c\nSauts à la corde|Mollets et tibial|sec|jumpsquat|0|c\nPlanche|Tronc|sec|plank|0|c\nPlanche lestée|Tronc|sec|plank|0|c\nPlanche latérale|Tronc|sec|sideplank|0|c\nHollow hold|Tronc|sec|hollow|0|c\nHollow rocks|Tronc|bw|hollow|0|c\nDead bug|Tronc|bw|deadbug|0|c\nBird dog|Tronc|bw|plank|0|c\nPallof press|Tronc|kg|woodchop|2.5|p\nPallof press élastique|Tronc|bw|woodchop|0|e\nCrunch poulie|Tronc|kg|crunch|2.5|p\nCrunch machine|Tronc|kg|crunch|5|m\nCrunch|Tronc|bw|situp|0|c\nSit-up|Tronc|bw|situp|0|c\nSit-up décliné|Tronc|bw|situp|0|c\nSit-up lesté|Tronc|kg|situp|5|a\nRoue abdominale|Tronc|bw|plank|5|a\nRelevés de jambes suspendu|Tronc|bw|legraise|0|c\nRelevés de genoux suspendu|Tronc|bw|legraise|0|c\nRelevés de jambes chaise romaine|Tronc|bw|legraise|5|m\nToes to bar|Tronc|bw|legraise|0|c\nRelevés de jambes au sol|Tronc|bw|deadbug|0|c\nRussian twist|Tronc|bw|rtwist|0|c\nRussian twist lesté|Tronc|kg|rtwist|5|a\nBûcheron poulie haut-bas|Tronc|kg|woodchop|2.5|p\nBûcheron poulie bas-haut|Tronc|kg|woodchop|2.5|p\nRotation landmine|Tronc|kg|woodchop|5|a\nV-up|Tronc|bw|situp|0|c\nDragon flag|Tronc|bw|hollow|0|c\nL-sit|Tronc|sec|lsit|0|c\nMountain climbers|Tronc|bw|plank|0|c\nFlutter kicks|Tronc|bw|hollow|0|c\nSuitcase carry|Tronc|kg|farmer|4|k\nRack carry 2 kettlebells|Tronc|kg|farmer_kb2|4|k2\nOverhead carry kettlebell|Tronc|kg|kbpress|4|k\nWaiter walk|Tronc|kg|kbpress|4|k\nRotation oblique machine|Tronc|kg|crunch|5|m\nInclinaison latérale haltère|Tronc|kg|lateral|2|h\nStir the pot|Tronc|bw|plank|5|a\nSwing deux mains|Kettlebell|kg|kbswing|4|k\nSwing une main|Kettlebell|kg|kbswing|4|k\nSwing américain|Kettlebell|kg|kbswing|4|k\nSwing main à main|Kettlebell|kg|kbswing|4|k\nSwing marché|Kettlebell|kg|kbswing|4|k\nClean kettlebell|Kettlebell|kg|kbclean|4|k\nClean suspendu kettlebell|Kettlebell|kg|kbclean|4|k\nClean & press kettlebell|Kettlebell|kg|kbclean|4|k\nClean & jerk kettlebell|Kettlebell|kg|kbclean|4|k\nPress kettlebell|Kettlebell|kg|kbpress|4|k\nPress bottoms-up|Kettlebell|kg|kbpress|4|k\nPush press kettlebell|Kettlebell|kg|kbpress|4|k\nJerk kettlebell|Kettlebell|kg|kbpress|4|k\nSnatch kettlebell|Kettlebell|kg|kbsnatch|4|k\nDemi-snatch kettlebell|Kettlebell|kg|kbsnatch|4|k\nSnatch depuis le swing|Kettlebell|kg|kbsnatch|4|k\nHigh pull kettlebell|Kettlebell|kg|uprightrow_kb|4|k\nSumo high pull kettlebell|Kettlebell|kg|uprightrow_kb|4|k\nThruster kettlebell|Kettlebell|kg|thruster_kb|4|k\nTurkish get-up|Kettlebell|kg|tgu|4|k\nDemi get-up|Kettlebell|kg|tgu|4|k\nWindmill|Kettlebell|kg|windmill|4|k\nWindmill bas|Kettlebell|kg|windmill|4|k\nHalo|Kettlebell|kg|halo|4|k\nAutour du corps|Kettlebell|kg|halo|4|k\nHuit entre les jambes|Kettlebell|kg|kbswing|4|k\nRow kettlebell|Kettlebell|kg|dbrow|4|k\nRow kettlebell en fente|Kettlebell|kg|dbrow|4|k\nGorilla row|Kettlebell|kg|bbrow_kb2|4|k\nRenegade row kettlebell|Kettlebell|kg|renegade|4|k\nPullover kettlebell|Kettlebell|kg|pullover|4|k\nPress au sol kettlebell|Kettlebell|kg|bench_kb|4|k\nClean squat kettlebell|Kettlebell|kg|goblet|4|k\nSquat overhead kettlebell unilatéral|Kettlebell|kg|kbsnatch|4|k\nFentes en rack kettlebell|Kettlebell|kg|lunge_kb|4|k\nSwing + clean + press|Kettlebell|kg|kbclean|4|k\nDead clean kettlebell|Kettlebell|kg|kbclean|4|k\nBent press|Kettlebell|kg|windmill|4|k\nArm bar|Kettlebell|kg|tgu|4|k\nGood morning kettlebell|Kettlebell|kg|goodmorning|4|k\nDouble swing|Kettlebell|kg|kbswing_kb2|4|k2\nDouble clean|Kettlebell|kg|kbclean_kb2|4|k2\nDouble clean suspendu|Kettlebell|kg|kbclean_kb2|4|k2\nDouble press|Kettlebell|kg|jerk|4|k2\nDouble push press|Kettlebell|kg|jerk|4|k2\nDouble jerk|Kettlebell|kg|jerk|4|k2\nLong cycle 2 kettlebells|Kettlebell|kg|kbclean_kb2|4|k2\nDouble snatch|Kettlebell|kg|jerk|4|k2\nDouble thruster|Kettlebell|kg|thruster_kb2|4|k2\nDouble front squat|Kettlebell|kg|frontsquat_kb2|4|k2\nDouble clean & squat|Kettlebell|kg|frontsquat_kb2|4|k2\nDouble clean & press|Kettlebell|kg|kbclean_kb2|4|k2\nDouble fentes en rack|Kettlebell|kg|lunge_kb2|4|k2\nDouble farmer walk|Kettlebell|kg|farmer_kb2|4|k2\nDouble rack walk|Kettlebell|kg|farmer_kb2|4|k2\nDouble overhead walk|Kettlebell|kg|jerk|4|k2\nDouble row|Kettlebell|kg|bbrow_kb2|4|k2\nDouble soulevé de terre|Kettlebell|kg|deadlift_kb2|4|k2\nDouble soulevé de terre roumain|Kettlebell|kg|rdl_kb2|4|k2\nDouble high pull|Kettlebell|kg|uprightrow_kb2|4|k2\nPress alterné 2 kettlebells|Kettlebell|kg|jerk|4|k2\nSee-saw press|Kettlebell|kg|jerk|4|k2\nDouble floor press|Kettlebell|kg|bench_kb2|4|k2\nDouble step up|Kettlebell|kg|stepup_kb2|4|k2\nDouble good morning en rack|Kettlebell|kg|goodmorning|4|k2\nSwing alterné 2 kettlebells|Kettlebell|kg|kbswing_kb2|4|k2\nSnatch alterné 2 kettlebells|Kettlebell|kg|jerk|4|k2\nComplex 2 kettlebells (clean, press, squat)|Kettlebell|kg|thruster_kb2|4|k2\nSnatch haltère|Hyrox et fonctionnel|kg|kbsnatch|2|h\nClean haltère|Hyrox et fonctionnel|kg|kbclean|2|h\nDouble clean haltères|Hyrox et fonctionnel|kg|kbclean_db|2|h\nClean & press haltères|Hyrox et fonctionnel|kg|kbclean_db|2|h\nThruster haltères|Hyrox et fonctionnel|kg|thruster_db|2|h\nDevil press|Hyrox et fonctionnel|kg|burpee|2|h\nMan maker|Hyrox et fonctionnel|kg|renegade|2|h\nSwing haltère|Hyrox et fonctionnel|kg|kbswing|2|h\nPush press haltères|Hyrox et fonctionnel|kg|jerk_db|2|h\nPush press haltère unilatéral|Hyrox et fonctionnel|kg|kbpress|2|h\nFarmer walk haltères|Hyrox et fonctionnel|kg|farmer_db|2|h\nFarmer walk kettlebells|Hyrox et fonctionnel|kg|farmer_kb2|4|k2\nFarmer walk trap bar|Hyrox et fonctionnel|kg|farmer|5|a\nThruster barre|Hyrox et fonctionnel|kg|thruster|2.5|b\nPower clean|Hyrox et fonctionnel|kg|kbclean_bb|2.5|b\nHang power clean|Hyrox et fonctionnel|kg|kbclean_bb|2.5|b\nPower snatch|Hyrox et fonctionnel|kg|kbsnatch|2.5|b\nClean & jerk barre|Hyrox et fonctionnel|kg|jerk|2.5|b\nSled push|Hyrox et fonctionnel|kg|sledpush|5|a\nSled pull|Hyrox et fonctionnel|kg|sledpull|5|a\nSled drag arrière|Hyrox et fonctionnel|kg|sledpull|5|a\nWall ball|Hyrox et fonctionnel|kg|wallball|5|a\nBurpee broad jump|Hyrox et fonctionnel|bw|bbj|0|c\nBurpees|Hyrox et fonctionnel|bw|burpee|0|c\nBurpees to plate|Hyrox et fonctionnel|bw|burpee|0|c\nBurpee box jump over|Hyrox et fonctionnel|bw|boxjump|0|c\nBox jump|Hyrox et fonctionnel|bw|boxjump|0|c\nBox step over|Hyrox et fonctionnel|bw|stepup|0|c\nSandbag lunges|Hyrox et fonctionnel|kg|lunge|5|a\nSandbag clean|Hyrox et fonctionnel|kg|kbclean|5|a\nSandbag carry|Hyrox et fonctionnel|kg|farmer|5|a\nSandbag over shoulder|Hyrox et fonctionnel|kg|kbclean|5|a\nMed ball slam|Hyrox et fonctionnel|kg|slam|5|a\nMed ball chest pass|Hyrox et fonctionnel|kg|wallball|5|a\nMed ball lancer rotatif|Hyrox et fonctionnel|kg|woodchop|5|a\nBattle rope ondulations|Hyrox et fonctionnel|kg|ropes|5|a\nBattle rope slams|Hyrox et fonctionnel|kg|ropes|5|a\nTire flip|Hyrox et fonctionnel|kg|deadlift|5|a\nRope climb|Hyrox et fonctionnel|bw|pullup|0|c\nBroad jump|Hyrox et fonctionnel|bw|bbj|0|c\nSauts à la corde doubles|Hyrox et fonctionnel|bw|jumpsquat|0|c\nBear crawl|Hyrox et fonctionnel|bw|plank|0|c\nProwler|Hyrox et fonctionnel|kg|sledpush|5|a\nMuscle-up barre|Callisthénie|bw|pullup|0|c\nMuscle-up anneaux|Callisthénie|bw|pullup|0|c\nFront lever|Callisthénie|sec|lever|0|c\nFront lever groupé|Callisthénie|sec|lever|0|c\nFront lever rows|Callisthénie|bw|lever|0|c\nBack lever|Callisthénie|sec|lever|0|c\nPlanche groupée|Callisthénie|sec|lsit|0|c\nPlanche lean|Callisthénie|sec|pushup|0|c\nÉquilibre contre le mur|Callisthénie|sec|handstand|0|c\nÉquilibre libre|Callisthénie|sec|handstand|0|c\nPompes en équilibre au mur|Callisthénie|bw|handstand|0|c\nDips anneaux|Callisthénie|bw|dips|0|c\nDips barre droite|Callisthénie|bw|dips|0|c\nSupport anneaux|Callisthénie|sec|dips|0|c\nL-sit barres parallèles|Callisthénie|sec|lsit|0|c\nV-sit|Callisthénie|sec|lsit|0|c\nSkin the cat|Callisthénie|bw|legraise|0|c\nDragon flag négatif|Callisthénie|bw|hollow|0|c\nTractions australiennes|Callisthénie|bw|row|0|c\nTractions explosives|Callisthénie|bw|pullup|0|c\nDead hang|Callisthénie|sec|pullup|0|c\nSuspension active|Callisthénie|sec|pullup|0|c\nPseudo-planche pompes|Callisthénie|bw|pushup|0|c\nArcher row anneaux|Callisthénie|bw|row|0|c\nTypewriter pull-up|Callisthénie|bw|pullup|0|c\nHip thrust sur banc poids du corps|Callisthénie|bw|hipthrust|0|c\nRotation externe élastique|Mobilité et prévention|bw|facepull|0|e\nY-T-W allongé|Mobilité et prévention|kg|reversefly|2|h\nFace pull élastique|Mobilité et prévention|bw|facepull|0|e\nDislocations d'épaules élastique|Mobilité et prévention|bw|ohp|0|e\nHip airplane|Mobilité et prévention|bw|rdl|0|c\nSquat profond tenu|Mobilité et prévention|sec|squat|0|c\nÉtirement fléchisseurs de hanche|Mobilité et prévention|sec|lunge|0|c\nPont fessier unijambe isométrique|Mobilité et prévention|sec|hipthrust|0|c\nGainage Pallof isométrique|Mobilité et prévention|sec|woodchop|2.5|p\nIsométrie mi-cuisse|Mobilité et prévention|sec|deadlift|5|a\nIsométrie mollets|Mobilité et prévention|sec|calf|0|c\nTibialis élastique|Mobilité et prévention|bw|tibial|0|e\nWall slide|Mobilité et prévention|bw|ohp|0|c\nChat-vache|Mobilité et prévention|bw|plank|0|c\nRotation thoracique|Mobilité et prévention|bw|rtwist|0|c";
+var CATX="Développé couché barre|Pecs|kg|bench|2.5|b\nDéveloppé couché prise serrée|Pecs|kg|bench|2.5|b\nDéveloppé couché pause|Pecs|kg|bench|2.5|b\nDéveloppé couché Spoto|Pecs|kg|bench|2.5|b\nDéveloppé couché haltères|Pecs|kg|bench_db|2|h\nDéveloppé couché haltères prise neutre|Pecs|kg|bench_db|2|h\nDéveloppé couché Smith|Pecs|kg|bench|2.5|s\nFloor press barre|Pecs|kg|bench|2.5|b\nFloor press haltères|Pecs|kg|bench_db|2|h\nFloor press kettlebell|Pecs|kg|bench_kb|4|k\nFloor press 2 kettlebells|Pecs|kg|bench_kb2|4|k2\nDéveloppé incliné barre|Pecs|kg|incline|2.5|b\nDéveloppé incliné haltères|Pecs|kg|incline_db|2|h\nDéveloppé incliné Smith|Pecs|kg|incline|2.5|s\nDéveloppé incliné prise neutre haltères|Pecs|kg|incline_db|2|h\nDéveloppé décliné barre|Pecs|kg|bench|2.5|b\nDéveloppé décliné haltères|Pecs|kg|bench_db|2|h\nDéveloppé décliné Smith|Pecs|kg|bench|2.5|s\nChest press machine|Pecs|kg|chestpress|5|m\nChest press convergente|Pecs|kg|chestpress|5|m\nChest press assis prise neutre|Pecs|kg|chestpress|5|m\nChest press incliné machine|Pecs|kg|chestpress|5|m\nChest press décliné machine|Pecs|kg|chestpress|5|m\nIso-lateral bench press|Pecs|kg|chestpress|5|m\nIso-lateral incline press|Pecs|kg|chestpress|5|m\nIso-lateral decline press|Pecs|kg|chestpress|5|m\nIso-lateral wide chest|Pecs|kg|chestpress|5|m\nChest press unilatéral machine|Pecs|kg|chestpress|5|m\nPec deck|Pecs|kg|cablefly|5|m\nÉcarté couché haltères|Pecs|kg|bench_db|2|h\nÉcarté incliné haltères|Pecs|kg|incline_db|2|h\nÉcarté poulie vis-à-vis haut|Pecs|kg|cablefly|2.5|p\nÉcarté poulie vis-à-vis milieu|Pecs|kg|cablefly|2.5|p\nÉcarté poulie bas vers haut|Pecs|kg|cablefly|2.5|p\nÉcarté poulie unilatéral|Pecs|kg|cablefly|2.5|p\nDéveloppé poulie debout|Pecs|kg|cablefly|2.5|p\nSqueeze press haltères|Pecs|kg|bench_db|2|h\nSvend press|Pecs|kg|ohp|5|a\nDips machine assis|Pecs|kg|dips|5|m\nDips lestés|Pecs|bw|dips|2.5|c\nDips|Pecs|bw|dips|0|c\nDips assistés machine|Pecs|kg|dips|5|m\nPullover haltère|Pecs|kg|pullover|2|h\nPullover barre EZ|Pecs|kg|pullover|2.5|b\nLandmine press|Pecs|kg|incline|5|a\nPompes|Pecs|bw|pushup|0|c\nPompes larges|Pecs|bw|pushup|0|c\nPompes diamant|Pecs|bw|pushup|0|c\nPompes déclinées|Pecs|bw|pushup|0|c\nPompes inclinées|Pecs|bw|pushup|0|c\nPompes archer|Pecs|bw|pushup|0|c\nPompes déficit|Pecs|bw|pushup|0|c\nPompes claquées|Pecs|bw|pushup|0|c\nPompes aux anneaux|Pecs|bw|pushup|0|c\nPompes pike|Pecs|bw|pushup|0|c\nPompes sur les genoux|Pecs|bw|pushup|0|c\nPompes lestées|Pecs|bw|pushup|0|c\nPompes à une main|Pecs|bw|pushup|0|c\nPompes tempo|Pecs|bw|pushup|0|c\nPompes spiderman|Pecs|bw|pushup|0|c\nTractions pronation|Dos|bw|pullup|0|c\nTractions supination|Dos|bw|pullup|0|c\nTractions prise neutre|Dos|bw|pullup|0|c\nTractions larges|Dos|bw|pullup|0|c\nTractions lestées|Dos|bw|pullup|2.5|c\nTractions assistées machine|Dos|kg|pullup|5|m\nTractions élastique|Dos|bw|pullup|0|e\nTractions archer|Dos|bw|pullup|0|c\nTractions L-sit|Dos|bw|pullup|0|c\nTractions négatives|Dos|bw|pullup|0|c\nTractions scapulaires|Dos|bw|pullup|0|c\nTirage vertical prise large|Dos|kg|pulldown|2.5|p\nTirage vertical prise serrée|Dos|kg|pulldown|2.5|p\nTirage vertical prise neutre|Dos|kg|pulldown|2.5|p\nTirage vertical supination|Dos|kg|pulldown|2.5|p\nTirage vertical unilatéral|Dos|kg|pulldown|2.5|p\nTirage vertical machine|Dos|kg|pulldown|5|m\nIso-lateral front lat pulldown|Dos|kg|pulldown|5|m\nPulldown bras tendus|Dos|kg|pushdown|2.5|p\nPullover machine|Dos|kg|pullover|5|m\nPullover poulie|Dos|kg|pushdown|2.5|p\nRowing barre pronation|Dos|kg|bbrow|2.5|b\nRowing barre supination|Dos|kg|bbrow|2.5|b\nPendlay row|Dos|kg|bbrow|2.5|b\nRowing Yates|Dos|kg|bbrow|2.5|b\nRowing T-bar|Dos|kg|bbrow|5|a\nRowing T-bar poitrine appuyée|Dos|kg|dbrow|5|m\nRowing Smith|Dos|kg|bbrow|2.5|s\nSeal row|Dos|kg|dbrow|2.5|b\nRow unilatéral haltère|Dos|kg|dbrow|2|h\nRowing haltères buste penché|Dos|kg|bbrow_db|2|h\nRowing haltères banc incliné|Dos|kg|dbrow|2|h\nKroc row|Dos|kg|dbrow|2|h\nMeadows row|Dos|kg|dbrow|5|a\nRowing assis poulie prise serrée|Dos|kg|row|2.5|p\nRowing assis poulie prise large|Dos|kg|row|2.5|p\nRowing assis poulie unilatéral|Dos|kg|row|2.5|p\nRowing machine assis|Dos|kg|row|5|m\nIso-lateral row|Dos|kg|row|5|m\nIso-lateral high row|Dos|kg|row|5|m\nIso-lateral low row|Dos|kg|row|5|m\nRowing DY machine|Dos|kg|row|5|m\nRowing poitrine appuyée machine|Dos|kg|row|5|m\nRowing inversé|Dos|bw|row|0|c\nRowing inversé anneaux|Dos|bw|row|0|c\nRenegade row haltères|Dos|kg|renegade|2|h\nFace pull poulie|Dos|kg|facepull|2.5|p\nRack pull|Dos|kg|deadlift|2.5|b\nShrug barre|Dos|kg|shrug|2.5|b\nShrug haltères|Dos|kg|shrug|2|h\nShrug machine|Dos|kg|shrug|5|m\nShrug trap bar|Dos|kg|shrug|5|a\nExtension lombaire 45°|Dos|bw|backext|0|c\nExtension lombaire lestée|Dos|kg|backext|2.5|c\nExtension lombaire machine|Dos|kg|backext|5|m\nSuperman|Dos|sec|hollow|0|c\nDéveloppé militaire barre|Épaules|kg|ohp|2.5|b\nDéveloppé militaire assis barre|Épaules|kg|ohp|2.5|b\nPush press barre|Épaules|kg|jerk|2.5|b\nDéveloppé haltères assis|Épaules|kg|ohp_db|2|h\nDéveloppé haltères debout|Épaules|kg|ohp_db|2|h\nDéveloppé Arnold|Épaules|kg|ohp_db|2|h\nDéveloppé unilatéral haltère|Épaules|kg|kbpress|2|h\nDéveloppé épaules machine|Épaules|kg|ohp|5|m\nIso-lateral shoulder press|Épaules|kg|ohp|5|m\nDéveloppé épaules Smith|Épaules|kg|ohp|2.5|s\nZ press|Épaules|kg|ohp|2.5|b\nDéveloppé landmine unilatéral|Épaules|kg|kbpress|5|a\nÉlévations latérales haltères|Épaules|kg|lateral|2|h\nÉlévations latérales poulie|Épaules|kg|lateral|2.5|p\nÉlévations latérales machine|Épaules|kg|lateral|5|m\nÉlévations latérales penché|Épaules|kg|lateral|2|h\nÉlévations frontales haltères|Épaules|kg|lateral|2|h\nÉlévations frontales disque|Épaules|kg|lateral|5|a\nÉlévations frontales poulie|Épaules|kg|lateral|2.5|p\nOiseau haltères|Épaules|kg|reversefly|2|h\nOiseau machine (reverse pec deck)|Épaules|kg|reversefly|5|m\nOiseau poulie|Épaules|kg|reversefly|2.5|p\nTirage menton barre|Épaules|kg|uprightrow|2.5|b\nTirage menton haltères|Épaules|kg|uprightrow|2|h\nTirage menton poulie|Épaules|kg|uprightrow|2.5|p\nY raise incliné|Épaules|kg|lateral|2|h\nCuban press|Épaules|kg|uprightrow|2|h\nRotation externe poulie|Épaules|kg|facepull|2.5|p\nRotation externe haltère|Épaules|kg|lateral|2|h\nBand pull-apart|Épaules|bw|reversefly|0|e\nPompes en équilibre (HSPU)|Épaules|bw|handstand|0|c\nPike push-up|Épaules|bw|pushup|0|c\nCurl barre|Bras|kg|curl_bb|2.5|b\nCurl barre EZ|Bras|kg|curl_bb|2.5|b\nCurl haltères alterné|Bras|kg|curl|2|h\nCurl haltères simultané|Bras|kg|curl|2|h\nCurl marteau|Bras|kg|curl|2|h\nCurl marteau corde poulie|Bras|kg|curl|2.5|p\nCurl incliné haltères|Bras|kg|curl|2|h\nCurl pupitre barre EZ|Bras|kg|preacher|2.5|b\nCurl pupitre haltère|Bras|kg|preacher|2|h\nCurl pupitre machine|Bras|kg|preacher|5|m\nCurl concentration|Bras|kg|preacher|2|h\nCurl spider|Bras|kg|preacher|2|h\nCurl poulie basse|Bras|kg|curl|2.5|p\nCurl poulie Bayesian|Bras|kg|curl|2.5|p\nCurl araignée barre|Bras|kg|preacher|2.5|b\nDrag curl|Bras|kg|curl_bb|2.5|b\nCurl inversé barre|Bras|kg|curl_bb|2.5|b\nCurl Zottman|Bras|kg|curl|2|h\nCurl kettlebell|Bras|kg|curl_kb|4|k\nCurl machine|Bras|kg|preacher|5|m\nTriceps poulie barre|Bras|kg|pushdown|2.5|p\nTriceps poulie corde|Bras|kg|pushdown|2.5|p\nTriceps poulie unilatéral|Bras|kg|pushdown|2.5|p\nTriceps poulie prise inversée|Bras|kg|pushdown|2.5|p\nExtension triceps poulie au-dessus de la tête|Bras|kg|ohtri|2.5|p\nExtension nuque haltère|Bras|kg|ohtri|2|h\nExtension nuque kettlebell|Bras|kg|ohtri|4|k\nBarre au front EZ|Bras|kg|bench|2.5|b\nBarre au front haltères|Bras|kg|bench_db|2|h\nJM press|Bras|kg|bench|2.5|b\nKickback haltère|Bras|kg|dbrow|2|h\nKickback poulie|Bras|kg|pushdown|2.5|p\nExtension triceps machine|Bras|kg|dips|5|m\nDips sur banc|Bras|bw|dips|0|c\nCurl poignets barre|Bras|kg|curl_bb|2.5|b\nCurl poignets inversé|Bras|kg|curl_bb|2.5|b\nRouleau de poignet|Bras|kg|curl|5|a\nPince disques|Bras|kg|farmer|5|a\nBack squat barre haute|Jambes|kg|squat|2.5|b\nBack squat barre basse|Jambes|kg|squat|2.5|b\nSquat pause|Jambes|kg|squat|2.5|b\nBox squat|Jambes|kg|squat|2.5|b\nSquat safety bar|Jambes|kg|squat|2.5|b\nSquat Zercher|Jambes|kg|frontsquat|2.5|b\nFront squat barre|Jambes|kg|frontsquat|2.5|b\nFront squat 2 kettlebells|Jambes|kg|frontsquat_kb2|4|k2\nFront squat kettlebell|Jambes|kg|goblet|4|k\nGoblet squat haltère|Jambes|kg|goblet|2|h\nGoblet squat kettlebell|Jambes|kg|goblet|4|k\nSquat haltères|Jambes|kg|squat_db|2|h\nSquat Smith|Jambes|kg|squat|2.5|s\nHack squat machine|Jambes|kg|hack|5|m\nHack squat inversé|Jambes|kg|hack|5|m\nPendulum squat|Jambes|kg|hack|5|m\nV-squat|Jambes|kg|hack|5|m\nBelt squat|Jambes|kg|squat|5|m\nSuper squat machine|Jambes|kg|hack|5|m\nPresse à cuisses 45°|Jambes|kg|legpress|5|m\nPresse à cuisses horizontale|Jambes|kg|legpress|5|m\nPresse à cuisses verticale|Jambes|kg|legpress|5|m\nPresse à cuisses unilatérale|Jambes|kg|legpress|5|m\nLinear leg press|Jambes|kg|legpress|5|m\nLeg extension unilatéral|Jambes|kg|legext|5|m\nLeg extension|Jambes|kg|legext|5|m\nSissy squat|Jambes|bw|squat|0|c\nSquat espagnol élastique|Jambes|bw|squat|0|e\nChaise contre le mur|Jambes|bw|squat|0|c\nAir squat|Jambes|bw|airsquat|0|c\nSquat sauté|Jambes|bw|jumpsquat|0|c\nSquat sauté lesté|Jambes|kg|jumpsquat_db|2|h\nSquat overhead barre|Jambes|kg|thruster|2.5|b\nSquat overhead kettlebell|Jambes|kg|kbsnatch|4|k\nSquat Anderson|Jambes|kg|squat|2.5|b\nSquat Jefferson|Jambes|kg|deadlift|2.5|b\nFentes avant haltères|Unilatéral|kg|lunge_db|2|h\nFentes avant barre|Unilatéral|kg|lunge_bb|2.5|b\nFentes avant kettlebell|Unilatéral|kg|lunge_kb|4|k\nFentes avant 2 kettlebells|Unilatéral|kg|lunge_kb2|4|k2\nFentes arrière haltères|Unilatéral|kg|lunge_db|2|h\nFentes arrière barre|Unilatéral|kg|lunge_bb|2.5|b\nFentes arrière kettlebell|Unilatéral|kg|lunge_kb|4|k\nFentes arrière 2 kettlebells|Unilatéral|kg|lunge_kb2|4|k2\nFentes marchées haltères|Unilatéral|kg|lunge_db|2|h\nFentes marchées barre|Unilatéral|kg|lunge_bb|2.5|b\nFentes marchées kettlebell|Unilatéral|kg|lunge_kb|4|k\nFentes marchées 2 kettlebells|Unilatéral|kg|lunge_kb2|4|k2\nBulgarian split squat haltères|Unilatéral|kg|lunge_db|2|h\nBulgarian split squat barre|Unilatéral|kg|lunge_bb|2.5|b\nBulgarian split squat kettlebell|Unilatéral|kg|lunge_kb|4|k\nBulgarian split squat 2 kettlebells|Unilatéral|kg|lunge_kb2|4|k2\nSplit squat haltères|Unilatéral|kg|lunge_db|2|h\nSplit squat barre|Unilatéral|kg|lunge_bb|2.5|b\nSplit squat kettlebell|Unilatéral|kg|lunge_kb|4|k\nSplit squat 2 kettlebells|Unilatéral|kg|lunge_kb2|4|k2\nFentes latérales haltères|Unilatéral|kg|lunge_db|2|h\nFentes latérales kettlebell|Unilatéral|kg|lunge_kb|4|k\nFentes latérales 2 kettlebells|Unilatéral|kg|lunge_kb2|4|k2\nStep up haltères|Unilatéral|kg|stepup_db|2|h\nStep up barre|Unilatéral|kg|stepup_bb|2.5|b\nStep up kettlebell|Unilatéral|kg|stepup_kb|4|k\nStep up 2 kettlebells|Unilatéral|kg|stepup_kb2|4|k2\nFentes croisées haltères|Unilatéral|kg|lunge_db|2|h\nFentes croisées kettlebell|Unilatéral|kg|lunge_kb|4|k\nFentes croisées 2 kettlebells|Unilatéral|kg|lunge_kb2|4|k2\nBulgarian split squat Smith|Unilatéral|kg|lunge|2.5|s\nFentes Smith|Unilatéral|kg|lunge|2.5|s\nFentes poids du corps|Unilatéral|bw|lunge|0|c\nBulgarian split squat poids du corps|Unilatéral|bw|lunge|0|c\nCossack squat|Unilatéral|bw|lunge|0|c\nCossack squat kettlebell|Unilatéral|kg|lunge_kb|4|k\nPistol squat|Unilatéral|bw|pistol|0|c\nPistol squat kettlebell|Unilatéral|kg|pistol|4|k\nShrimp squat|Unilatéral|bw|pistol|0|c\nSkater squat|Unilatéral|bw|pistol|0|c\nStep up poids du corps|Unilatéral|bw|stepup|0|c\nFentes sautées|Unilatéral|bw|lunge|0|c\nFentes overhead kettlebell|Unilatéral|kg|lunge|4|k\nFentes sac lesté|Unilatéral|kg|lunge|5|a\nSoulevé de terre unijambe haltère|Unilatéral|kg|rdl_db|2|h\nSoulevé de terre unijambe kettlebell|Unilatéral|kg|rdl_kb|4|k\nSoulevé de terre unijambe 2 kettlebells|Unilatéral|kg|rdl_kb2|4|k2\nHip thrust unijambe|Unilatéral|bw|hipthrust|0|c\nLeg curl unilatéral|Unilatéral|kg|legcurl|5|m\nCopenhague planche|Unilatéral|sec|sideplank|0|c\nSoulevé de terre|Fessiers et ischios|kg|deadlift|2.5|b\nSoulevé de terre sumo|Fessiers et ischios|kg|deadlift|2.5|b\nSoulevé de terre trap bar|Fessiers et ischios|kg|deadlift|5|a\nSoulevé de terre déficit|Fessiers et ischios|kg|deadlift|2.5|b\nSoulevé de terre pause|Fessiers et ischios|kg|deadlift|2.5|b\nSoulevé de terre jambes tendues|Fessiers et ischios|kg|rdl|2.5|b\nSoulevé de terre roumain barre|Fessiers et ischios|kg|rdl|2.5|b\nSoulevé de terre roumain haltères|Fessiers et ischios|kg|rdl_db|2|h\nSoulevé de terre roumain kettlebell|Fessiers et ischios|kg|rdl_kb|4|k\nSoulevé de terre roumain 2 kettlebells|Fessiers et ischios|kg|rdl_kb2|4|k2\nSoulevé de terre kettlebell|Fessiers et ischios|kg|deadlift_kb|4|k\nSoulevé de terre sumo kettlebell|Fessiers et ischios|kg|deadlift_kb|4|k\nSoulevé de terre haltères|Fessiers et ischios|kg|deadlift_db|2|h\nSoulevé de terre Smith|Fessiers et ischios|kg|deadlift|2.5|s\nGood morning|Fessiers et ischios|kg|goodmorning|2.5|b\nGood morning Smith|Fessiers et ischios|kg|goodmorning|2.5|s\nHip thrust barre|Fessiers et ischios|kg|hipthrust|2.5|b\nHip thrust machine|Fessiers et ischios|kg|hipthrust|5|m\nHip thrust Smith|Fessiers et ischios|kg|hipthrust|2.5|s\nGlute bridge barre|Fessiers et ischios|kg|hipthrust|2.5|b\nGlute bridge|Fessiers et ischios|bw|hipthrust|0|c\nGlute drive machine|Fessiers et ischios|kg|hipthrust|5|m\nPull-through poulie|Fessiers et ischios|kg|kbswing|2.5|p\nKickback poulie fessiers|Fessiers et ischios|kg|glutekick|2.5|p\nKickback machine fessiers|Fessiers et ischios|kg|glutekick|5|m\nMulti-hip machine|Fessiers et ischios|kg|glutekick|5|m\nAbducteurs machine|Fessiers et ischios|kg|abductor|5|m\nAdducteurs machine|Fessiers et ischios|kg|adductor|5|m\nAbduction poulie|Fessiers et ischios|kg|glutekick|2.5|p\nAbduction élastique|Fessiers et ischios|bw|abductor|0|e\nLeg curl allongé|Fessiers et ischios|kg|legcurl|5|m\nLeg curl assis|Fessiers et ischios|kg|legcurl|5|m\nLeg curl debout|Fessiers et ischios|kg|legcurl|5|m\nLeg curl haltère|Fessiers et ischios|kg|legcurl|2|h\nNordic hamstring curl|Fessiers et ischios|bw|nordic|0|c\nGlute ham raise|Fessiers et ischios|kg|nordic|5|m\nReverse hyper|Fessiers et ischios|kg|backext|5|m\nLeg curl ballon|Fessiers et ischios|kg|hipthrust|5|a\nHip thrust kettlebell|Fessiers et ischios|kg|hipthrust|4|k\nMollets debout machine|Mollets et tibial|kg|calf|5|m\nMollets debout Smith|Mollets et tibial|kg|calf|2.5|s\nMollets debout haltères|Mollets et tibial|kg|calf|2|h\nMollets assis machine|Mollets et tibial|kg|calfseat|5|m\nMollets à la presse|Mollets et tibial|kg|legpress|5|m\nMollets unilatéral haltère|Mollets et tibial|kg|calf|2|h\nDonkey calf raise|Mollets et tibial|kg|calf|5|m\nMollets poids du corps|Mollets et tibial|bw|calf|0|c\nTibialis raise|Mollets et tibial|kg|tibial|5|a\nTibialis raise poids du corps|Mollets et tibial|bw|tibial|0|c\nMarche sur les talons|Mollets et tibial|sec|tibial|0|c\nSauts à la corde|Mollets et tibial|sec|jumpsquat|0|c\nPlanche|Tronc|sec|plank|0|c\nPlanche lestée|Tronc|sec|plank|0|c\nPlanche latérale|Tronc|sec|sideplank|0|c\nHollow hold|Tronc|sec|hollow|0|c\nHollow rocks|Tronc|bw|hollow|0|c\nDead bug|Tronc|bw|deadbug|0|c\nBird dog|Tronc|bw|plank|0|c\nPallof press|Tronc|kg|woodchop|2.5|p\nPallof press élastique|Tronc|bw|woodchop|0|e\nCrunch poulie|Tronc|kg|crunch|2.5|p\nCrunch machine|Tronc|kg|crunch|5|m\nCrunch|Tronc|bw|situp|0|c\nSit-up|Tronc|bw|situp|0|c\nSit-up décliné|Tronc|bw|situp|0|c\nSit-up lesté|Tronc|kg|situp|5|a\nRoue abdominale|Tronc|bw|plank|5|a\nRelevés de jambes suspendu|Tronc|bw|legraise|0|c\nRelevés de genoux suspendu|Tronc|bw|legraise|0|c\nRelevés de jambes chaise romaine|Tronc|bw|legraise|5|m\nToes to bar|Tronc|bw|legraise|0|c\nRelevés de jambes au sol|Tronc|bw|deadbug|0|c\nRussian twist|Tronc|bw|rtwist|0|c\nRussian twist lesté|Tronc|kg|rtwist|5|a\nBûcheron poulie haut-bas|Tronc|kg|woodchop|2.5|p\nBûcheron poulie bas-haut|Tronc|kg|woodchop|2.5|p\nRotation landmine|Tronc|kg|woodchop|5|a\nV-up|Tronc|bw|situp|0|c\nDragon flag|Tronc|bw|hollow|0|c\nL-sit|Tronc|sec|lsit|0|c\nMountain climbers|Tronc|bw|plank|0|c\nFlutter kicks|Tronc|bw|hollow|0|c\nSuitcase carry|Tronc|m|farmer|4|k\nRack carry 2 kettlebells|Tronc|m|farmer_kb2|4|k2\nOverhead carry kettlebell|Tronc|m|kbpress|4|k\nWaiter walk|Tronc|m|kbpress|4|k\nRotation oblique machine|Tronc|kg|crunch|5|m\nInclinaison latérale haltère|Tronc|kg|lateral|2|h\nStir the pot|Tronc|bw|plank|5|a\nSwing deux mains|Kettlebell|kg|kbswing|4|k\nSwing une main|Kettlebell|kg|kbswing|4|k\nSwing américain|Kettlebell|kg|kbswing|4|k\nSwing main à main|Kettlebell|kg|kbswing|4|k\nSwing marché|Kettlebell|kg|kbswing|4|k\nClean kettlebell|Kettlebell|kg|kbclean|4|k\nClean suspendu kettlebell|Kettlebell|kg|kbclean|4|k\nClean & press kettlebell|Kettlebell|kg|kbclean|4|k\nClean & jerk kettlebell|Kettlebell|kg|kbclean|4|k\nPress kettlebell|Kettlebell|kg|kbpress|4|k\nPress bottoms-up|Kettlebell|kg|kbpress|4|k\nPush press kettlebell|Kettlebell|kg|kbpress|4|k\nJerk kettlebell|Kettlebell|kg|kbpress|4|k\nSnatch kettlebell|Kettlebell|kg|kbsnatch|4|k\nDemi-snatch kettlebell|Kettlebell|kg|kbsnatch|4|k\nSnatch depuis le swing|Kettlebell|kg|kbsnatch|4|k\nHigh pull kettlebell|Kettlebell|kg|uprightrow_kb|4|k\nSumo high pull kettlebell|Kettlebell|kg|uprightrow_kb|4|k\nThruster kettlebell|Kettlebell|kg|thruster_kb|4|k\nTurkish get-up|Kettlebell|kg|tgu|4|k\nDemi get-up|Kettlebell|kg|tgu|4|k\nWindmill|Kettlebell|kg|windmill|4|k\nWindmill bas|Kettlebell|kg|windmill|4|k\nHalo|Kettlebell|kg|halo|4|k\nAutour du corps|Kettlebell|kg|halo|4|k\nHuit entre les jambes|Kettlebell|kg|kbswing|4|k\nRow kettlebell|Kettlebell|kg|dbrow|4|k\nRow kettlebell en fente|Kettlebell|kg|dbrow|4|k\nGorilla row|Kettlebell|kg|bbrow_kb2|4|k\nRenegade row kettlebell|Kettlebell|kg|renegade|4|k\nPullover kettlebell|Kettlebell|kg|pullover|4|k\nPress au sol kettlebell|Kettlebell|kg|bench_kb|4|k\nClean squat kettlebell|Kettlebell|kg|goblet|4|k\nSquat overhead kettlebell unilatéral|Kettlebell|kg|kbsnatch|4|k\nFentes en rack kettlebell|Kettlebell|kg|lunge_kb|4|k\nSwing + clean + press|Kettlebell|kg|kbclean|4|k\nDead clean kettlebell|Kettlebell|kg|kbclean|4|k\nBent press|Kettlebell|kg|windmill|4|k\nArm bar|Kettlebell|kg|tgu|4|k\nGood morning kettlebell|Kettlebell|kg|goodmorning|4|k\nDouble swing|Kettlebell|kg|kbswing_kb2|4|k2\nDouble clean|Kettlebell|kg|kbclean_kb2|4|k2\nDouble clean suspendu|Kettlebell|kg|kbclean_kb2|4|k2\nDouble press|Kettlebell|kg|jerk|4|k2\nDouble push press|Kettlebell|kg|jerk|4|k2\nDouble jerk|Kettlebell|kg|jerk|4|k2\nLong cycle 2 kettlebells|Kettlebell|kg|kbclean_kb2|4|k2\nDouble snatch|Kettlebell|kg|jerk|4|k2\nDouble thruster|Kettlebell|kg|thruster_kb2|4|k2\nDouble front squat|Kettlebell|kg|frontsquat_kb2|4|k2\nDouble clean & squat|Kettlebell|kg|frontsquat_kb2|4|k2\nDouble clean & press|Kettlebell|kg|kbclean_kb2|4|k2\nDouble fentes en rack|Kettlebell|kg|lunge_kb2|4|k2\nDouble farmer walk|Kettlebell|m|farmer_kb2|4|k2\nDouble rack walk|Kettlebell|m|farmer_kb2|4|k2\nDouble overhead walk|Kettlebell|m|jerk|4|k2\nDouble row|Kettlebell|kg|bbrow_kb2|4|k2\nDouble soulevé de terre|Kettlebell|kg|deadlift_kb2|4|k2\nDouble soulevé de terre roumain|Kettlebell|kg|rdl_kb2|4|k2\nDouble high pull|Kettlebell|kg|uprightrow_kb2|4|k2\nPress alterné 2 kettlebells|Kettlebell|kg|jerk|4|k2\nSee-saw press|Kettlebell|kg|jerk|4|k2\nDouble floor press|Kettlebell|kg|bench_kb2|4|k2\nDouble step up|Kettlebell|kg|stepup_kb2|4|k2\nDouble good morning en rack|Kettlebell|kg|goodmorning|4|k2\nSwing alterné 2 kettlebells|Kettlebell|kg|kbswing_kb2|4|k2\nSnatch alterné 2 kettlebells|Kettlebell|kg|jerk|4|k2\nComplex 2 kettlebells (clean, press, squat)|Kettlebell|kg|thruster_kb2|4|k2\nSnatch haltère|Hyrox et fonctionnel|kg|kbsnatch|2|h\nClean haltère|Hyrox et fonctionnel|kg|kbclean|2|h\nDouble clean haltères|Hyrox et fonctionnel|kg|kbclean_db|2|h\nClean & press haltères|Hyrox et fonctionnel|kg|kbclean_db|2|h\nThruster haltères|Hyrox et fonctionnel|kg|thruster_db|2|h\nDevil press|Hyrox et fonctionnel|kg|burpee|2|h\nMan maker|Hyrox et fonctionnel|kg|renegade|2|h\nSwing haltère|Hyrox et fonctionnel|kg|kbswing|2|h\nPush press haltères|Hyrox et fonctionnel|kg|jerk_db|2|h\nPush press haltère unilatéral|Hyrox et fonctionnel|kg|kbpress|2|h\nFarmer walk haltères|Hyrox et fonctionnel|m|farmer_db|2|h\nFarmer walk kettlebells|Hyrox et fonctionnel|m|farmer_kb2|4|k2\nFarmer walk trap bar|Hyrox et fonctionnel|m|farmer|5|a\nThruster barre|Hyrox et fonctionnel|kg|thruster|2.5|b\nPower clean|Hyrox et fonctionnel|kg|kbclean_bb|2.5|b\nHang power clean|Hyrox et fonctionnel|kg|kbclean_bb|2.5|b\nPower snatch|Hyrox et fonctionnel|kg|kbsnatch|2.5|b\nClean & jerk barre|Hyrox et fonctionnel|kg|jerk|2.5|b\nSled push|Hyrox et fonctionnel|m|sledpush|5|a\nSled pull|Hyrox et fonctionnel|m|sledpull|5|a\nSled drag arrière|Hyrox et fonctionnel|m|sledpull|5|a\nWall ball|Hyrox et fonctionnel|kg|wallball|5|a\nBurpee broad jump|Hyrox et fonctionnel|m|bbj|0|c\nBurpees|Hyrox et fonctionnel|bw|burpee|0|c\nBurpees to plate|Hyrox et fonctionnel|bw|burpee|0|c\nBurpee box jump over|Hyrox et fonctionnel|bw|boxjump|0|c\nBox jump|Hyrox et fonctionnel|bw|boxjump|0|c\nBox step over|Hyrox et fonctionnel|bw|stepup|0|c\nSandbag lunges|Hyrox et fonctionnel|m|lunge|5|a\nSandbag clean|Hyrox et fonctionnel|kg|kbclean|5|a\nSandbag carry|Hyrox et fonctionnel|m|farmer|5|a\nSandbag over shoulder|Hyrox et fonctionnel|kg|kbclean|5|a\nMed ball slam|Hyrox et fonctionnel|kg|slam|5|a\nMed ball chest pass|Hyrox et fonctionnel|kg|wallball|5|a\nMed ball lancer rotatif|Hyrox et fonctionnel|kg|woodchop|5|a\nBattle rope ondulations|Hyrox et fonctionnel|kg|ropes|5|a\nBattle rope slams|Hyrox et fonctionnel|kg|ropes|5|a\nTire flip|Hyrox et fonctionnel|kg|deadlift|5|a\nRope climb|Hyrox et fonctionnel|bw|pullup|0|c\nBroad jump|Hyrox et fonctionnel|bw|bbj|0|c\nSauts à la corde doubles|Hyrox et fonctionnel|bw|jumpsquat|0|c\nBear crawl|Hyrox et fonctionnel|m|plank|0|c\nProwler|Hyrox et fonctionnel|m|sledpush|5|a\nMuscle-up barre|Callisthénie|bw|pullup|0|c\nMuscle-up anneaux|Callisthénie|bw|pullup|0|c\nFront lever|Callisthénie|sec|lever|0|c\nFront lever groupé|Callisthénie|sec|lever|0|c\nFront lever rows|Callisthénie|bw|lever|0|c\nBack lever|Callisthénie|sec|lever|0|c\nPlanche groupée|Callisthénie|sec|lsit|0|c\nPlanche lean|Callisthénie|sec|pushup|0|c\nÉquilibre contre le mur|Callisthénie|sec|handstand|0|c\nÉquilibre libre|Callisthénie|sec|handstand|0|c\nPompes en équilibre au mur|Callisthénie|bw|handstand|0|c\nDips anneaux|Callisthénie|bw|dips|0|c\nDips barre droite|Callisthénie|bw|dips|0|c\nSupport anneaux|Callisthénie|sec|dips|0|c\nL-sit barres parallèles|Callisthénie|sec|lsit|0|c\nV-sit|Callisthénie|sec|lsit|0|c\nSkin the cat|Callisthénie|bw|legraise|0|c\nDragon flag négatif|Callisthénie|bw|hollow|0|c\nTractions australiennes|Callisthénie|bw|row|0|c\nTractions explosives|Callisthénie|bw|pullup|0|c\nDead hang|Callisthénie|sec|pullup|0|c\nSuspension active|Callisthénie|sec|pullup|0|c\nPseudo-planche pompes|Callisthénie|bw|pushup|0|c\nArcher row anneaux|Callisthénie|bw|row|0|c\nTypewriter pull-up|Callisthénie|bw|pullup|0|c\nHip thrust sur banc poids du corps|Callisthénie|bw|hipthrust|0|c\nRotation externe élastique|Mobilité et prévention|bw|facepull|0|e\nY-T-W allongé|Mobilité et prévention|kg|reversefly|2|h\nFace pull élastique|Mobilité et prévention|bw|facepull|0|e\nDislocations d'épaules élastique|Mobilité et prévention|bw|ohp|0|e\nHip airplane|Mobilité et prévention|bw|rdl|0|c\nSquat profond tenu|Mobilité et prévention|sec|squat|0|c\nÉtirement fléchisseurs de hanche|Mobilité et prévention|sec|lunge|0|c\nPont fessier unijambe isométrique|Mobilité et prévention|sec|hipthrust|0|c\nGainage Pallof isométrique|Mobilité et prévention|sec|woodchop|2.5|p\nIsométrie mi-cuisse|Mobilité et prévention|sec|deadlift|5|a\nIsométrie mollets|Mobilité et prévention|sec|calf|0|c\nTibialis élastique|Mobilité et prévention|bw|tibial|0|e\nWall slide|Mobilité et prévention|bw|ohp|0|c\nChat-vache|Mobilité et prévention|bw|plank|0|c\nRotation thoracique|Mobilité et prévention|bw|rtwist|0|c";
 var MATL={b:'Barre',h:'Haltères',k:'Kettlebell',k2:'2 kettlebells',m:'Machine',p:'Poulie',s:'Smith',c:'Poids du corps',e:'Élastique',a:'Autre'};
 var MATO=['m','p','s','b','h','k','k2','c','e','a'];
 var MARQ=['Hammer Strength','Life Fitness','Technogym','Matrix','Cybex','Precor','Panatta','Gym80','Nautilus','Prime Fitness','Arsenal Strength','Atlantis','Newtech','Hoist',
@@ -4552,7 +4597,7 @@ function vCat(){return '<input id="catq" placeholder="Rechercher : squat haltèr
 function catRefresh(){var r=$('#catres');if(r)r.innerHTML=catRows();var c=$('#catch');if(c)c.outerHTML=catChips()}
 function catSheet(i){var c=catL()[i];if(!c)return '';var mine=catMine(c),mq=catMach(c);
   var h='<div class="shh"><div class="grow"><h2>'+esc(c.nom)+'</h2><div class="tags" style="margin-top:6px"><span class="tag">'+esc(c.groupe)+'</span>'+
-    (MATL[c.mat]!==c.groupe?'<span class="tag">'+MATL[c.mat]+'</span>':'')+'<span class="tag">'+({kg:'charge',bw:'poids du corps',sec:'durée'})[c.unite]+'</span></div></div></div>';
+    (MATL[c.mat]!==c.groupe?'<span class="tag">'+MATL[c.mat]+'</span>':'')+'<span class="tag">'+({kg:'charge',bw:'poids du corps',sec:'durée',m:'distance'})[c.unite]+'</span></div></div></div>';
   h+=vzBox(c.nom,'',c.ic);
   if(mine.length)h+='<div class="sec">Déjà dans tes exercices</div><div class="list">'+mine.map(function(e){var n=exoHistory(e.id).length;
     return li({act:'exo-info',id:e.id,ic:vzE(e,'sm'),icsm:1,t:esc(e.nom),m:(exoMq(e)&&e.nom.indexOf(e.mq)<0?esc(exoMq(e))+' · ':'')+(n?n+' séance'+(n>1?'s':''):'jamais fait'),chev:1})}).join('')+'</div>';
@@ -4608,7 +4653,7 @@ function prMus(n){var d0=addDays(today(),-(n-1)),o={};S.seances.forEach(function
     (s.sets||[]).forEach(function(x){if(x.w)return;var e=exo(x.exoId),g=e&&e.groupe||'Autre';o[g]=(o[g]||0)+1})});
   return Object.keys(o).map(function(k){return [k,o[k]]}).sort(function(a,b){return b[1]-a[1]})}
 function prVal(s,m){if(m==='dur')return (+s.duree||0)/60;if(s.type!=='renfo')return 0;
-  return (s.sets||[]).reduce(function(a,x){if(x.w)return a;return a+(m==='set'?1:(+x.charge||0)*(+x.reps||0))},0)}
+  return (s.sets||[]).reduce(function(a,x){if(x.w)return a;return a+(m==='set'?1:ldK(x)*(+x.reps||0))},0)}
 function prCum(a,b,m){var d={};S.seances.forEach(function(s){if(!s.ann&&s.date>=a&&s.date<=b)d[s.date]=(d[s.date]||0)+prVal(s,m)});
   var n=Math.round((pDate(b)-pDate(a))/864e5)+1,o=[],c=0;for(var i=0;i<n;i++){c+=d[addDays(a,i)]||0;o.push(c)}return o}
 function prSvg(cu,pv){var W=320,H=120,mx=Math.max(1,cu[cu.length-1]||0,pv[pv.length-1]||0),n=Math.max(cu.length,2);
@@ -5010,7 +5055,7 @@ function vXtool(){PG={t:'Tests et outils',sub:'',back:{act:'tab',t:'explore',lab
   h+='<div class="sec">Créer</div><div class="list">'+
     li({act:'x-cbuild',ic:it('stopwatch','c-ac'),t:'Construire une séance cardio',m:'Modalité, format, paramètres, stations',chev:1})+
     li({act:'md-new',ic:it('dumbbell','c-mus'),t:'Modèle de musculation',m:'Exercices, séries, fourchettes et supersets',chev:1})+gnLi()+
-    li({act:'rt-home',ic:it('kb','c-hyb'),t:'Routine ou complexe',m:'Colle un texte ou compose : tours, enchaînement, pause active',chev:1})+
+    fnLi()+li({act:'rt-home',ic:it('kb','c-hyb'),t:'Routine ou complexe',m:'Colle un texte ou compose : tours, enchaînement, pause active',chev:1})+
     (blocActif()?'':li({act:'bloc-new',ic:it('machine','c-mus'),t:'Bloc de 4 semaines',m:'Sélection figée, surcharge progressive pilotée',chev:1}))+
     (last?li({act:'mod-from-last',ic:it('dumbbell','c-mus'),t:'Modèle depuis la séance du '+dshort(last.date),m:'Relance la même séance en un geste, charges pré-calculées',chev:1}):'')+
     li({act:'exo-new',ic:it('trophy','c-mus'),t:'Nouvel exercice',m:'Hors catalogue, avec ta machine ou ton matériel',chev:1})+'</div>';
@@ -5041,6 +5086,7 @@ function sesIns(o){var i=S.seances.length;while(i>0&&S.seances[i-1].date>o.date)
 function logLi(){return li({act:'log-pick',ic:it('stopwatch','c-ac'),t:'Saisir une séance déjà faite',sb:1,m:'Musculation, cardio, routine, côtes : date au choix',chev:1})}
 function logPick(){var h='<div class="shh">'+it('stopwatch','c-ac','lg')+'<div class="grow"><h2>Séance déjà faite</h2><div class="s">Choisis le type, la date se règle ensuite</div></div></div>';
   h+='<div class="list">'+li({act:'log-renfo',ic:it('dumbbell','c-mus'),t:'Musculation',m:'Exercices, séries, reps et charges'+(prgCur()?', séance du programme':''),chev:1})+
+    li({act:'fn-log',ic:it('farmer','c-mus'),t:'Finisher farmer carry',m:'Charge et mètres de chaque série',chev:1})+
     li({act:'cardio-manual',ic:it(modIco('Course extérieur'),'c-run'),t:'Cardio',m:'Déroulé en une ligne, durée, distance, FC',chev:1})+
     li({act:'log-rt',ic:it('kbswing','c-hyb'),t:'Routine ou entraînement kettlebell',m:'Routine réveil, tes routines et complexes, Cindy, échelle',chev:1})+
     ((CO().pentes||[]).length?li({act:'co-manual',ic:it('hill','c-run'),t:'Séance de côtes',m:'Nombre de montées, temps si tu les as',chev:1}):'')+'</div>';
@@ -5057,8 +5103,8 @@ function logRf(v,id){var o={id:uid(),type:'renfo',date:today(),sets:[],order:[],
   if(v==='p'){var p=prgCur(),q=p&&prgNext(p).s;if(q){prgEx(p,q).forEach(function(x){var e=prgExo(x);if(o.order.indexOf(e.id)<0)o.order.push(e.id)});
     o.nom=(S.prog.data.nom||'Programme')+' '+q.code+' · '+q.nom;o.prog={pid:p.id,code:q.code}}}
   o.order.forEach(function(eid){var l=src?src.sets.filter(function(x){return x.exoId===eid}):((lastSetsFor(eid)||{}).sets||[]);
-    l=l.filter(function(x){return !x.w});if(!l.length){var e=exo(eid);l=[{reps:e&&e.unite==='sec'?30:6,charge:0}]}
-    l.forEach(function(x){var st={id:uid(),exoId:eid,reps:+x.reps||0,charge:+x.charge||0,rpe:null,pr:false};if(x.tq)st.tq=x.tq;o.sets.push(st)})});
+    l=l.filter(function(x){return !x.w});if(!l.length){var e=exo(eid);l=[{reps:r0(e)||6,charge:0}]}
+    l.forEach(function(x){var st={id:uid(),exoId:eid,reps:+x.reps||0,charge:+x.charge||0,rpe:null,pr:false};if(x.tq)st.tq=x.tq;if(x.d||!st.charge&&chOf(exo(eid))===2)st.d=1;o.sets.push(st)})});
   EDS=o;openSheet(renderEdit())}
 /* routines : options communes à la saisie après coup et au choix de la routine quotidienne */
 function rqOpts(){var P=thP(),a=[['wake','Routine réveil',P.wset+' × ('+P.wsw+' KB swings, '+P.wpp+' pompes) · '+P.wkg+' kg','kbswing'],
@@ -5136,9 +5182,9 @@ function prevOf(exoId,date,sid){
 function deltaTag(e,cur,prev){
   if(!prev)return '<span class="delta">nouveau</span>';
   var a=topOf(e,cur).set,b=topOf(e,prev.sets).set;if(!a||!b)return '';
-  if(e.unite==='kg'){var d=(+a.charge||0)-(+b.charge||0);
+  if(e.unite==='kg'||e.unite==='m'){if(!a.d!==!b.d)return '';var d=(+a.charge||0)-(+b.charge||0);
     if(Math.abs(d)>=.01)return '<span class="delta'+(d>0?' up':'')+'">'+(d>0?'+':'−')+nfmt(Math.abs(d))+' kg</span>';
-    var r=(+a.reps||0)-(+b.reps||0);return r?'<span class="delta'+(r>0?' up':'')+'">'+(r>0?'+':'−')+Math.abs(r)+' rep</span>':'<span class="delta">=</span>'}
+    var r=(+a.reps||0)-(+b.reps||0);return r?'<span class="delta'+(r>0?' up':'')+'">'+(r>0?'+':'−')+Math.abs(r)+(e.unite==='m'?' m':' rep')+'</span>':'<span class="delta">=</span>'}
   var r2=(+a.reps||0)-(+b.reps||0);return r2?'<span class="delta'+(r2>0?' up':'')+'">'+(r2>0?'+':'−')+Math.abs(r2)+(e.unite==='sec'?' s':' rep')+'</span>':'<span class="delta">=</span>';
 }
 function seanceSheet(id){
@@ -5199,15 +5245,16 @@ function exoInfoSheet(id){
   var e=exo(id);if(!e)return '';
   var hist=exoHistory(id),bs=bestSet(id),pg=progression(id,null),pr=prOf(id);
   var h='<div class="shh">'+vzE(e)+'<div class="grow"><h2>'+esc(e.nom)+'</h2>'+
-    '<div class="tags" style="margin-top:6px">'+(e.mq?'<span class="tag ac">'+esc(exoMq(e))+'</span>':'')+'<span class="tag">'+esc(e.groupe)+'</span><span class="tag">'+({kg:'charge',bw:'poids du corps',sec:'durée',lvl:'niveau'})[e.unite]+'</span>'+
+    '<div class="tags" style="margin-top:6px">'+(e.mq?'<span class="tag ac">'+esc(exoMq(e))+'</span>':'')+'<span class="tag">'+esc(e.groupe)+'</span><span class="tag">'+({kg:'charge',bw:'poids du corps',sec:'durée',lvl:'niveau',m:'distance'})[e.unite]+'</span>'+(chOf(e)?'<span class="tag">'+(chOf(e)===2?'× 2, poids par main':'par côté')+'</span>':'')+
     '<span class="tag">repos '+restFor(e)+' s</span>'+(e.cmax>0?'<span class="tag">max machine '+nfmt(e.cmax)+' kg</span>':'')+(function(){var rg=e.unite==='kg'?rangeOf(e):null;return rg?'<span class="tag">'+rg.lo+' à '+rg.hi+' reps'+(rg.auto?' · déduite':'')+'</span>':''})()+'</div></div></div>';
   h=h.replace(/<span class="vz[^>]*>.*?<\/span>/,vzOf(e.nom,e.cat)?'':'$&')+vzBox(e.nom,e.cat,exoIco(e));
+  h+=chAsk(e);
   if(!hist.length){
     h+='<div class="card"><div class="empty"><b>Pas encore d\'historique</b>Les courbes apparaîtront dès ta première série.</div></div>';
   }else{
     var last=hist[hist.length-1];
-    h+='<div class="grid">'+tile('Meilleure série',bs?setLabel(e,bs.set).replace(' kg','<span class="u">kg</span>'):'—','',bs?pqDate(bs.date):'')+
-      (e.unite==='kg'?tile('1RM estimé',Math.round(pr.e1),'kg','formule d\'Epley'):tile('Record',pr.reps,e.unite==='sec'?'s':'reps'))+
+    h+='<div class="grid">'+(e.unite==='m'&&bs?tile('Meilleure série',bs.set.reps,'m',(bs.set.charge?kT(bs.set.charge,bs.set.d)+', ':'')+pqDate(bs.date)):tile('Meilleure série',bs?setLabel(e,bs.set).replace(' kg','<span class="u">kg</span>'):'—','',bs?pqDate(bs.date):''))+
+      (e.unite==='kg'?tile('1RM estimé',Math.round(pr.e1),'kg','formule d\'Epley'):e.unite==='m'?tile('Plus longue séance',Math.max.apply(null,hist.map(function(x){return dM(x.sets)})),'m','distance totale'):tile('Record',pr.reps,e.unite==='sec'?'s':'reps'))+
       tile('Séances',hist.length,'',dRel(hist[0].date).replace('il y a','depuis'))+tile('Dernière fois',dshort(last.date),'',dRel(last.date))+'</div>';
     if(e.note)h+='<div class="enote" style="margin-bottom:12px">'+SVGI.note+'<span>'+esc(e.note)+'</span></div>';
   if(pg)h+='<div class="sug" style="margin-bottom:14px">'+SVGI.spark+'<span>'+progTxt(pg,e)+'</span></div>';
@@ -5215,11 +5262,13 @@ function exoInfoSheet(id){
     var pts=hist.map(function(x){var tp=topOf(e,x.sets),v=e.unite==='kg'?Math.round(tp.v*10)/10:tp.v;var isPr=v>best;if(isPr)best=v;
       return {x:pDate(x.date).getTime(),y:v,pr:isPr&&hist.length>1,tip:{big:e.unite==='kg'?nfmt(v):v,u:e.unite==='kg'?'kg 1RM est.':(e.unite==='sec'?'s':'reps'),
         sm:dMed(x.date)+'<br>'+setLabel(e,tp.set)}}});
-    if(pts.length>1)h+='<div class="card"><div class="ch" style="margin-bottom:6px"><h2 style="font-size:17px">'+(e.unite==='kg'?'1RM estimé':'Meilleure série')+'</h2><span class="s12 dim">touche un point</span></div>'+
+    if(e.unite==='m'){if(hist.length>1)h+='<div class="card"><div class="ch" style="margin-bottom:6px"><h2 style="font-size:17px">Distance par séance</h2></div>'+
+      barChart('ch-exv',hist.slice(-12).map(function(x){var v=dM(x.sets);return {lab:dshort(x.date),segs:[{v:v,c:'--c-mus'}],tip:{big:fmtN(v),u:'m',sm:dMed(x.date)+'<br>'+nWork(x.sets)+' séries'}}}),{h:120,every:Math.max(1,Math.ceil(Math.min(12,hist.length)/4)),yf:function(v){return fmtN(v)}})+'</div>'}
+    else if(pts.length>1)h+='<div class="card"><div class="ch" style="margin-bottom:6px"><h2 style="font-size:17px">'+(e.unite==='kg'?'1RM estimé':'Meilleure série')+'</h2><span class="s12 dim">touche un point</span></div>'+
       lineChart('ch-exo',pts,{yf:function(v){return Math.round(v)},aria:'Progression de '+e.nom})+'</div>';
     if(e.unite==='kg'&&hist.length>1){
       h+='<div class="card"><div class="ch" style="margin-bottom:6px"><h2 style="font-size:17px">Volume par séance</h2></div>'+
-        barChart('ch-exv',hist.slice(-12).map(function(x){var v=x.sets.reduce(function(a,q){return q.w?a:a+(+q.charge||0)*(+q.reps||0)},0);
+        barChart('ch-exv',hist.slice(-12).map(function(x){var v=x.sets.reduce(function(a,q){return q.w?a:a+ldK(q)*(+q.reps||0)},0);
           return {lab:dshort(x.date),segs:[{v:v,c:'--c-mus'}],tip:{big:fmtN(v),u:'kg',sm:dMed(x.date)+'<br>'+nWork(x.sets)+' séries'}}}),
           {h:120,every:Math.max(1,Math.ceil(Math.min(12,hist.length)/4)),yf:function(v){return v>=1000?nfmt(v/1000)+'t':fmtN(v)}})+'</div>';
     }
@@ -5238,7 +5287,7 @@ function vExos(){
     '<button class="b full tint" data-act="exo-new" style="margin-bottom:6px">Nouvel exercice</button>';
   order.forEach(function(k){
     h+='<div class="sec pkh">'+esc(k)+'</div><div class="list exl">'+g[k].map(function(e){var b=prOf(e.id),n=exoHistory(e.id).length;
-      var r=e.unite==='kg'?(b.e1?Math.round(b.e1)+' kg':''):(b.reps?b.reps+(e.unite==='sec'?' s':' reps'):'');
+      var r=e.unite==='kg'?(b.e1?Math.round(b.e1)+' kg':''):(b.reps?b.reps+uS(e)+(e.unite==='m'&&b.charge?' · '+nfmt(b.charge)+' kg'+(chOf(e)===2?' × 2':''):''):'');
       return li({act:'exo-info',id:e.id,cls:'pkrow',extra:' data-nom="'+esc((e.nom+' '+exoMq(e)).toLowerCase())+'"',ic:vzE(e),t:esc(e.nom),m:(exoMq(e)&&e.nom.indexOf(e.mq)<0?esc(exoMq(e))+' · ':'')+(n?n+' séance'+(n>1?'s':''):'jamais fait')+' · repos '+restFor(e)+' s',r:r?(e.unite==='kg'?'<span class="s11 dim">1RM </span>':'')+'<span class="num">'+r+'</span>':'',chev:1})}).join('')+'</div>';
   });
   h+='<div class="card" id="exnone" style="display:none"><div class="empty"><b>Aucun résultat</b>Cherche dans le Catalogue ou crée-le avec Nouvel exercice.</div></div>';
@@ -5436,7 +5485,7 @@ function renderEdit(){
       '<button class="b xs" data-act="ed-add" data-id="'+eid+'">+ série</button><button class="ib" style="width:28px;height:28px" data-act="ed-exrm" data-id="'+eid+'" aria-label="Retirer">'+SVGI.x+'</button></div>';
     sets.forEach(function(x){if(!x.w)k++;
       h+='<div class="edr"><button class="n'+(x.w?' w':'')+(x.tq?' tq':'')+'" data-act="ed-w" data-id="'+x.id+'" aria-label="'+(x.w?'Échauffement. Compter comme série de travail':'Série '+k+'. Marquer en échauffement')+'">'+(x.w?'É':k)+'</button><input type="number" inputmode="none" readonly data-kp="1" data-ed="'+x.id+'" data-f="reps" value="'+x.reps+'" placeholder="reps">'+
-        '<span class="x">×</span><input type="number" inputmode="none" readonly data-kp="1" data-kd="1" data-ed="'+x.id+'" data-f="charge" value="'+x.charge+'" placeholder="kg">'+
+        '<span class="x">'+(e&&e.unite==='m'?'m ×':e&&e.unite==='sec'?'s ×':'×')+'</span><input type="number" inputmode="none" readonly data-kp="1" data-kd="1" data-ed="'+x.id+'" data-f="charge" value="'+x.charge+'" placeholder="kg">'+(x.d?'<span class="x" aria-label="par main, deux charges">× 2</span>':'')+
         '<button class="ib" style="width:28px;height:28px" data-act="ed-rm" data-id="'+x.id+'" aria-label="Supprimer">'+SVGI.x+'</button></div>'});
     if(!sets.length)h+='<p class="s12 dim" style="margin:0">Aucune série.</p>';
     h+='</div>';
@@ -5450,7 +5499,7 @@ function renderEdit(){
 var EXF=null;
 function exoSheet(id){
   var e=id?exo(id):{nom:'',groupe:'',unite:'kg',rest:0,inc:2.5,cmax:0,uni:0,note:''};
-  EXF={ic:e.ic||'',unite:e.unite,uni:e.uni?1:0};
+  EXF={ic:e.ic||'',unite:e.unite,uni:e.uni?1:0,ch:id?chOf(e):undefined};
   return renderExoSheet(id,e);
 }
 function renderExoSheet(id,e){
@@ -5461,8 +5510,9 @@ function renderExoSheet(id,e){
   h+='<div class="field"><span class="lbl">Groupe</span><input id="eg" list="glist" value="'+esc(e.groupe)+'" placeholder="Jambes, Dos…"><datalist id="glist">'+gs.map(function(g){return '<option value="'+esc(g)+'">'}).join('')+'</datalist></div>';
   h+='<div class="field"><span class="lbl">Marque et modèle de la machine</span><div style="display:flex;gap:8px"><input id="emq" list="mqdl" maxlength="40" value="'+esc(e.mq||'')+'" placeholder="Marque"><input id="emd" maxlength="40" value="'+esc(e.md||'')+'" placeholder="Modèle"></div>'+
     '<datalist id="mqdl">'+MARQ.map(function(m){return '<option value="'+esc(m)+'">'}).join('')+'</datalist></div>';
-  h+='<span class="lbl">Mesure</span><div class="seg">'+[['kg','Charge'],['bw','Corps'],['sec','Durée'],['lvl','Niveau']].map(function(x){
-    return '<button data-act="exu" data-v="'+x[0]+'" aria-pressed="'+(EXF.unite===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>';
+  h+='<span class="lbl">Mesure</span><div class="seg">'+[['kg','Charge'],['bw','Corps'],['sec','Durée'],['m','Mètres'],['lvl','Niveau']].map(function(x){
+    return '<button data-act="exu" data-v="'+x[0]+'" aria-pressed="'+(EXF.unite===x[0])+'">'+x[1]+'</button>'}).join('')+'</div><span class="lbl">Poids saisi</span><div class="seg">'+[[0,'Total'],[2,'Par main × 2'],[1,'Un côté']].map(function(x){
+    return '<button data-act="exch" data-v="'+x[0]+'" aria-pressed="'+((EXF.ch||0)===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>';
   h+='<div class="list"><div class="li nc"><span class="grow"><div class="t">Repos</div><div class="m">vide = défaut '+(S.prefs.rest||120)+' s</div></span><input type="number" inputmode="numeric" id="er" value="'+(e.rest||'')+'" placeholder="'+(S.prefs.rest||120)+'"><span class="u">s</span></div>'+
     '<div class="li nc"><span class="grow"><div class="t">Incrément</div><div class="m">pas des boutons et de la suggestion</div></span><input type="number" inputmode="decimal" step="0.5" id="ei" value="'+(e.inc||0)+'"><span class="u">'+(EXF.unite==='lvl'?'niv':'kg')+'</span></div>'+
     (function(){var ar=id?autoRange(id):null;return '<div class="li nc"><span class="grow"><div class="t">Fourchette de reps</div><div class="m">'+(ar?'vide = déduite : '+ar.lo+' à '+ar.hi:'exercices à charge, double progression')+'</div></span>'+
@@ -5832,7 +5882,7 @@ function prgNext(p){var l=null;for(var i=S.seances.length-1;i>=0;i--){var x=S.se
 function rlo(r){var m=String(r).match(/\d+/);return m?+m[0]:8}
 function restTxt(s){s=+s||0;return s<60?s+' s':Math.floor(s/60)+'′'+(s%60?pad(s%60):'')}
 function prgExo(x){var e=exoByName(x.nom);
-  if(!e){e={id:uid(),nom:x.nom,groupe:x.groupe||'Programme',unite:x.unite==='bw'||x.unite==='sec'?x.unite:'kg',rest:0,inc:2.5,ic:x.ic&&ICP[x.ic]&&!ICP[x.ic].x?String(x.ic):'',rmin:0,rmax:0,cmax:0,uni:0,note:'',cmaxNo:0};S.exos.push(e)}
+  if(!e){e={id:uid(),nom:x.nom,groupe:x.groupe||'Programme',unite:mG(x)?'m':x.unite==='bw'||x.unite==='sec'||x.unite==='m'?x.unite:'kg',rest:0,inc:mG(x)?4:2.5,ic:x.ic&&ICP[x.ic]&&!ICP[x.ic].x?String(x.ic):'',rmin:0,rmax:0,cmax:0,uni:0,note:'',cmaxNo:0};S.exos.push(e)}
   return e}
 function prgStart(code){var p=prgCur();if(!p)return;var s=String(code).charAt(0)==='@'?circSes(String(code).slice(1)):prgSes(p,code);if(!s)return;
   if(S.cur){toast('Termine d\'abord la séance en cours');go('renfo');return}
@@ -6811,6 +6861,7 @@ document.addEventListener('click',function(ev){
     b.parentNode.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});save();hap('tap'); break}
   case 'cap-yes': {var ec=exo(id);if(!ec)break;ec.cmax=+b.dataset.v;save();hap('ok');toast('Max machine : '+nfmt(ec.cmax)+' kg');paint(); break}
   case 'cap-no': {var en2=exo(id);if(!en2)break;en2.cmaxNo=+b.dataset.v;save();hap('tap');paint(); break}
+  case 'exch': EXF.ch=+b.dataset.v;b.parentNode.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});hap('tap'); break;
   case 'exuni': EXF.uni=EXF.uni?0:1;b.setAttribute('aria-checked',!!EXF.uni);hap('tap'); break;
   case 'mod-autoname': {var ma=S.modeles.filter(function(x){return x.id===id})[0];if(!ma)break;ma.nom=modName(ma.exos);save();closeSheet(1);toast('Modèle renommé');paint(); break}
   case 'wu-skip': {var r2=$('#r_'+id),c2=$('#c_'+id),sb2=$('#sb_'+id);if(r2)r2.value=b.dataset.r;if(c2)c2.value=b.dataset.c;
@@ -6910,10 +6961,10 @@ document.addEventListener('click',function(ev){
   case 'add-lest': {var e=exo(id),w=$('#r_'+id);if(!w)break;
     w.closest('.bsts').insertAdjacentHTML('afterbegin',v3Stp('c_'+id,0,'kg de lest',e.inc||2.5));b.remove(); break}
   case 'set-add': {var r=$('#r_'+id),c=$('#c_'+id);
-    if(!r||!(+r.value)){toast('Saisis le nombre de répétitions');break}
+    if(!r||!(+r.value)){toast((exo(id)||{}).unite==='m'?'Saisis la distance en mètres':'Saisis le nombre de répétitions');break}
     if(svTwice(id))break;
     var a9=function(){addSet(id,r.value,c?c.value:0,b.dataset.w==='1')};
-    if(c&&!(+c.value)&&(exo(id)||{}).unite==='kg'&&b.dataset.w!=='1'){ask({t:'Série à 0 kg ?',m:'La charge n\'est pas renseignée.',ok:'Valider à 0 kg',no:'Corriger'}).then(function(y){SVLT=0;if(y&&S.cur)a9()});break}
+    if(c&&!(+c.value)&&/^(kg|m)$/.test((exo(id)||{}).unite)&&b.dataset.w!=='1'){ask({t:'Série à 0 kg ?',m:'La charge n\'est pas renseignée.',ok:'Valider à 0 kg',no:'Corriger'}).then(function(y){SVLT=0;if(y&&S.cur)a9()});break}
     a9(); break}
   case 'wu-use': {var r1=$('#r_'+id),c1=$('#c_'+id),sb=$('#sb_'+id);if(r1)r1.value=b.dataset.r;if(c1)c1.value=b.dataset.c;
     if(sb){sb.setAttribute('data-w','1');sb.textContent='Valider l\'échauffement'}var wh2=$('#wuh_'+id);if(wh2)wh2.remove();hap('tap'); break}
@@ -7031,14 +7082,14 @@ document.addEventListener('click',function(ev){
     else{EDS=JSON.parse(JSON.stringify(sx));openSheet(cardioForm(Object.assign({},sx,{edit:id})))}
     break}
   case 'ed-add': {var ex2=exo(id),prv=EDS.sets.filter(function(x){return x.exoId===id}).slice(-1)[0];edCollect();
-    EDS.sets.push({id:uid(),exoId:id,reps:prv?prv.reps:((ex2&&ex2.unite==='sec')?30:6),charge:prv?prv.charge:0,rpe:null,pr:false});sheetRefresh(renderEdit()); break}
+    EDS.sets.push({id:uid(),exoId:id,reps:prv?prv.reps:(r0(ex2)||6),charge:prv?prv.charge:0,rpe:null,pr:false});if(prv?prv.d:chOf(ex2)===2)EDS.sets[EDS.sets.length-1].d=1;sheetRefresh(renderEdit()); break}
   case 'ed-w': {edCollect();var ew=null;EDS.sets.forEach(function(x){if(x.id===id)ew=x});if(!ew)break;
     if(ew.w)delete ew.w;else ew.w=1;ew.wx=1;hap('sel');sheetRefresh(renderEdit()); break}
   case 'ed-rm': edCollect();EDS.sets=EDS.sets.filter(function(x){return x.id!==id});sheetRefresh(renderEdit()); break;
   case 'ed-exrm': edCollect();EDS.order=EDS.order.filter(function(x){return x!==id});EDS.sets=EDS.sets.filter(function(x){return x.exoId!==id});sheetRefresh(renderEdit()); break;
   case 'ed-exadd': PKCB=null;edCollect();openSheet(exoPicker(false,1)); break;
   case 'ed-pick': if(EDS.order.indexOf(id)<0)EDS.order.push(id);
-    EDS.sets.push({id:uid(),exoId:id,reps:6,charge:0,rpe:null,pr:false});openSheet(renderEdit()); break;
+    EDS.sets.push({id:uid(),exoId:id,reps:r0(exo(id))||6,charge:0,rpe:null,pr:false});if(chOf(exo(id))===2)EDS.sets[EDS.sets.length-1].d=1;openSheet(renderEdit()); break;
   case 'ed-save': {edCollect();
     if(!EDS.sets.length){toast('Aucune série');break}
     EDS.order=EDS.order.filter(function(o){return EDS.sets.some(function(x){return x.exoId===o})});
@@ -7058,7 +7109,8 @@ document.addEventListener('click',function(ev){
       rmin:parseInt($('#erl').value)||0,rmax:parseInt($('#erh').value)||0,cmax:parseFloat(String($('#ecm').value).replace(',','.'))||0,uni:EXF.uni?1:0,note:$('#eno').value.trim(),mq:cleanS(($('#emq')||{value:''}).value.trim()).slice(0,40),md:cleanS(($('#emd')||{value:''}).value.trim()).slice(0,40)};
     if(!o.rmin&&o.rmax)o.rmin=Math.max(1,o.rmax-2);
     if(o.rmin&&o.rmax&&o.rmax<o.rmin){var sw2=o.rmin;o.rmin=o.rmax;o.rmax=sw2}
-    if(id){var ex=exo(id);ex.nom=o.nom;ex.groupe=o.groupe;ex.unite=o.unite;ex.rest=o.rest;ex.inc=o.inc;ex.ic=o.ic;ex.rmin=o.rmin;ex.rmax=o.rmax;ex.cmax=o.cmax;ex.uni=o.uni;ex.note=o.note;ex.mq=o.mq;ex.md=o.md}
+    if(EXF.ch!==undefined)o.ch=EXF.ch;if(o.unite!=='m'&&mG(o))o.mno=1;
+    if(id){var ex=exo(id);if(o.ch!==undefined&&o.ch!==chOf(ex))ex.ch=o.ch;if(o.unite!==ex.unite){if(o.mno)ex.mno=1;else delete ex.mno}ex.nom=o.nom;ex.groupe=o.groupe;ex.unite=o.unite;ex.rest=o.rest;ex.inc=o.inc;ex.ic=o.ic;ex.rmin=o.rmin;ex.rmax=o.rmax;ex.cmax=o.cmax;ex.uni=o.uni;ex.note=o.note;ex.mq=o.mq;ex.md=o.md}
     else{o.id=uid();S.exos.push(o);if(PKCB){var pk=PKCB;PKCB=null;save();closeSheet(1);pk(o.id);break}}
     save();closeSheet();toast(id?'Exercice modifié':'Exercice ajouté');paint(); break}
   case 'exo-del': {var used=S.seances.some(function(s){return (s.sets||[]).some(function(x){return x.exoId===id})});
@@ -7241,7 +7293,7 @@ document.addEventListener('touchend',swbEnd,{passive:true});document.addEventLis
 /* Clavier numérique intégré : remplace le clavier système sur les champs chiffrés des séances et formulaires */
 var KP=null;
 function kpLabel(inp){var h=inp.closest('.exo,.prow,.li,.edr');if(!h)return '';
-  if(h.classList.contains('edr'))return inp.dataset.f==='charge'?'Charge':'Répétitions';
+  if(h.classList.contains('edr')){var q=EDS&&EDS.sets.filter(function(x){return x.id===inp.dataset.ed})[0],qe=q&&exo(q.exoId);return inp.dataset.f==='charge'?(q&&q.d?'Charge par main':'Charge'):qe&&qe.unite==='m'?'Distance en mètres':qe&&qe.unite==='sec'?'Durée en secondes':'Répétitions'}
   var t=h.querySelector('.exo>header .n,.n,.t');var base=t?(t.firstChild&&t.firstChild.nodeType===3?t.firstChild.textContent:t.textContent):'';
   var u=inp.parentNode.querySelector('.u');return base+(u&&h.classList.contains('exo')?' · '+u.textContent:'')}
 function openKp(inp){closeKp(1);if(!inp)return;
@@ -7636,12 +7688,12 @@ function svRow(e,s,k){var ef=svEff(s);return '<button class="i'+(s.w?' w':'')+'"
   '<button class="v grow svb" data-act="sv-edit" data-id="'+s.id+'" aria-label="Modifier la série '+(s.w?'d\'échauffement':k)+' : '+esc(setLabel(e,s))+'">'+setLabel(e,s)+tqTag(s)+(ef?'<small>'+ef+'</small>':'')+'</button>'}
 function svSheet(id){var x=svSet(id);if(!x)return '';var e=exo(x.exoId),l=S.cur.sets.filter(function(y){return y.exoId===x.exoId}),k=l.indexOf(x)+1,v=x.rpe||0;
   return '<div class="shh">'+vzE(e)+'<div class="grow"><h2>Modifier la série</h2><div class="s">'+esc(e?e.nom:'')+' · '+(x.w?'échauffement':'série '+l.slice(0,k).filter(function(y){return !y.w}).length)+'</div></div></div>'+
-    '<div class="row svst" style="gap:8px;margin-bottom:14px">'+stp('svr',x.reps,e&&e.unite==='sec'?'secondes':'reps',e&&e.unite==='sec'?5:1)+stp('svc',x.charge,e&&e.unite==='lvl'?'niveau':e&&e.unite==='kg'?'kg':'lest kg',e&&+e.inc||2.5)+'</div>'+
+    '<div class="row svst" style="gap:8px;margin-bottom:14px">'+stp('svr',x.reps,uQ(e),r0(e)?5:1)+stp('svc',x.charge,e&&e.unite==='lvl'?'niveau':e&&(e.unite==='kg'||e.unite==='m')?(x.d?'kg × 2':'kg'):'lest kg',e&&+e.inc||2.5)+'</div>'+
     (x.w?'':'<div class="svr"><span class="svl">'+(S.prefs.eff==='rir'?'Reps en réserve':'Effort (RPE)')+'</span><input type="hidden" id="svp" value="'+(v||'')+'">'+svRpSeg(v,'sv-rps',id)+'</div>')+
     '<div class="btns"><button class="b dgr" data-act="sv-del" data-id="'+id+'">Supprimer</button><button class="b pri" data-act="sv-save" data-id="'+id+'">Enregistrer</button></div>'}
 ACT['sv-edit']=function(b,id){openSheet(svSheet(id))};
-ACT['sv-save']=function(b,id){var x=svSet(id);if(!x)return;var r=+$('#svr').value||0,c=+$('#svc').value||0;if(!r){toast('Saisis le nombre de répétitions');return}
-  x.reps=r;x.charge=c;var p=$('#svp');if(p)x.rpe=parseFloat(p.value)||null;recalcPR(S.cur);save();closeSheet();hap('ok');svPaint()};
+ACT['sv-save']=function(b,id){var x=svSet(id);if(!x)return;var r=+$('#svr').value||0,c=+$('#svc').value||0;if(!r){toast((exo(x.exoId)||{}).unite==='m'?'Saisis la distance en mètres':'Saisis le nombre de répétitions');return}
+  x.reps=r;x.charge=c;if(c&&!x.d&&!$('#svc').defaultValue.replace(/^0$/,'')&&chOf(exo(x.exoId))===2)x.d=1;var p=$('#svp');if(p)x.rpe=parseFloat(p.value)||null;recalcPR(S.cur);save();closeSheet();hap('ok');svPaint()};
 function svDel(id){var c=S.cur,i=-1;if(!c)return;c.sets.forEach(function(x,j){if(x.id===id)i=j});if(i<0)return;var x=c.sets[i];c.sets.splice(i,1);recalcPR(c);save();svPaint();
   undoToast('Série supprimée',function(){if(S.cur!==c)return;c.sets.splice(i,0,x);recalcPR(c);save();svPaint()})}
 ACT['sv-del']=function(b,id){closeSheet(1);svDel(id)};
@@ -7834,7 +7886,7 @@ XV.modele=function(){var m=mdGet(MDID),bk0=isRoot(XFROM)?XFROM:'reg';PG={t:m?m.n
   m.exos.forEach(function(id,i){var e=exo(id);if(!e)return;var v=m.ser[id]||{n:3,r:''};
     h+='<div class="card mdx"><div class="row">'+vzE(e,'sm')+'<span class="grow"><div class="t sb ell2">'+esc(e.nom)+'</div>'+(ssTag(m,id)?'<div style="margin-top:4px">'+ssTag(m,id)+'</div>':'')+'</span>'+
       '<button class="ib" data-act="md-mv" data-id="'+id+'" data-v="-1" aria-label="Monter '+esc(e.nom)+'"'+(i?'':' disabled')+'>'+SVGI.up+'</button><button class="ib" data-act="md-mv" data-id="'+id+'" data-v="1" aria-label="Descendre '+esc(e.nom)+'"'+(i<m.exos.length-1?'':' disabled')+'>'+SVGI.down+'</button></div>'+
-      '<div class="row mdr">'+stp('mdn_'+id,v.n,'séries',1,1)+'<select id="mdr_'+id+'" aria-label="Répétitions visées, '+esc(e.nom)+'">'+['','3-5','4-6','5-8','6-10','8-12','10-15','12-20','15-25'].concat(v.r&&['3-5','4-6','5-8','6-10','8-12','10-15','12-20','15-25'].indexOf(v.r)<0?[v.r]:[]).map(function(r){return '<option value="'+r+'"'+(r===v.r?' selected':'')+'>'+(r?r.replace('-',' à ')+(e.unite==='sec'?' s':' reps'):'Reps : auto')+'</option>'}).join('')+'</select></div>'+
+      '<div class="row mdr">'+stp('mdn_'+id,v.n,'séries',1,1)+'<select id="mdr_'+id+'" aria-label="Répétitions visées, '+esc(e.nom)+'">'+['','3-5','4-6','5-8','6-10','8-12','10-15','12-20','15-25'].concat(v.r&&['3-5','4-6','5-8','6-10','8-12','10-15','12-20','15-25'].indexOf(v.r)<0?[v.r]:[]).map(function(r){return '<option value="'+r+'"'+(r===v.r?' selected':'')+'>'+(r?r.replace('-',' à ')+uS(e):'Reps : auto')+'</option>'}).join('')+'</select></div>'+
       '<select class="mds" id="mds_'+id+'" aria-label="Repos, '+esc(e.nom)+'">'+[0,30,60,90,120,150,180,240].map(function(q){return '<option value="'+q+'"'+((v.s||0)===q?' selected':'')+'>'+(q?'Repos '+restTxt(q):'Repos : réglage habituel')+'</option>'}).join('')+'</select>'+
       '<div class="row mda"><button class="b gh sm" data-act="ss-open" data-m="'+m.id+'" data-id="'+id+'">Superset</button><button class="b dgr sm" data-act="md-rm" data-id="'+id+'">Retirer</button></div></div>'});
   if(!m.exos.length)h+='<div class="card"><div class="empty">'+ico('dumbbell')+'<b>Modèle vide</b>Ajoute les exercices dans l\'ordre de la séance.</div></div>';
@@ -7886,6 +7938,82 @@ ACT['ex-fus2']=function(b,id){var to=b.dataset.v,A=exo(id),B=exo(to);if(!A||!B)r
     var n=dnCopy();n.seances.forEach(function(s){if(!s.sets)return;s.sets.forEach(function(x){if(x.exoId===id)x.exoId=to});if(s.order)s.order=sw(s.order);if(s.ss){key(s.ss);ssClean(s)}});var T=n.exos.filter(function(x){return x.id===to})[0];T.alias=(T.alias||[]).concat([A.nom],A.alias||[]).filter(function(x,i,a){return x!==T.nom&&a.indexOf(x)===i}).slice(0,12);
     n.modeles.forEach(function(m){m.exos=sw(m.exos);key(m.ser);key(m.ss);ssClean(m)});n.blocs.forEach(function(q){var h={};q.exos=(q.exos||[]).filter(function(x){if(x.exoId===id)x.exoId=to;if(h[x.exoId])return false;h[x.exoId]=1;return true})});
     n.exos=n.exos.filter(function(x){return x.id!==id});var o={};o[to]=1;dnPR(n,'',o);if(dnCommit(n)){closeSheet(1);hap('ok');toast('Exercices fusionnés');openSheet(exoInfoSheet(to))}})})};
+
+/* ----- ligne sous la charge : ce que le chiffre veut dire ----- */
+function chLi(e,c,r){var k=chOf(e);if(k===2)return '<p class="chx" id="chx_'+e.id+'" data-ch="2">'+chTx(c)+'</p>';return k===1?'<p class="chx">Un côté à la fois : compte '+(e.unite==='m'?'les mètres':e.unite==='sec'?'les secondes':'les reps')+' d\'un seul côté.</p>':''}
+function chTx(c){c=+c||0;return c?'<b>× 2</b> Poids par main, soit '+nfmt(c*2)+' kg au total':'<b>× 2</b> Saisis le poids d\'une seule main'}
+svBarUp=(function(f){return function(id){f(id);var d=$('#chx_'+id),c=$('#c_'+id);if(d&&c)d.innerHTML=chTx(c.value)}})(svBarUp);
+progTxt=(function(f){return function(p,e){var t=f(p,e);return t&&e&&e.unite==='kg'&&chOf(e)===2?t+' Poids par main.':t}})(progTxt);
+
+/* ----- anciennes séries : la réponse vient de l'athlète, rien n'est converti sans elle ----- */
+function chSets(id){var o=[];S.seances.concat(S.cur?[S.cur]:[]).forEach(function(s){(s.sets||[]).forEach(function(x){if(x.exoId===id)o.push(x)})});return o}
+function chAsk(e){var l=chSets(e.id),h='',x;if(!l.length)return '';
+  if(e.unite!=='m'&&mG(e)){x=l[l.length-1];return '<div class="capq chq"><span class="grow">Ce mouvement se compte maintenant en mètres. Tes séries déjà notées (« '+setLabel(e,x)+' ») étaient en :</span><span class="row"><button class="b xs tint" data-act="ch-m" data-id="'+e.id+'" data-v="m">Mètres</button><button class="b xs" data-act="ch-m" data-id="'+e.id+'" data-v="r">'+(e.unite==='sec'?'Secondes':'Répétitions')+'</button></span></div>'}
+  if(chOf(e)===2){l=l.filter(function(q){return !q.d&&+q.charge>0});if(l.length){x=l[l.length-1];h='<div class="capq chq"><span class="grow">Le poids se note maintenant par main. Tes séries déjà notées à <b>'+nfmt(x.charge)+' kg</b> comptaient :</span><span class="row"><button class="b xs tint" data-act="ch-d" data-id="'+e.id+'" data-v="1">Une main</button><button class="b xs" data-act="ch-d" data-id="'+e.id+'" data-v="2">Les deux</button></span></div>'}}
+  return h}
+function chDo(msg,fn){var b=JSON.stringify([S.exos,S.seances,S.cur]);fn();save();closeSheet();hap('ok');paint();undoToast(msg,function(){var o=JSON.parse(b);S.exos=o[0];S.seances=o[1];S.cur=o[2];save();paint()})}
+function chPR(ids){var o={};ids.forEach(function(i){o[i]=1});dnPR(S,'',o);if(S.cur)recalcPR(S.cur)}
+ACT['ch-d']=function(b,id){var tot=b.dataset.v==='2';chDo('Anciennes séries notées par main',function(){chSets(id).forEach(function(x){if(x.d||!(+x.charge>0))return;if(tot)x.charge=Math.round(x.charge*50)/100;x.d=1});chPR([id])})};
+ACT['ch-m']=function(b,id){var e=exo(id);if(!e)return;var u0=e.unite;
+  if(b.dataset.v==='m'){chDo('Séries comptées en mètres',function(){e.unite='m';if(!e.inc&&chSets(id).some(function(x){return +x.charge>0}))e.inc=4;chPR([id])});return}
+  chDo('Anciennes séries gardées à part',function(){var n=JSON.parse(JSON.stringify(e));n.id=uid();n.mno=1;n.nom=e.nom+(u0==='sec'?' (durée)':' (répétitions)');delete n.alias;S.exos.push(n);
+    S.seances.concat(S.cur?[S.cur]:[]).forEach(function(s){var hit=0;(s.sets||[]).forEach(function(x){if(x.exoId===id){x.exoId=n.id;hit=1}});if(!hit||!s.order)return;
+      if(s===S.cur)s.order.splice(s.order.indexOf(id)+1,0,n.id);else{s.order=s.order.map(function(x){return x===id?n.id:x});if(s.ss&&s.ss[id]){s.ss[n.id]=s.ss[id];delete s.ss[id]}}});
+    e.unite='m';if(!e.inc&&u0==='sec')e.inc=4;chPR([id,n.id])})};
+
+/* ----- finisher : une distance visée, fractionnée en séries ----- */
+var FNF=[['reg','Régulier'],['desc','Descendant'],['mont','Montant'],['pyr','Pyramide']];
+/* suite de distances dont la somme vaut exactement t : p = série la plus longue, paliers de 10 m à partir de 20 m */
+function fnCut(t,p,f){var c=[],l=[],s=0,i=0,v;if(f==='reg'||p<=20)c=[p];else{for(v=20;v<=p;v+=10)c.push(v);if(f==='desc')c.reverse();if(f==='pyr')c=c.concat(c.slice(1,-1).reverse())}
+  while(s<t&&l.length<FNX){v=Math.min(c[i++%c.length],t-s);if(v<10&&l.length)l[l.length-1]+=v;else l.push(v);s+=v}
+  return s<t?null:l}
+function fnEx(){var l=S.exos.filter(function(e){return e.unite==='m'&&/farmer|carry|yoke|walk/.test(nz(e.cat||e.nom))}).map(function(e){var h=exoHistory(e.id);return {id:e.id,nom:e.nom,k:h.length?h[h.length-1].date:''}});
+  catL().forEach(function(c){if(c.unite==='m'&&/farmer|carry|walk/.test(nz(c.nom))&&!exoByName(c.nom))l.push({id:'c'+c.i,nom:c.nom,k:''})});
+  function w(x){return /farmer/.test(nz(x.nom))?/^farmer carry$/.test(nz(x.nom))?0:1:2}
+  return l.sort(function(a,b){return a.k<b.k?1:a.k>b.k?-1:w(a)-w(b)||(a.nom<b.nom?-1:1)})}
+function fnE(id){var c=/^c(\d+)$/.exec(id||'');return exo(id)||(c?dnShape(catL()[+c[1]]):null)}
+/* charge de départ : la dernière utilisée, si elle est bien notée par main */
+function fnKg(e){var l=e&&lastSetsFor(e.id),w=l?workSets(l.sets).filter(function(x){return chOf(e)!==2||x.d}):[];return w.length?+w[w.length-1].charge||0:0}
+function fnBest(id){var b=null;S.seances.forEach(function(s){if(s.type!=='renfo')return;var l=(s.sets||[]).filter(function(x){return x.exoId===id&&!x.w}),m=dM(l);if(m>0&&exo(id).unite==='m'&&(!b||m>b.m))b={m:m,d:s.date,x:topOf(exo(id),l).set}});return b}
+function fnOpen(log){var l=fnEx(),e=fnE(l[0]&&l[0].id),p=S.prefs.fin;FN={log:log?1:0,id:l[0].id,t:p.t,p:p.p,f:p.f,r:p.r,c:fnKg(e)};openSheet(fnSheet())}
+function fnPrev(){var l=fnCut(FN.t,FN.p,FN.f),e=fnE(FN.id);if(!l)return '<p class="foot">Plus de '+FNX+' séries : allonge les séries ou réduis la distance.</p>';
+  var min=Math.max(1,Math.round((FN.t/1.1+(l.length-1)*FN.r)/60)),u=l.every(function(x){return x===l[0]});
+  return '<div class="fnp"><b>'+(u?l.length+' × '+l[0]+' m':l.length+' séries, '+FN.t+' m')+'</b><span>'+(FN.log?'à corriger série par série ensuite':'environ '+min+' min, repos compris')+'</span></div>'+(u?'':'<p class="fnl">'+l.join(' · ')+' m</p>')+(chOf(e)===2?'<p class="chx" style="padding-left:0">'+chTx(FN.c)+'</p>':chOf(e)===1?'<p class="chx" style="padding-left:0">Change de main à mi-parcours de chaque série.</p>':'')}
+function fnChips(k,l,u){return '<div class="chips gnw" role="group">'+l.map(function(v){var a=Array.isArray(v)?v:[v,v+u];return '<button data-act="fn-s" data-k="'+k+'" data-v="'+a[0]+'" aria-pressed="'+(FN[k]===a[0])+'">'+a[1]+'</button>'}).join('')+'</div>'}
+function fnSheet(){var e=fnE(FN.id),b=exo(FN.id)?fnBest(FN.id):null,c2=chOf(e)===2;
+  return '<div class="shh">'+vzE(e)+'<div class="grow"><h2>Finisher farmer carry</h2><div class="s">'+(b?'Record : '+b.m+' m en une séance, le '+dshort(b.d):'Une distance à atteindre, découpée en séries')+'</div></div></div>'+
+    '<div class="field"><span class="lbl">Mouvement</span><select id="fnx" aria-label="Mouvement">'+fnEx().map(function(x){return '<option value="'+x.id+'"'+(x.id===FN.id?' selected':'')+'>'+esc(x.nom)+'</option>'}).join('')+'</select></div>'+
+    '<div class="row svst" style="gap:8px;margin-bottom:14px">'+stp('fnt',FN.t,'m visés',50)+stp('fnc',FN.c,c2?'kg × 2':'kg',+e.inc||4)+'</div>'+
+    '<span class="lbl">Format</span>'+fnChips('f',FNF,'')+
+    '<span class="lbl">'+(FN.f==='reg'?'Distance par série':'Série la plus longue')+'</span>'+fnChips('p',FNP,' m')+
+    (FN.log?'':'<span class="lbl">Repos</span>'+fnChips('r',FNR,' s'))+
+    '<div id="fnv">'+fnPrev()+'</div>'+
+    '<div class="btns" style="margin-top:14px"><button class="b" data-act="close">Annuler</button><button class="b pri" data-act="fn-go">'+(FN.log?'Saisir les séries':S.cur?'Ajouter à la séance':'Lancer')+'</button></div>'}
+ACT['fn-open']=function(){fnOpen()};
+ACT['fn-log']=function(){fnOpen(1)};
+/* finisher déjà fait : séries préremplies, distance et charge réelles à corriger, date au choix */
+function fnLog(l){var e=exo(FN.id);if(!e){e=fnE(FN.id);S.exos.push(e);save()}
+  EDS={id:uid(),type:'renfo',date:today(),nom:'Finisher farmer carry · '+FN.t+' m',order:[e.id],note:'',duree:0,wu:0,cd:0,z2:0,rpe:null,nw:1,sets:l.map(function(m){var x={id:uid(),exoId:e.id,reps:m,charge:FN.c,rpe:null,pr:false};if(chOf(e)===2)x.d=1;return x})};FN=null;openSheet(renderEdit())}
+ACT['fn-s']=function(b){var k=b.dataset.k;FN[k]=k==='f'?b.dataset.v:+b.dataset.v;hap('sel');sheetRefresh(fnSheet())};
+document.addEventListener('input',function(ev){var t=ev.target;if(!FN||!t)return;if(t.id==='fnt')FN.t=Math.min(3000,Math.round(+t.value)||0);else if(t.id==='fnc')FN.c=+t.value||0;else return;var v=$('#fnv');if(v)v.innerHTML=fnPrev()});
+document.addEventListener('change',function(ev){var t=ev.target;if(FN&&t&&t.id==='fnx'){FN.id=t.value;FN.c=fnKg(fnE(t.value));sheetRefresh(fnSheet())}});
+ACT['fn-go']=function(){if(!FN)return;if(FN.t<20){toast('Saisis une distance d\'au moins 20 m');return}var l=fnCut(FN.t,FN.p,FN.f);if(!l){toast('Plus de '+FNX+' séries : allonge les séries');return}
+  if(FN.log){fnLog(l);return}
+  var go9=function(){var e=exo(FN.id);if(!e){e=fnE(FN.id);S.exos.push(e)}
+    S.prefs.fin={t:Math.max(40,FN.t),p:FN.p,f:FN.f,r:FN.r};audioInit();closeSheet(1);
+    if(!S.cur){newRenfo([e.id]);S.cur.nom='Finisher farmer carry · '+FN.t+' m'}else if(S.cur.order.indexOf(e.id)<0)S.cur.order.push(e.id);
+    var c=S.cur,w=svWork(e.id);['pl','rs','wt'].forEach(function(k){if(!c[k])c[k]={}});c.pl[e.id]=w+l.length;c.rs[e.id]=FN.r;c.wt[e.id]={r:l[0],c:FN.c};if(c.wq)delete c.wq[e.id];if(c.ss&&c.ss[e.id]){delete c.ss[e.id];ssClean(c)}
+    c.fin={id:e.id,l:l,b:w,c:FN.c};c.act=e.id;FN=null;save();hap('ok');go('renfo');paint();svShow(e.id);svSee(e.id)};
+  if(!FN.c){ask({t:'Finisher à 0 kg ?',m:'La charge n\'est pas renseignée.',ok:'Lancer à 0 kg',no:'Corriger'}).then(function(y){if(y&&FN)go9()});return}go9()};
+/* distances restantes : recalculées après chaque série, même si une série a été plus courte ou plus longue que prévu */
+function fnSt(c,id){var f=c&&c.fin;if(!f||f.id!==id)return null;var w=c.sets.filter(function(x){return x.exoId===id&&!x.w}).slice(f.b),m=dM(w),t=f.l.reduce(function(a,b){return a+b},0),l=[],s=m,i=w.length;
+  while(s<t&&l.length<FNX){var v=f.l[i]||f.l[f.l.length-2]||f.l[0];i++;v=Math.min(v,t-s);if(t-s-v>0&&t-s-v<10)v=t-s;l.push(v);s+=v}
+  return {m:m,t:t,w:w,l:l,c:w.length?+w[w.length-1].charge||0:f.c}}
+function fnRow(c,id){var q=fnSt(c,id);if(!q)return '';var p=Math.min(100,Math.round(q.m/q.t*100));
+  return '<div class="fnr"><div class="fnh"><b>'+q.m+'<small> / '+q.t+' m</small></b><span>'+(q.l.length?'encore '+(q.t-q.m)+' m':q.m>q.t?'objectif dépassé de '+(q.m-q.t)+' m':'objectif atteint')+'</span></div><div class="fnb" role="progressbar" aria-label="Distance parcourue" aria-valuemin="0" aria-valuemax="'+q.t+'" aria-valuenow="'+Math.min(q.m,q.t)+'"><i style="width:'+p+'%"></i></div>'+(q.l.length?'<p class="fnl">À venir : <b>'+q.l[0]+'</b>'+(q.l.length>1?' · '+q.l.slice(1,9).join(' · ')+(q.l.length>9?' · …':''):'')+' m</p>':'')+'</div>'}
+svPlan=(function(f){return function(id){var q=fnSt(S.cur,id);return q?S.cur.fin.b+q.w.length+q.l.length:f(id)}})(svPlan);
+commitRenfo=(function(f){return function(){if(S.cur)delete S.cur.fin;return f.apply(this,arguments)}})(commitRenfo);
+function fnLi(){var p=S.prefs.fin;return li({act:'fn-open',ic:it('farmer','c-mus'),t:'Finisher farmer carry',m:'Distance visée en séries de 20 à 100 m · dernier réglage '+p.t+' m',chev:1})}
 
 function rgOf2(eid){return S.cur&&S.cur.rg&&S.cur.rg[eid]||''}
 function svNextTx(eid){var c=S.cur,i=c.order.indexOf(eid),l=c.order.slice(i+1).concat(c.order.slice(0,i)).filter(function(x){return svWork(x)<svPlan(x)&&exo(x)});return l.length?'Suivant · '+exo(l[0]).nom:'Toutes les séries prévues sont faites'}
@@ -8541,8 +8669,8 @@ function dnRead(text,opts){
       name=ct('exercice',80);if(!name)continue;
       nums=[col('charge (kg)'),col('repetitions')].map(dnNum);
       if(nums.some(isNaN)){out.bad.push(line);continue}
-      x=exIn(s,name);x.groupe=ct('groupe',40);var un=col('unite');x.unite=/^(kg|bw|sec|lvl)$/.test(un)?un:'';x.ssid=ct('superset',10);
-      x.sets.push({kg:nums[0],reps:nums[1],dist:0,sec:0,rpe:rpe(col('rpe')),w:col('echauffement')==='1'||nz(col('echauffement'))==='oui'?1:0,tq:ct('technique',20)});
+      x=exIn(s,name);x.groupe=ct('groupe',40);var un=col('unite');x.unite=/^(kg|bw|sec|lvl|m)$/.test(un)?un:'';x.ssid=ct('superset',10);
+      x.sets.push({kg:nums[0],reps:nums[1],dist:0,sec:0,rpe:rpe(col('rpe')),w:col('echauffement')==='1'||nz(col('echauffement'))==='oui'?1:0,tq:ct('technique',20),d:col('charges')==='2'?1:0});
     }
   }
   return out;
@@ -8586,12 +8714,12 @@ function dnPlan(text,opts){
       if(x.note)notes.push(x.name+' : '+x.note);
       if(x.ssid!=='')(groups[x.ssid]=groups[x.ssid]||[]).push(e.id);
       /* durée ou distance sans répétitions : gardées dans la note, la série ne porte ni volume ni record */
-      var nr=x.sets.filter(function(q){return (q.dist>0||q.sec>0)&&!(q.sec>0&&!q.reps&&e.unite==='sec')});
+      var nr=x.sets.filter(function(q){return (q.dist>0||q.sec>0)&&!(q.sec>0&&!q.reps&&e.unite==='sec')&&!(q.dist>0&&!q.reps&&e.unite==='m')});
       if(nr.length){plan.sans=(plan.sans||0)+nr.filter(function(q){return !q.reps}).length;notes.push(x.name+' : '+nr.map(function(q){return [q.dist?nfmt(Math.round(q.dist*1000))+' m':'',q.sec?hms(q.sec):''].filter(Boolean).join(' en ')}).join(', '))}
       x.sets.forEach(function(q){
-        var reps=q.reps;if(!reps&&q.sec>0&&e.unite==='sec')reps=q.sec;
+        var reps=q.reps;if(!reps&&q.sec>0&&e.unite==='sec')reps=q.sec;if(!q.reps&&q.dist>0&&e.unite==='m')reps=q.dist*1000;
         var st={id:uid(),exoId:e.id,reps:Math.max(0,Math.round(reps*100)/100),charge:Math.round(q.kg*100)/100,rpe:q.rpe,pr:false};
-        if(q.w)st.w=1;if(q.tq)st.tq=q.tq;sets.push(st)})});
+        if(q.w)st.w=1;if(q.tq)st.tq=q.tq;if(q.d)st.d=1;sets.push(st)})});
     var L='ABCDEFGHIJ',gi=0;Object.keys(groups).forEach(function(g){var l=groups[g].filter(function(id,i,a){return a.indexOf(id)===i});
       if(l.length<2||gi>=L.length)return;l.forEach(function(id){ss[id]=L.charAt(gi)});gi++});
     if(sets.length){var w={id:keepId||uid(),cid:s.id,type:'renfo',date:s.date,nom:s.nom,duree:s.dur,rpe:s.rpe,order:order,sets:sets,note:notes.join('\n').slice(0,2000),wu:s.wu||0,cd:s.cd||0,z2:s.z2||0,imp:plan.id};if(sk)w.src=sk;if(s.ann)w.ann=1;
@@ -8613,7 +8741,7 @@ function dnPR(st,from,only){
   l=st.seances.filter(function(s){return s.type==='renfo'}).map(function(s,k){return {s:s,k:k}}).sort(function(a,b){return a.s.date<b.s.date?-1:a.s.date>b.s.date?1:a.k-b.k}).map(function(o){return o.s});
   function agg(into,x){
     var e=ex[x.exoId];if(!e||x.w)return;var K=x.exoId+'|'+(x.tq||''),b=into[K]||(into[K]={v:0,n:0});b.n++;
-    var v=e.unite==='kg'?e1rm(+x.charge||0,+x.reps||0):(+x.reps||0);if(v>b.v)b.v=v;
+    var v=vX(e,x);if(v>b.v)b.v=v;
   }
   for(i=0;i<l.length;i=j){
     for(j=i+1;j<l.length&&l[j].date===l[i].date;j++);
@@ -8628,7 +8756,7 @@ function dnPR(st,from,only){
         if(!bb){var b=best[K];bb=prev[K]={v:b?b.v:0,n:b?b.n:0};
           for(var q=0;q<own.length;q++){var o=own[q][K];if(q!==si&&o&&day[q].id!==s.id){bb.n+=o.n;if(o.v>bb.v)bb.v=o.v}}}
         var reps=+x.reps||0,v;
-        if(e.unite==='kg'){v=e1rm(+x.charge||0,reps);x.pr=bb.n>0&&reps>0&&v>bb.v+.01}else{v=reps;x.pr=bb.n>0&&v>bb.v}
+        if(e.unite==='kg'){v=e1rm(+x.charge||0,reps);x.pr=bb.n>0&&reps>0&&v>bb.v+.01}else{v=vX(e,x);x.pr=bb.n>0&&v>bb.v}
         if(v>bb.v)bb.v=v;
       });
     });
@@ -8715,7 +8843,7 @@ function dnGo(){
 
 /* ---------- export CSV ---------- */
 var DNCOL=['Type','Id','Date','Séance','Durée (s)','Exercice','Groupe','Unité','Série','Échauffement','Répétitions','Charge (kg)','RPE','Technique','Superset',
-  'Modalité','Catégorie','Distance (km)','FC moyenne','FC max','Puissance (W)','Calories','RPE séance','Note séance','Zone 2 (min)','Annexe','Échauffement (min)','Retour au calme (min)'];
+  'Modalité','Catégorie','Distance (km)','FC moyenne','FC max','Puissance (W)','Calories','RPE séance','Note séance','Zone 2 (min)','Annexe','Échauffement (min)','Retour au calme (min)','Charges'];
 function dnCell(v){
   if(v==null||v==='')return '';
   if(typeof v==='number')return isFinite(v)?String(v).replace('.',','):'';
@@ -8733,7 +8861,7 @@ function dnCsvText(){
     var n={};if(!(s.sets||[]).length)line(base());
     (s.sets||[]).forEach(function(x){var e=ex[x.exoId]||{},q=base();n[x.exoId]=(n[x.exoId]||0)+1;
       q['Exercice']=e.nom||'Exercice supprimé';q['Groupe']=e.groupe||'';q['Unité']=e.unite||'';q['Série']=n[x.exoId];q['Échauffement']=x.w?1:0;
-      q['Répétitions']=num(x.reps);q['Charge (kg)']=num(x.charge);q['RPE']=num(x.rpe);q['Technique']=x.tq||'';q['Superset']=s.ss&&s.ss[x.exoId]||'';line(q)});
+      q['Répétitions']=num(x.reps);q['Charge (kg)']=num(x.charge);q['Charges']=x.d?2:1;q['RPE']=num(x.rpe);q['Technique']=x.tq||'';q['Superset']=s.ss&&s.ss[x.exoId]||'';line(q)});
   });
   return '\ufeff'+out.join('\r\n')+'\r\n';
 }
@@ -8862,7 +8990,7 @@ function dnMerge(file){
     var e=fx[id];if(!e)return map[id]=id;
     var k=dnKey(e.nom)+'|'+e.unite;if(here[id]&&here[id].unite===e.unite)return map[id]=id;if(byName[k])return map[id]=byName[k];
     var al=(Array.isArray(e.alias)?e.alias:[]).map(function(a){return byName[dnKey(a)+'|'+e.unite]}).filter(Boolean)[0];if(al)return map[id]=al;
-    var c=JSON.parse(JSON.stringify(e));if(exIds[c.id])c.id=uid();if(n.exos.some(function(x){return dnKey(x.nom)===dnKey(c.nom)}))c.nom+=' ('+({kg:'charge',bw:'poids du corps',sec:'durée',lvl:'niveau'}[c.unite]||'2')+')';exIds[c.id]=1;byName[k]=c.id;n.exos.push(c);return map[id]=c.id;
+    var c=JSON.parse(JSON.stringify(e));if(exIds[c.id])c.id=uid();if(n.exos.some(function(x){return dnKey(x.nom)===dnKey(c.nom)}))c.nom+=' ('+({kg:'charge',bw:'poids du corps',sec:'durée',lvl:'niveau',m:'distance'}[c.unite]||'2')+')';exIds[c.id]=1;byName[k]=c.id;n.exos.push(c);return map[id]=c.id;
   }
   file.seances.forEach(function(s){
     if(ids[s.id])return;ids[s.id]=1;var o=JSON.parse(JSON.stringify(s));
@@ -9021,6 +9149,7 @@ function sxScreens(){
   ['Côtes','côte pente montée dénivelé cycle course','Course','tab','cotes'],
   ['Haltérophilie','arraché épaulé jeté olympique pourcentage','Séances par blocs','h-v','seance'],
   ['RM1 haltérophilie','charge maximale une répétition 1RM','Haltérophilie','h-v','rm'],
+  ['Finisher farmer carry','porté distance mètres marche du fermier farmer walk finition grip','Musculation','fn-open'],
   ['Routines et complexes','circuit enchaînement tours composer coller un texte','Mes routines','rt-home'],
   ['Bibliothèque kettlebell et poids du corps','AMRAP EMOM tours intervalles KB sans matériel','Routines','rtl-home'],
   ['Routine quotidienne de l\'accueil','habitude matin réveil rappel','Réglages','rq-pick'],
@@ -9489,16 +9618,16 @@ function imRows(g,c,rows,top,rh){
 
 function imSetTxt(u,s){
   var r=+s.reps||0,k=+s.charge||0;
-  if(u==='sec')return r+' s'+(k?' · '+nfmt(k)+' kg':'');
+  if(u==='sec'||u==='m')return r+(u==='m'?' m':' s')+(k?' · '+kT(k,s.d):'');
   if(u==='lvl')return r+' reps · niv '+nfmt(k);
   if(u==='bw')return k?'+'+nfmt(k)+' kg × '+r:r+' reps';
-  return k?nfmt(k)+' kg × '+r:r+' reps';
+  return k?(s.d?r+' reps · '+kT(k,1):nfmt(k)+' kg × '+r):r+' reps';
 }
 function imBest(u,sets){
   var best=null,bv=-1;
   sets.forEach(function(s){
     if(s.w)return;var r=+s.reps||0,k=+s.charge||0;
-    var v=u==='sec'?r*10000+k:u==='kg'?(k?1e6+e1rm(k,r):r):k*10000+r;
+    var v=u==='sec'?r*10000+k:u==='kg'?(k?1e6+e1rm(k,r):r):u==='m'?k*1e5+r:k*10000+r;
     if(v>bv){bv=v;best=s}
   });
   return best;
@@ -9521,7 +9650,7 @@ function imDrawRenfo(g,c,s){
   var tEnd=imTitle(g,c,sesTitle(s),168);
   var all=imExos(s),rows=all.slice(0,6),more=all.length-rows.length;
   var vol=volume(s),sets=nWork(s.sets),prs=sesPR(s);
-  var reps=(s.sets||[]).reduce(function(a,x){var e=exo(x.exoId);return x.w||(e&&e.unite==='sec')?a:a+(+x.reps||0)},0);
+  var reps=(s.sets||[]).reduce(function(a,x){var e=exo(x.exoId);return x.w||r0(e)?a:a+(+x.reps||0)},0);
   var hero=vol?[fmtN(vol),'kg','de volume total']:reps?[fmtN(reps),'reps','au total']:[String(sets),sets>1?'séries':'série','au total'];
   var st=[];
   if(s.duree)st.push([hlong(s.duree),'de séance']);
@@ -9987,7 +10116,7 @@ function v3LvR(n){var o=[],t=n.reduce(function(a,b){return a+b},0),f=t>26?1:t>18
 function v3Lead(x){return String(x).replace('.',',')}
 function v3Prg(p,s){var X=prgEx(p,s),n=[],sec=0,bl=[],add=function(k,r){n.push(k);sec+=k*(40+r)};
   X.forEach(function(x){var r=x.reps||[],k=x.mode==='mega'?1:r.length||3,e=exoByName(x.nom),pg=e?progression(e.id,null):null,u=r.every(function(q){return q===r[0]});add(k,+x.repos||S.prefs.rest||120);
-    bl.push({a:x.nom,e:e||{nom:x.nom,groupe:x.groupe||'',unite:x.unite||'kg'},b:(u?k+' × '+(r[0]||'')+(e&&e.unite==='sec'?' s':''):r.join(', '))+(pg&&e.unite==='kg'&&pg.next?' à '+nfmt(pg.next)+' kg':'')})});
+    bl.push({a:x.nom,e:e||{nom:x.nom,groupe:x.groupe||'',unite:x.unite||'kg'},b:(u?k+' × '+(r[0]||'')+(r0(e||(mG(x)?{unite:'m'}:x))?uS(e||(mG(x)?{unite:'m'}:x)):''):r.join(', '))+(pg&&(e.unite==='kg'||e.unite==='m')&&pg.next?' à '+kT(pg.next,chOf(e)===2):'')})});
   (s.tt||[]).concat(s.circuits||[]).forEach(function(){add(4,60)});
   return {lv:v3LvR(n.length?n:[4]),min:Math.max(10,Math.round((sec/60+6)/5)*5),bl:bl,ns:n.reduce(function(a,b){return a+b},0)}}
 function v3Dur(s){return s%60?(s<60?s+' s':mmss(s).replace(/^0/,'')):s<60?s+' s':s/60+' min'}
@@ -10327,8 +10456,8 @@ function v3Cat(){var c=xCounts(),R=[['tab','xprog','Programmes',c.prog],['tab','
 
 /* ----- séance de musculation ----- */
 function v3RgSet(r,v){var s=+r.dataset.inc||1,n=+r.dataset.n||10,lo=Math.max(0,v-n*s),mn=+r.min,mx=+r.max;if(v<mn||v>mx||r.min===''){r.min=lo;r.max=lo+2*n*s}r.value=v}
-function v3Stp(id,v,u,inc,ob){v=+v||0;var n=inc>=5&&/sec/.test(u)?12:/reps/.test(u)?8:10,lo=Math.max(/reps/.test(u)?1:0,Math.round((v-n*inc)*100)/100),nm=/reps|sec/.test(u)?(/sec/.test(u)?'Durée':'Répétitions'):'Charge';
-  return '<div class="stp bst'+(/reps|sec/.test(u)?' rp':'')+'"><div class="f bv"><input type="number" inputmode="none" readonly data-kp="1" data-l="'+String(v).length+'" id="'+id+'" value="'+v+'" aria-label="'+nm+'"><span class="u">'+(u==='secondes'?'s':u)+'</span></div>'+
+function v3Stp(id,v,u,inc,ob){v=+v||0;var n=inc>=5&&/sec|mètres/.test(u)?12:/reps/.test(u)?8:10,lo=Math.max(/reps/.test(u)?1:0,Math.round((v-n*inc)*100)/100),nm=/mètres/.test(u)?'Distance':/reps|sec/.test(u)?(/sec/.test(u)?'Durée':'Répétitions'):'Charge';
+  return '<div class="stp bst'+(/reps|sec|mètres/.test(u)?' rp':'')+'"><div class="f bv"><input type="number" inputmode="none" readonly data-kp="1" data-l="'+String(v).length+'" id="'+id+'" value="'+v+'" aria-label="'+nm+'"><span class="u">'+(u==='secondes'?'s':u==='mètres'?'m':u)+'</span></div>'+
     '<div class="bl"><button data-act="stp" data-t="'+id+'" data-v="'+(-inc)+'" aria-label="'+nm+', moins '+nfmt(inc)+'">−</button><input class="rgl" type="range" data-for="'+id+'" data-inc="'+inc+'" data-n="'+n+'" min="'+lo+'" max="'+(lo+2*n*inc)+'" step="'+inc+'" value="'+v+'" aria-label="'+nm+', réglage rapide"><button data-act="stp" data-t="'+id+'" data-v="'+inc+'" aria-label="'+nm+', plus '+nfmt(inc)+'">+</button></div></div>'}
 function v3SesHead(c){var n=c.order.length,i=Math.max(0,c.order.indexOf(c.act)),d={ok:'',cu:'',no:''},x=3,tot=0,T=c.order.map(function(id){return Math.max(svPlan(id),svWork(id),1)});T.forEach(function(k){tot+=k});
   var gp=Math.min(14,60/Math.max(1,n)),st=(342-gp*(n-1)-6)/Math.max(1,tot);
