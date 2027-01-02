@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-5iQWXvqoum9JBbBn7vlqLeUphRaVWxPhjtlRdlcph4E='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-rrFeLtEcOlG4S5vNWA0YZKotnlYZjUBFL98rj7OkQM0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="theme-color" content="#0c1522">
 <meta name="color-scheme" content="dark light">
@@ -7998,18 +7998,19 @@ function fnE(id){var c=/^c(\d+)$/.exec(id||'');return exo(id)||(c?dnShape(catL()
 /* charge de départ : la dernière utilisée, si elle est bien notée par main */
 function fnKg(e){var l=e&&lastSetsFor(e.id),w=l?workSets(l.sets).filter(function(x){return chOf(e)!==2||x.d}):[];return w.length?+w[w.length-1].charge||0:0}
 function fnBest(id){var b=null;S.seances.forEach(function(s){if(s.type!=='renfo')return;var l=(s.sets||[]).filter(function(x){return x.exoId===id&&!x.w}),m=dM(l);if(m>0&&exo(id).unite==='m'&&(!b||m>b.m))b={m:m,d:s.date,x:topOf(exo(id),l).set}});return b}
-function fnOpen(log){var l=fnEx(),e=fnE(l[0]&&l[0].id),p=S.prefs.fin;FN={log:log?1:0,id:l[0].id,t:p.t,p:p.p,f:p.f,r:p.r,c:fnKg(e)};openSheet(fnSheet())}
-function fnPrev(){var l=fnCut(FN.t,FN.p,FN.f),e=fnE(FN.id);if(!l)return '<p class="foot">Plus de '+FNX+' séries : allonge les séries ou réduis la distance.</p>';
+function fnOpen(log){var l=fnEx(),e=fnE(l[0]&&l[0].id),p=S.prefs.fin;FN={n:5,log:log?1:0,id:l[0].id,t:p.t,p:p.p,f:p.f,r:p.r,c:fnKg(e)};openSheet(fnSheet())}
+function fnPrev(){var e=fnE(FN.id);if(FN.log)return '<div class="fnp"><b>'+FN.n+' × '+FN.p+' m</b><span>'+fmtN(FN.n*FN.p)+' m au total</span></div>'+(chOf(e)===2?'<p class="chx" style="padding-left:0">'+chTx(FN.c)+'</p>':'')+'<p class="fnl">Chaque série reste modifiable à l\'étape suivante.</p>';
+  var l=fnCut(FN.t,FN.p,FN.f);if(!l)return '<p class="foot">Plus de '+FNX+' séries : allonge les séries ou réduis la distance.</p>';
   var min=Math.max(1,Math.round((FN.t/1.1+(l.length-1)*FN.r)/60)),u=l.every(function(x){return x===l[0]});
-  return '<div class="fnp"><b>'+(u?l.length+' × '+l[0]+' m':l.length+' séries, '+FN.t+' m')+'</b><span>'+(FN.log?'à corriger série par série ensuite':'environ '+min+' min, repos compris')+'</span></div>'+(u?'':'<p class="fnl">'+l.join(' · ')+' m</p>')+(chOf(e)===2?'<p class="chx" style="padding-left:0">'+chTx(FN.c)+'</p>':chOf(e)===1?'<p class="chx" style="padding-left:0">Change de main à mi-parcours de chaque série.</p>':'')}
+  return '<div class="fnp"><b>'+(u?l.length+' × '+l[0]+' m':l.length+' séries, '+FN.t+' m')+'</b><span>environ '+min+' min, repos compris</span></div>'+(u?'':'<p class="fnl">'+l.join(' · ')+' m</p>')+(chOf(e)===2?'<p class="chx" style="padding-left:0">'+chTx(FN.c)+'</p>':chOf(e)===1?'<p class="chx" style="padding-left:0">Change de main à mi-parcours de chaque série.</p>':'')}
 function fnChips(k,l,u){return '<div class="chips gnw" role="group">'+l.map(function(v){var a=Array.isArray(v)?v:[v,v+u];return '<button data-act="fn-s" data-k="'+k+'" data-v="'+a[0]+'" aria-pressed="'+(FN[k]===a[0])+'">'+a[1]+'</button>'}).join('')+'</div>'}
 function fnSheet(){var e=fnE(FN.id),b=exo(FN.id)?fnBest(FN.id):null,c2=chOf(e)===2;
-  return '<div class="shh">'+vzE(e)+'<div class="grow"><h2>Finisher farmer carry</h2><div class="s">'+(b?'Record : '+b.m+' m en une séance, le '+dshort(b.d):'Une distance à atteindre, découpée en séries')+'</div></div></div>'+
+  return '<div class="shh">'+vzE(e)+'<div class="grow"><h2>Finisher farmer carry</h2><div class="s">'+(b?'Record : '+b.m+' m en une séance, le '+dshort(b.d):''+(FN.log?'Nombre de séries et mètres de chacune':'Une distance à atteindre, découpée en séries')+'')+'</div></div></div>'+
     '<div class="field"><span class="lbl">Mouvement</span><select id="fnx" aria-label="Mouvement">'+fnEx().map(function(x){return '<option value="'+x.id+'"'+(x.id===FN.id?' selected':'')+'>'+esc(x.nom)+'</option>'}).join('')+'</select></div>'+
-    '<div class="row svst" style="gap:8px;margin-bottom:14px">'+stp('fnt',FN.t,'m visés',50)+stp('fnc',FN.c,c2?'kg × 2':'kg',+e.inc||4)+'</div>'+
-    '<span class="lbl">Format</span>'+fnChips('f',FNF,'')+
-    '<span class="lbl">'+(FN.f==='reg'?'Distance par série':'Série la plus longue')+'</span>'+fnChips('p',FNP,' m')+
-    (FN.log?'':'<span class="lbl">Repos</span>'+fnChips('r',FNR,' s'))+
+    (FN.log?'<div class="row svst" style="gap:8px;margin-bottom:8px">'+stp('fnn',FN.n,FN.n>1?'séries':'série',1)+stp('fnp',FN.p,'mètres',5)+'</div>':'')+
+    '<div class="row svst" style="gap:8px;margin-bottom:14px">'+(FN.log?'':stp('fnt',FN.t,'m visés',50))+stp('fnc',FN.c,c2?'kg × 2':'kg',+e.inc||4)+'</div>'+
+    (FN.log?'':'<span class="lbl">Format</span>'+fnChips('f',FNF,'')+
+    '<span class="lbl">'+(FN.f==='reg'?'Distance par série':'Série la plus longue')+'</span>'+fnChips('p',FNP,' m')+'<span class="lbl">Repos</span>'+fnChips('r',FNR,' s'))+
     '<div id="fnv">'+fnPrev()+'</div>'+
     '<div class="btns" style="margin-top:14px"><button class="b" data-act="close">Annuler</button><button class="b pri" data-act="fn-go">'+(FN.log?'Saisir les séries':S.cur?'Ajouter à la séance':'Lancer')+'</button></div>'}
 ACT['fn-open']=function(){fnOpen()};
@@ -8018,10 +8019,9 @@ ACT['fn-log']=function(){fnOpen(1)};
 function fnLog(l){var e=exo(FN.id);if(!e){e=fnE(FN.id);S.exos.push(e);save()}
   EDS={id:uid(),type:'renfo',date:today(),nom:'Finisher farmer carry',order:[e.id],note:'',duree:0,wu:0,cd:0,z2:0,rpe:null,nw:1,sets:l.map(function(m){var x={id:uid(),exoId:e.id,reps:m,charge:FN.c,rpe:null,pr:false};if(chOf(e)===2)x.d=1;return x})};FN=null;openSheet(renderEdit())}
 ACT['fn-s']=function(b){var k=b.dataset.k;FN[k]=k==='f'?b.dataset.v:+b.dataset.v;hap('sel');sheetRefresh(fnSheet())};
-document.addEventListener('input',function(ev){var t=ev.target;if(!FN||!t)return;if(t.id==='fnt')FN.t=Math.min(3000,Math.round(+t.value)||0);else if(t.id==='fnc')FN.c=+t.value||0;else return;var v=$('#fnv');if(v)v.innerHTML=fnPrev()});
+document.addEventListener('input',function(ev){var t=ev.target;if(!FN||!t)return;if(t.id==='fnt')FN.t=Math.min(3000,Math.round(+t.value)||0);else if(t.id==='fnc')FN.c=+t.value||0;else if(t.id==='fnn')FN.n=Math.min(FNX,Math.round(+t.value)||0);else if(t.id==='fnp')FN.p=Math.min(3000,Math.round(+t.value)||0);else return;var v=$('#fnv');if(v)v.innerHTML=fnPrev()});
 document.addEventListener('change',function(ev){var t=ev.target;if(FN&&t&&t.id==='fnx'){FN.id=t.value;FN.c=fnKg(fnE(t.value));sheetRefresh(fnSheet())}});
-ACT['fn-go']=function(){if(!FN)return;if(FN.t<20){toast('Saisis une distance d\'au moins 20 m');return}var l=fnCut(FN.t,FN.p,FN.f);if(!l){toast('Plus de '+FNX+' séries : allonge les séries');return}
-  if(FN.log){fnLog(l);return}
+ACT['fn-go']=function(){if(!FN)return;if(FN.log){if(!FN.n||!FN.p){toast(FN.n?'Saisis les mètres par série':'Saisis le nombre de séries');return}var L=[];for(var i=0;i<FN.n;i++)L.push(FN.p);fnLog(L);return}if(FN.t<20){toast('Saisis une distance d\'au moins 20 m');return}var l=fnCut(FN.t,FN.p,FN.f);if(!l){toast('Plus de '+FNX+' séries : allonge les séries');return}
   var go9=function(){var e=exo(FN.id);if(!e){e=fnE(FN.id);S.exos.push(e)}
     S.prefs.fin={t:Math.max(40,FN.t),p:FN.p,f:FN.f,r:FN.r};audioInit();closeSheet(1);
     if(!S.cur){newRenfo([e.id]);S.cur.nom='Finisher farmer carry'}else if(S.cur.order.indexOf(e.id)<0)S.cur.order.push(e.id);
